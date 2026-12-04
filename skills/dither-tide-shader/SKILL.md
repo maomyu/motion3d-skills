@@ -20,17 +20,23 @@ Build or install **Dither Tide**, a permanently free (MIT) full-viewport WebGL2 
 
 ---
 
-## 1. Fastest Install Paths (Recommended First)
+## 1. Fastest Install & Offline Execution Paths (Recommended First)
 
 Choose the option that fits the user's stack before hand-coding from scratch:
 
-1. **Zero-MCP Shadcn CLI (React / Next.js / Vite)**:
+1. **Instant Offline Bundled Source (Zero Network / Zero MCP)**:
+   A complete, runnable 8-file WebGL2 implementation (`index.html`, `styles/main.css`, `shaders/fullscreen.vert.glsl`, `shaders/dither-tide.frag.glsl`, and `js/*.js`) ships right inside [`references/demo/`](references/demo/). Copy `references/demo/` into the target project and serve over HTTP (ES modules & GLSL fetch require HTTP, not `file://`):
+   ```bash
+   npx serve references/demo
+   ```
+2. **Zero-MCP Shadcn CLI (Projects with `components.json`)**:
+   Writes the standalone zero-build static folder into `motion3d/dither-tide/` (serve via `npx serve motion3d/dither-tide`):
    ```bash
    npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
    ```
-2. **Zero-Login `motion3d-mcp` Full Standalone Bundle (Vanilla HTML + GLSL + JS)**:
-   Call `install_motion3d_asset(slug="dither-tide", type="work")` (anonymous, no API key required). Unpacks `index.html`, `shaders/fullscreen.vert.glsl`, `shaders/dither-tide.frag.glsl`, and modular WebGL2 renderer scripts.
-3. **Pure Custom Build**: Follow Sections 2–5 below to embed directly in any WebGL2/TypeScript project with zero external dependencies.
+3. **Zero-Login `motion3d-mcp` Full Standalone Bundle**:
+   Call `install_motion3d_asset(slug="dither-tide", type="work")` (anonymous, no API key required) to unpack the full standalone MIT source bundle plus `PROMPT-EN.txt` / `GUIDE-ZH.md`.
+4. **Pure Custom Build**: Follow Sections 2–5 below to embed directly in any WebGL2/TypeScript project with zero external dependencies.
 
 ---
 

@@ -1,12 +1,12 @@
 # Motion3D Skills (`motion3d-skills`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Thin Router](https://img.shields.io/badge/Repo_Size-%3C_150_KB-2563eb.svg)](#architecture--routing-flow)
+[![Thin Router](https://img.shields.io/badge/Repo_Size-%3C_200_KB-2563eb.svg)](#architecture--routing-flow)
 [![Free Commercial Assets](https://img.shields.io/badge/Free_MIT_Assets-34_Live-16a34a.svg)](#free-3d--webgl-starter-pack-8-mit-sites)
 [![Live MCP Catalog](https://img.shields.io/badge/Live_MCP_Catalog-271%2B_Assets-7c3aed.svg)](https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)
 [![Road to 50+50](https://img.shields.io/badge/Road_to_50%2B50-34%2F100_Unlocked-ea580c.svg)](#road-to-5050-community-unlock-tracker)
 
-**One thin Agent Router Skill (`< 300 KB`) that dispatches 34 permanently free commercial 3D/WebGL web templates & HTML-to-MP4 Visual Video Skills out of the box—and seamlessly queries all 271+ live assets via official [`motion3d-mcp`](https://github.com/maomyu/motion3d-mcp) when free presets aren't enough.**
+**One thin Agent Router Skill (`< 200 KB`) that dispatches 34 permanently free commercial 3D/WebGL web templates & HTML-to-MP4 Visual Video Skills out of the box—and seamlessly queries all 271+ live assets via official [`motion3d-mcp`](https://github.com/maomyu/motion3d-mcp) when free presets aren't enough.**
 
 Built for **Claude Code, Cursor, OpenAI Codex, Antigravity, OpenClaw, Windsurf, and Cline**.
 
@@ -27,6 +27,8 @@ claude mcp add motion3d -- npx -y motion3d-mcp
 **Zero-MCP Alternative for Free 3D Blocks (Shadcn CLI):**
 
 ```bash
+# Requires an initialized Shadcn components.json (npx shadcn@latest init)
+# Outputs a standalone zero-build static folder at motion3d/<slug>/ (serve over HTTP, e.g. npx serve motion3d/dither-tide)
 npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
 ```
 
@@ -61,14 +63,14 @@ Progress: [███████░░░░░░░░░░░░░] 34 / 10
 
 ## What Ships Inside This Thin Repo
 
-This repository intentionally stays **text-only and `< 300 KB`** (no bloated MP4s or bundled binaries) so `npx skills add` installs in under 2 seconds:
+This repository intentionally stays **text-only and `< 200 KB`** (no bloated MP4s or bundled binaries) so `npx skills add` installs in under 2 seconds:
 
 | Skill Directory | Role | Format / Stack | Offline Ready? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill** + full 34-asset local index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) | Routes Track A (3D Web) & Track B (Video) + 271+ MCP fallback | Yes |
-| [`skills/code-diff-devtool-launch`](skills/code-diff-devtool-launch/SKILL.md) | **Bundled Starter #1** — Developer-tool & CLI launch film | `16:9` · `1920×1080` · `20s` · 3 palettes + shot grammar | Yes |
-| [`skills/vertical-velocity-sting`](skills/vertical-velocity-sting/SKILL.md) | **Bundled Starter #2** — High-key vertical UI motion sting | `9:16` · `1080×1920` · `12s` · 3 palettes + shot grammar | Yes |
-| [`skills/dither-tide-shader`](skills/dither-tide-shader/SKILL.md) | **Bundled Starter #3** — 4-color Bayer ordered-dither fluid shader | `WebGL2 / GLSL` · `60fps` · Shadcn CLI + MCP + spec | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill** + full 34-asset local index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + deterministic renderer ([`render_video.py`](skills/motion3d/scripts/render_video.py), [`render-protocol.md`](skills/motion3d/references/render-protocol.md)) | Routes Track A (3D Web) & Track B (Video) + 271+ MCP fallback | Yes |
+| [`skills/code-diff-devtool-launch`](skills/code-diff-devtool-launch/SKILL.md) | **Bundled Starter #1** — Developer-tool & CLI launch film | `16:9` · `1920×1080` · `20s` · 3 palettes + shot grammar + offline renderer | Yes |
+| [`skills/vertical-velocity-sting`](skills/vertical-velocity-sting/SKILL.md) | **Bundled Starter #2** — High-key vertical UI motion sting | `9:16` · `1080×1920` · `12s` · 3 palettes + shot grammar + offline renderer | Yes |
+| [`skills/dither-tide-shader`](skills/dither-tide-shader/SKILL.md) | **Bundled Starter #3** — 4-color Bayer ordered-dither fluid shader | `WebGL2 / GLSL` · `60fps` · Complete 8-file runnable source in `references/demo/` + Shadcn CLI | Yes |
 
 ---
 
@@ -136,7 +138,7 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
 
 ## 中文速览
 
-**`motion3d-skills`** 是 [Motion3D](https://motion3d.dev/zh/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) 官方推出的轻量级 AI Agent 调度技能包（全仓 `< 300 KB`），适配 **Claude Code、Cursor、Codex、Antigravity、OpenClaw** 等主流编程智能体：
+**`motion3d-skills`** 是 [Motion3D](https://motion3d.dev/zh/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) 官方推出的轻量级 AI Agent 调度技能包（全仓 `< 200 KB`），适配 **Claude Code、Cursor、Codex、Antigravity、OpenClaw** 等主流编程智能体：
 
 - **开箱即用 34 套永久免费 MIT 商业资产**：内置 **8 套免费 3D/WebGL 网站/着色器**与 **26 套免费 HTML-to-MP4 视觉视频 Skill** 完整索引，并自带 3 套离线精简起步 Skill（代码 Diff 发布片、9:16 竖屏交互快闪、4 色 Bayer 抖动流体 WebGL2 着色器）。
 - **两行命令完成部署**：

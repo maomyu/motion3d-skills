@@ -15,6 +15,11 @@ metadata:
 
 # Vertical Velocity Sting · 竖屏极速交互快闪
 
+> **English Quick Start (Execution Summary)**
+> - **Goal**: Produce a deterministic **12-second `1080×1920` (9:16, 30fps)** vertical UI motion sting for Reels, Shorts, and TikTok (emblem pulse → macro card push-in typing → oversized tabular metric roll → staggered nav lock → cursor popover click → loop outro).
+> - **Path A — Instant Full Template via Anonymous MCP (Recommended)**: Call `install_motion3d_asset(slug="vertical-velocity-sting", type="skill", overwrite=true)` (zero API key; `overwrite=true` upgrades this starter folder with the full pre-built `references/starter-template.html` and `scripts/render_video.py`), then render with `python3 scripts/render_video.py references/starter-template.html --config app-config.json --out out/vertical_9x16.mp4`.
+> - **Path B — 100% Offline Build (Zero MCP)**: Read [references/design-tokens.json](references/design-tokens.json) and [references/shot-grammar.md](references/shot-grammar.md), author a single `1080×1920` Canvas2D HTML composition implementing `window.__KINO_RENDER__` per [`../motion3d/references/render-protocol.md`](../motion3d/references/render-protocol.md), and render locally using [`../motion3d/scripts/render_video.py`](../motion3d/scripts/render_video.py).
+
 ---
 
 ## 1. 风格定位与适用边界（Style Identity & Scope）
@@ -104,10 +109,10 @@ metadata:
 本技能提供两种零门槛执行路径，原生输出 `1080x1920` 竖屏规格：
 
 ### 路径 A：匿名安装官方离线 HTML 渲染器 + FFmpeg 导出脚本（零 API Key）
-调用 `motion3d-mcp` 匿名安装完整离线包（自动解压 `references/starter-template.html` 与 `scripts/render_video.py` 到 `.agents/skills/vertical-velocity-sting/`）：
+调用 `motion3d-mcp` 匿名安装完整离线包（务必传入 `overwrite=true` 以覆盖升级本起步目录，自动解压 `references/starter-template.html` 与 `scripts/render_video.py` 到 `.agents/skills/vertical-velocity-sting/`）：
 
 ```text
-install_motion3d_asset(slug="vertical-velocity-sting", type="skill")
+install_motion3d_asset(slug="vertical-velocity-sting", type="skill", overwrite=true)
 ```
 
 解压完成后零代码换皮并渲染 1080×1920 MP4：
@@ -126,7 +131,7 @@ python3 .agents/skills/vertical-velocity-sting/scripts/render_video.py \
 ```
 
 ### 路径 B：离线纯代码直出（无需 MCP）
-直接依据 [shot-grammar.md](references/shot-grammar.md) 的 6 段镜头时间码与 [design-tokens.json](references/design-tokens.json) 的色板/安全区参数，编写遵循 `window.__KINO_RENDER__` 协议的 `1080x1920` Canvas2D HTML 页面并确定性出片。
+直接依据 [shot-grammar.md](references/shot-grammar.md) 的 6 段镜头时间码与 [design-tokens.json](references/design-tokens.json) 的色板/安全区参数，参照主路由包内随附的 [`../motion3d/references/render-protocol.md`](../motion3d/references/render-protocol.md) 编写遵循 `window.__KINO_RENDER__` 协议的 `1080×1920` Canvas2D HTML 页面，并使用 [`../motion3d/scripts/render_video.py`](../motion3d/scripts/render_video.py) 确定性出片。
 
 ---
 

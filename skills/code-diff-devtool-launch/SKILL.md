@@ -21,6 +21,11 @@ metadata:
 
 # Code Diff Devtool Launch · 代码差分开发者工具发布
 
+> **English Quick Start (Execution Summary)**
+> - **Goal**: Produce a deterministic **20-second `1920×1080` (16:9, 30fps)** architectural developer-tool launch film (matte-dark floating terminal over warm studio chalk canvas `#F2F1EB` → monolith code-diff morph → 3 white proof cards → CLI install lockup).
+> - **Path A — Instant Full Template via Anonymous MCP (Recommended)**: Call `install_motion3d_asset(slug="code-diff-devtool-launch", type="skill", overwrite=true)` (zero API key; `overwrite=true` upgrades this starter folder with the full pre-built `references/starter-template.html` and `scripts/render_video.py`), then render with `python3 scripts/render_video.py references/starter-template.html --config brand.json --out out/launch.mp4`.
+> - **Path B — 100% Offline Build (Zero MCP)**: Read [references/design-tokens.json](references/design-tokens.json) and [references/shot-grammar.md](references/shot-grammar.md), author a single Canvas2D HTML composition implementing the `window.__KINO_RENDER__` contract in [`../motion3d/references/render-protocol.md`](../motion3d/references/render-protocol.md), and render locally using [`../motion3d/scripts/render_video.py`](../motion3d/scripts/render_video.py).
+
 ---
 
 ## 1. 风格定位与适用边界（Style Identity & Scope）
@@ -117,10 +122,10 @@ metadata:
 本技能提供两种零门槛执行路径：
 
 ### 路径 A：匿名安装官方离线 HTML 渲染器 + FFmpeg 导出脚本（零 API Key）
-调用 `motion3d-mcp` 匿名安装完整离线渲染包（自动解压 `references/starter-template.html` 与 `scripts/render_video.py` 到 `.agents/skills/code-diff-devtool-launch/`）：
+调用 `motion3d-mcp` 匿名安装完整离线渲染包（务必传入 `overwrite=true` 以覆盖升级本起步目录，自动解压 `references/starter-template.html` 与 `scripts/render_video.py` 到 `.agents/skills/code-diff-devtool-launch/`）：
 
 ```text
-install_motion3d_asset(slug="code-diff-devtool-launch", type="skill")
+install_motion3d_asset(slug="code-diff-devtool-launch", type="skill", overwrite=true)
 ```
 
 解压完成后直接导出 6 帧 QA 联系表或 1080p MP4：
@@ -139,7 +144,7 @@ python3 .agents/skills/code-diff-devtool-launch/scripts/render_video.py \
 ```
 
 ### 路径 B：离线纯代码直出（无需 MCP）
-直接依据 [shot-grammar.md](references/shot-grammar.md) 的精确时间码与 [design-tokens.json](references/design-tokens.json) 的色板/排版规范，编写遵循 `window.__KINO_RENDER__` 确定性时间函数的独立 1920×1080 Canvas2D HTML 页面并逐帧渲染。
+直接依据 [shot-grammar.md](references/shot-grammar.md) 的精确时间码与 [design-tokens.json](references/design-tokens.json) 的色板/排版规范，参照主路由包内随附的 [`../motion3d/references/render-protocol.md`](../motion3d/references/render-protocol.md) 编写遵循 `window.__KINO_RENDER__` 确定性时间函数的独立 `1920×1080` Canvas2D HTML 页面，并使用 [`../motion3d/scripts/render_video.py`](../motion3d/scripts/render_video.py) 逐帧导出 QA 联系表与 1080p MP4。
 
 ---
 

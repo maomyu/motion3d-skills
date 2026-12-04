@@ -1,6 +1,6 @@
 ---
 name: motion3d
-description: Master router for Motion3D: dispatches 34 free commercial 3D/WebGL web templates and HTML-to-MP4 visual video skills, and queries 271+ live assets via motion3d-mcp. Use when building 3D web heroes, shaders, or programmatic launch videos; not for raw footage editing.
+description: "Master router for Motion3D: dispatches 34 free commercial 3D/WebGL web templates and HTML-to-MP4 visual video skills, and queries 271+ live assets via motion3d-mcp. Use when building 3D web heroes, shaders, or programmatic launch videos; not for raw footage editing."
 license: MIT
 metadata:
   author: Motion3D
@@ -52,18 +52,19 @@ Present the top **1–3** free matches with their real live preview or detail UR
 Once a free asset matches, pick the fastest path that works in the user's current environment:
 
 ### Path 3A — Instant Offline Bundled Starter Skills (Zero External Calls)
-Three representative starter skills ship right alongside this router in `maomyu/motion3d-skills`:
+Three representative starter skills plus the shared deterministic renderer ship right alongside this router in `maomyu/motion3d-skills`:
 - `code-diff-devtool-launch` — 16:9 architectural developer-tool & CLI launch film (`ui-demo`)
 - `vertical-velocity-sting` — 9:16 12-second high-key vertical UI motion sting (`social-short`)
-- `dither-tide-shader` — 60fps 4-color WebGL2 4×4 Bayer ordered-dither fluid shader (`webgl-shader`)
+- `dither-tide-shader` — 60fps 4-color WebGL2 4×4 Bayer ordered-dither fluid shader (`webgl-shader`, includes complete runnable 8-file source in `references/demo/`)
+- Shared offline video engine: [render-protocol.md](references/render-protocol.md) (`window.__KINO_RENDER__` contract) and [render_video.py](scripts/render_video.py) (deterministic Playwright + FFmpeg MP4 & QA-sheet renderer).
 
 If the user's request matches one of these three, invoke or follow that sibling skill immediately—zero network calls or MCP setup required.
 
 ### Path 3B — Install Any of the 34 Free Assets via Anonymous MCP (Zero API Key)
 For all **8 Free 3D Works** and **26 Free Video Skills**, `motion3d-mcp` works **100% anonymously with zero API key**:
-1. Call `install_motion3d_asset(slug="<slug>", type="work" | "skill")` (optionally passing `target_dir`).
-   - Video Skills unpack cleanly into `.agents/skills/<slug>/` with `SKILL.md`, `references/shot-grammar.md`, `references/design-tokens.json`, `references/starter-template.html`, and `scripts/render_video.py`.
-   - 3D Works unpack cleanly into `./motion3d-<slug>/` with runnable standalone source (`index.html`, shaders/JS/CSS) and customization guides.
+1. Call `install_motion3d_asset(slug="<slug>", type="work" | "skill", overwrite=true)` (pass `overwrite=true` whenever upgrading a pre-installed starter directory under `.agents/skills/<slug>/`, or pass a custom `target_dir`).
+   - Video Skills unpack cleanly into `.agents/skills/<slug>/` with `SKILL.md`, `references/shot-grammar.md`, `references/design-tokens.json`, `references/starter-template.html`, `scripts/render_video.py`, and MIT `LICENSE`.
+   - 3D Works unpack cleanly into `./motion3d-<slug>/` with runnable standalone source (`index.html`, shaders/JS/CSS, offline `vendor/`), customization guides, and MIT `LICENSE`.
 2. If `motion3d-mcp` is not connected yet, give the user the 1-line setup command:
    ```bash
    claude mcp add motion3d -- npx -y motion3d-mcp
@@ -71,7 +72,7 @@ For all **8 Free 3D Works** and **26 Free Video Skills**, `motion3d-mcp` works *
    *(Cursor / Codex / Windsurf / Antigravity / Cline JSON & TOML configs are available at `https://motion3d.dev/mcp/?utm_source=github&utm_medium=skill_router&utm_campaign=mcp_setup`.)*
 
 ### Path 3C — Zero-MCP Shadcn CLI for All 8 Free 3D Blocks
-For any of the **8 Free 3D/WebGL works** (`nocturne-veil`, `cairn-seal`, `maren-desk`, `noctis-loom`, `solaia-louvre`, `pelagic-glass`, `stratum-echo`, `dither-tide`), also offer the zero-MCP 1-line Shadcn registry install from `catalog-index.json`:
+For any of the **8 Free 3D/WebGL works** (`nocturne-veil`, `cairn-seal`, `maren-desk`, `noctis-loom`, `solaia-louvre`, `pelagic-glass`, `stratum-echo`, `dither-tide`), also offer the zero-MCP 1-line Shadcn registry install from `catalog-index.json` (requires an initialized Shadcn `components.json`; writes a zero-build static folder to `motion3d/<slug>/` that should be served over HTTP such as `npx serve motion3d/<slug>`):
 ```bash
 npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 ```
