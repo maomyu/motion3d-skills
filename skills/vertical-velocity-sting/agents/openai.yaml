@@ -1,0 +1,4 @@
+interface:
+  display_name: "vertical-velocity-sting（竖屏极速交互快闪短片）"
+  short_description: "Direct 12s 9:16 vertical UI motion stings for Reels & Shorts."
+  default_prompt: "Use $vertical-velocity-sting to direct a 12-second 9:16 vertical UI motion sting with macro card push-ins, oversized tabular metric rolls, aligned nav lock-ins, and cursor popover animation."

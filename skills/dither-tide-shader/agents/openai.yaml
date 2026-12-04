@@ -1,0 +1,4 @@
+interface:
+  display_name: "dither-tide-shader（Dither Tide WebGL2 有序抖动流体着色器）"
+  short_description: "Build or install the 4-color WebGL2 Bayer dither fluid shader."
+  default_prompt: "Use $dither-tide-shader to install or implement the free 60fps 4-color WebGL2 Bayer ordered-dither fluid shader background in my project."

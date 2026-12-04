@@ -1,0 +1,99 @@
+---
+name: dither-tide-shader
+description: Build or install Dither Tide, a 60fps WebGL2 4x4 Bayer ordered-dither fluid shader in a 4-color thermal risograph palette via Shadcn CLI, motion3d-mcp, or GLSL source. Use when adding a tactile generative shader background or hero; not for multi-section full sites.
+license: MIT
+metadata:
+  author: Motion3D
+  version: "1.0.0"
+  category: webgl-shader
+  tier: free
+  live_demo: "https://motion3d.dev/preview/dither-tide/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch"
+  shadcn_registry: "https://motion3d.dev/r/dither-tide.json"
+---
+
+# Dither Tide — 4-Color Ordered Bayer Dither Fluid WebGL2 Shader
+
+Build or install **Dither Tide**, a permanently free (MIT) full-viewport WebGL2 generative artwork: a two-stage domain-warped 4D Simplex fluid field quantized through a razor-sharp screen-locked **4×4 Bayer ordered dithering matrix** onto a strict **4-color thermal-risograph palette**, looping seamlessly every **10.0 seconds** at 60fps.
+
+- **Live 60fps Interactive Preview**: `https://motion3d.dev/preview/dither-tide/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch`
+- **Asset Details**: `https://motion3d.dev/works/dither-tide/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch`
+
+---
+
+## 1. Fastest Install Paths (Recommended First)
+
+Choose the option that fits the user's stack before hand-coding from scratch:
+
+1. **Zero-MCP Shadcn CLI (React / Next.js / Vite)**:
+   ```bash
+   npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
+   ```
+2. **Zero-Login `motion3d-mcp` Full Standalone Bundle (Vanilla HTML + GLSL + JS)**:
+   Call `install_motion3d_asset(slug="dither-tide", type="work")` (anonymous, no API key required). Unpacks `index.html`, `shaders/fullscreen.vert.glsl`, `shaders/dither-tide.frag.glsl`, and modular WebGL2 renderer scripts.
+3. **Pure Custom Build**: Follow Sections 2–5 below to embed directly in any WebGL2/TypeScript project with zero external dependencies.
+
+---
+
+## 2. Visual Direction & Hard Aesthetic Rules
+
+- **Tactile Printmaking × Infrared Thermography**: Liquid marbled turbulence swirls smoothly underneath a rigid, stationary pixel-dot halftone grid.
+- **No Smooth Gradients**: Every color transition MUST occur strictly through crisp square 4×4 Bayer dot patterns—never soft alpha gradients, never per-channel RGB dithering (which introduces muddy green/cyan fringes), and never blurred antialiasing.
+- **Optical Color Mixing**: Adjacent palette stops interlock optically so viewers perceive midnight navy (`Obsidian × Ultramarine`), electric halftone violet (`Ultramarine × Vermilion`), and warm apricot (`Vermilion × Bone`).
+
+### Exact 4-Stop Quantized sRGB Palette (Ordered Low → High)
+
+Hardcode these exact sRGB stops with no tone mapping or gamma washout:
+
+| Stop | Name | Hex | GLSL `vec3` | Scalar Role |
+|---|---|---|---|---|
+| `0` | Obsidian Void | `#0C0C0D` | `vec3(0.047, 0.047, 0.051)` | `0.00` — deep vortex troughs (~10% area) |
+| `1` | Electric Ultramarine | `#3D2AFE` | `vec3(0.239, 0.165, 0.996)` | `0.33` — dominant mid-low currents (~40% area) |
+| `2` | Blaze Vermilion | `#FD5920` | `vec3(0.992, 0.349, 0.125)` | `0.67` — fiery mid-high ridges (~35% area) |
+| `3` | Warm Bone | `#F2EEE5` | `vec3(0.949, 0.933, 0.898)` | `1.00` — incandescent core blooms (~15% area) |
+
+---
+
+## 3. GLSL Fragment Shader & Motion Specification
+
+Render a single full-screen clip-space triangle in WebGL2 (`antialias: false`, `depth: false`, `alpha: false`):
+
+1. **DPR-Normalized Cell Grid**:
+   - Compute `uCellSize = max(2.0, floor((uResolution.x / 640.0) + 0.5))` (~640 logical dither cells across a 16:9 desktop viewport).
+   - Quantize fragment coordinates: `vec2 cell = floor(gl_FragCoord.xy / uCellSize);`
+   - Derive isotropic aspect-corrected UV: `vec2 p = ((cell + 0.5) * uCellSize - 0.5 * uResolution) / min(uResolution.x, uResolution.y) * 2.1;`
+2. **Seamless 10.0-Second Periodic Fluid Field**:
+   - Compute `float theta = 6.2831853 * fract(uTime / 10.0);`
+   - Feed `vec2 tVec = vec2(cos(theta), sin(theta)) * 0.65;` into the `zw` axes of a 4-octave **4D Simplex Noise FBM** (`lacunarity = 2.05`, `gain = 0.5`). Never use ping-pong `sin(t)` reversal.
+3. **Two-Stage Domain Warping**:
+   - Stage 1: `vec2 q = vec2(fbm4(p, tVec), fbm4(p + vec2(5.2, 1.3), tVec));`
+   - Stage 2: `vec2 r = vec2(fbm4(p + 2.8 * q + vec2(1.7, 9.2), tVec), fbm4(p + 2.8 * q + vec2(8.3, 2.8), tVec));`
+   - Density: `float f = fbm4(p + 3.2 * r, tVec);`
+   - Remap with `smoothstep(-0.55, 0.72, f)` into `v` in `[0.0, 1.0]`, adding subtle pointer spring displacement when cursor interaction is enabled.
+4. **Indexed 1D Ramp + 4×4 Bayer Ordered Dithering**:
+   - Matrix values `[0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5]` indexed by `ivec2(mod(cell, 4.0))`.
+   - Centered threshold: `float thresh = (bayerVal + 0.5) / 16.0;`
+   - Quantize across stops: `float s = clamp(v, 0.0, 1.0) * 3.0; int i0 = int(floor(s)); int i1 = min(i0 + 1, 3);`
+   - Output `vec3 col = (fract(s) > thresh) ? palette(i1) : palette(i0);`
+
+---
+
+## 4. Layout, Typography & Performance Contract
+
+- **Canvas Mode**: Lock `<canvas>` to `100vw × 100dvh` (`position: fixed; inset: 0; overflow: hidden; background: #0C0C0D;`).
+- **Hero Adaptation (Optional)**: If overlaid with hero copy, place high-contrast `#F2EEE5` / `#0C0C0D` solid pill badges or a clean scrim behind **Space Grotesk 700** headlines and **JetBrains Mono** metadata so text stays legible over high-frequency halftone dots.
+- **60fps Hygiene**:
+  - Clamp DPR to `Math.min(window.devicePixelRatio, 2)`.
+  - Resize cleanly via `ResizeObserver`.
+  - Pause `requestAnimationFrame` when `document.hidden === true`.
+  - Slow time to `0.15×` (or hold a crisp static frame) when `prefers-reduced-motion: reduce` is active.
+  - Handle `webglcontextlost` / `webglcontextrestored` cleanly and target `< 4ms` GPU frame time.
+
+---
+
+## 5. Visual Acceptance Checklist
+
+- [ ] At 400% zoom, only the 4 exact solid hex stops appear in crisp square 4×4 Bayer dot patterns.
+- [ ] Zero green, cyan, or blurred gradient pixels anywhere on canvas.
+- [ ] Dither cell grid remains locked in screen space while marbled fluid bands glide smoothly beneath it.
+- [ ] Seamless loop across `09.9s → 00.0s` with zero pop or direction reversal.
+- [ ] Isotropic swirls on both ultrawide desktop and vertical mobile viewports.

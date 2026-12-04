@@ -1,0 +1,105 @@
+{
+  "skill": "vertical-velocity-sting",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "default_duration_s": 12.0
+  },
+  "safe_zones": {
+    "margin_x_ratio": 0.08,
+    "top_safe_ratio": 0.14,
+    "bottom_safe_ratio": 0.2,
+    "card_max_width_ratio": 0.78,
+    "note": "Keeps all key UI cards and typography safely clear of Douyin/Reels/Shorts top badges and bottom caption/action overlays."
+  },
+  "palettes": {
+    "cobalt-studio": {
+      "label": "Cobalt Studio / 电钴棚拍",
+      "bg": "#F6F7FA",
+      "card_bg": "#FFFFFF",
+      "card_border": "rgba(18, 19, 26, 0.08)",
+      "input_bg": "#FAFBFD",
+      "input_border": "rgba(18, 19, 26, 0.14)",
+      "text_primary": "#12131A",
+      "text_muted": "#7A7E8C",
+      "accent": "#4B3DF5",
+      "accent_mid": "#7F74FA",
+      "accent_soft": "#B9B2FC",
+      "accent_tint": "#EAE8FF",
+      "accent_text": "#FFFFFF",
+      "shadow_rgba": "rgba(18, 22, 42, 0.11)"
+    },
+    "tangerine-paper": {
+      "label": "Tangerine Paper / 橘光美术纸",
+      "bg": "#FBF8F3",
+      "card_bg": "#FFFFFF",
+      "card_border": "rgba(24, 20, 18, 0.08)",
+      "input_bg": "#FDFBF8",
+      "input_border": "rgba(24, 20, 18, 0.14)",
+      "text_primary": "#181412",
+      "text_muted": "#837970",
+      "accent": "#EC5524",
+      "accent_mid": "#F2825C",
+      "accent_soft": "#F8B8A2",
+      "accent_tint": "#FCEAE3",
+      "accent_text": "#FFFFFF",
+      "shadow_rgba": "rgba(38, 22, 14, 0.10)"
+    },
+    "obsidian-volt": {
+      "label": "Obsidian Volt / 黑曜伏特",
+      "bg": "#0D1017",
+      "card_bg": "#171B26",
+      "card_border": "rgba(255, 255, 255, 0.10)",
+      "input_bg": "#11151E",
+      "input_border": "rgba(255, 255, 255, 0.15)",
+      "text_primary": "#F5F7FB",
+      "text_muted": "#8C93A4",
+      "accent": "#C7F33C",
+      "accent_mid": "#98BF2B",
+      "accent_soft": "#5D781E",
+      "accent_tint": "#263016",
+      "accent_text": "#11150B",
+      "shadow_rgba": "rgba(0, 0, 0, 0.45)"
+    }
+  },
+  "typography": {
+    "display_stack": "'SF Pro Display', 'Inter', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif",
+    "mono_stack": "'SF Mono', 'JetBrains Mono', 'Menlo', monospace",
+    "scales": {
+      "brand_hero_px": 106,
+      "metric_hero_px": 156,
+      "nav_item_px": 64,
+      "card_title_px": 36,
+      "input_text_px": 26,
+      "button_px": 28,
+      "eyebrow_px": 26,
+      "tagline_px": 32
+    }
+  },
+  "motion": {
+    "bpm": 128,
+    "beat_interval_s": 0.46875,
+    "easings": {
+      "card_pop": [0.16, 1.0, 0.3, 1.0],
+      "camera_push": [0.33, 0.0, 0.2, 1.0],
+      "counter_snap": [0.12, 1.0, 0.22, 1.0],
+      "menu_align": [0.22, 1.0, 0.36, 1.0],
+      "cursor_arc": [0.45, 0.0, 0.18, 1.0]
+    },
+    "spring_params": {
+      "stiffness": 320,
+      "damping": 26,
+      "mass": 0.9
+    }
+  },
+  "material_fx": {
+    "card_radius_px": 28,
+    "input_radius_px": 14,
+    "button_radius_px": 16,
+    "elevation_blur_px": 56,
+    "elevation_offset_y_px": 22
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "code-diff-devtool-launch（代码差分开发者工具发布片）"
+  short_description: "Direct 16:9 developer-tool & CLI code-diff launch films."
+  default_prompt: "Use $code-diff-devtool-launch to create a 20-second 16:9 developer-tool launch video with floating terminal morph, live code-diff walkthrough, proof cards, and CLI install endplate."

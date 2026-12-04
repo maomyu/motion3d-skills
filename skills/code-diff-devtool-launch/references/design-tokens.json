@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "slug": "code-diff-devtool-launch",
+    "version": "1.0.0",
+    "resolution": { "width": 1920, "height": 1080 },
+    "fps": 30,
+    "default_duration_s": 20.0,
+    "bpm": 116,
+    "beat_duration_s": 0.5172,
+    "beat_map": {
+      "act1_command_pill": [0.0, 2.25],
+      "act2_diff_expand": [2.25, 6.4],
+      "act3_editorial_statement": [6.4, 9.15],
+      "act4_cli_console": [9.15, 11.75],
+      "act5_card_bars": [11.75, 13.5],
+      "act5_card_progress": [13.5, 15.2],
+      "act5_card_metric": [15.2, 17.2],
+      "act6_cli_lockup": [17.2, 20.0]
+    }
+  },
+  "palettes": {
+    "terracotta-chalk": {
+      "label": "Terracotta Chalk",
+      "label_zh": "陶红粉灰",
+      "studio_bg": "#F2F1EB",
+      "studio_grid": "rgba(24, 26, 23, 0.035)",
+      "terminal_bg": "#181B17",
+      "terminal_bar": "#222620",
+      "terminal_border": "rgba(255, 255, 255, 0.08)",
+      "terminal_text": "#ECECE6",
+      "terminal_muted": "#82887E",
+      "card_bg": "#FCFCF9",
+      "card_border": "rgba(24, 26, 23, 0.08)",
+      "ink_primary": "#161815",
+      "ink_secondary": "#6E7068",
+      "accent": "#D45D3A",
+      "accent_soft": "rgba(212, 93, 58, 0.16)",
+      "diff_add": "#46B375",
+      "diff_add_bg": "rgba(70, 179, 117, 0.13)",
+      "diff_del": "#E06852",
+      "diff_del_bg": "rgba(224, 104, 82, 0.14)",
+      "bar_muted": "#DFDDD3"
+    },
+    "cobalt-vellum": {
+      "label": "Cobalt Vellum",
+      "label_zh": "钴蓝雾纸",
+      "studio_bg": "#EFF2F7",
+      "studio_grid": "rgba(18, 24, 38, 0.038)",
+      "terminal_bg": "#111621",
+      "terminal_bar": "#1A2130",
+      "terminal_border": "rgba(215, 228, 255, 0.09)",
+      "terminal_text": "#EDF2FA",
+      "terminal_muted": "#7D8CA6",
+      "card_bg": "#FFFFFF",
+      "card_border": "rgba(18, 24, 38, 0.08)",
+      "ink_primary": "#101522",
+      "ink_secondary": "#626E84",
+      "accent": "#2C68F6",
+      "accent_soft": "rgba(44, 104, 246, 0.16)",
+      "diff_add": "#29B47E",
+      "diff_add_bg": "rgba(41, 180, 126, 0.14)",
+      "diff_del": "#EC5E68",
+      "diff_del_bg": "rgba(236, 94, 104, 0.15)",
+      "bar_muted": "#DCE2EC"
+    },
+    "amber-graphite": {
+      "label": "Amber Graphite",
+      "label_zh": "琥珀石墨",
+      "studio_bg": "#F4F0E8",
+      "studio_grid": "rgba(28, 24, 20, 0.036)",
+      "terminal_bg": "#1C1A17",
+      "terminal_bar": "#27241F",
+      "terminal_border": "rgba(255, 245, 230, 0.08)",
+      "terminal_text": "#F2EDE4",
+      "terminal_muted": "#8F877B",
+      "card_bg": "#FFFDF9",
+      "card_border": "rgba(28, 24, 20, 0.08)",
+      "ink_primary": "#1C1915",
+      "ink_secondary": "#736B60",
+      "accent": "#D9841A",
+      "accent_soft": "rgba(217, 132, 26, 0.16)",
+      "diff_add": "#3CA86D",
+      "diff_add_bg": "rgba(60, 168, 109, 0.14)",
+      "diff_del": "#DF6149",
+      "diff_del_bg": "rgba(223, 97, 73, 0.15)",
+      "bar_muted": "#E3DCD0"
+    }
+  },
+  "typography": {
+    "display_stack": "'SF Pro Display', 'Inter', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif",
+    "mono_stack": "'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace",
+    "scale": {
+      "statement_px": 56,
+      "metric_hero_px": 92,
+      "card_title_px": 38,
+      "terminal_cmd_px": 25,
+      "code_diff_px": 20,
+      "eyebrow_px": 14,
+      "wordmark_px": 23
+    },
+    "tracking": {
+      "statement": "-0.028em",
+      "metric": "-0.04em",
+      "eyebrow": "0.18em",
+      "wordmark": "0.28em"
+    }
+  },
+  "layout": {
+    "safe_margin_x_pct": 8.0,
+    "safe_margin_y_pct": 8.0,
+    "compact_terminal_px": { "width": 980, "height": 192, "radius": 18 },
+    "expanded_terminal_px": { "width": 1440, "height": 730, "radius": 18 },
+    "medium_console_px": { "width": 1060, "height": 340, "radius": 18 },
+    "proof_card_px": { "width": 860, "height": 300, "radius": 22 }
+  },
+  "motion": {
+    "curves": {
+      "window_morph": [0.68, 0.0, 0.18, 1.0],
+      "card_snap_in": [0.16, 1.0, 0.3, 1.0],
+      "bar_spring": [0.22, 1.18, 0.36, 1.0],
+      "progress_glide": [0.25, 0.92, 0.3, 1.0]
+    }
+  },
+  "materials": {
+    "terminal_shadow": "0 38px 92px rgba(18, 20, 16, 0.24), 0 10px 26px rgba(18, 20, 16, 0.14)",
+    "card_shadow": "0 24px 64px rgba(18, 20, 16, 0.08), 0 4px 14px rgba(18, 20, 16, 0.04)",
+    "bar_corner_radius_px": 6
+  }
+}
