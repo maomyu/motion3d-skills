@@ -2,15 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Thin Router](https://img.shields.io/badge/Repo_Size-%3C_200_KB-2563eb.svg)](#architecture--routing-flow)
-[![Free Commercial Assets](https://img.shields.io/badge/Free_MIT_Assets-34_Live-16a34a.svg)](#free-3d--webgl-starter-pack-8-mit-sites)
-[![Live MCP Catalog](https://img.shields.io/badge/Live_MCP_Catalog-271%2B_Assets-7c3aed.svg)](https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)
-[![Road to 50+50](https://img.shields.io/badge/Road_to_50%2B50-34%2F100_Unlocked-ea580c.svg)](#road-to-5050-community-unlock-tracker)
+[![Free Commercial Assets](https://img.shields.io/badge/Free_MIT_Assets-35_Live-16a34a.svg)](#free-3d--webgl-starter-pack-9-mit-sites)
+[![Live MCP Catalog](https://img.shields.io/badge/Live_MCP_Catalog-281%2B_Assets-7c3aed.svg)](https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)
+[![Road to 50+50](https://img.shields.io/badge/Road_to_50%2B50-35%2F100_Unlocked-ea580c.svg)](#road-to-5050-community-unlock-tracker)
 
-**One thin Agent Router Skill (`< 200 KB`) that dispatches 34 permanently free commercial 3D/WebGL web templates & HTML-to-MP4 Visual Video Skills out of the box—and seamlessly queries all 271+ live assets via official [`motion3d-mcp`](https://github.com/maomyu/motion3d-mcp) when free presets aren't enough.**
+**One thin Agent Router Skill (`< 200 KB`) that dispatches 35 permanently free commercial 3D/WebGL web templates & HTML-to-MP4 Visual Video Skills out of the box—and seamlessly queries all 281+ live assets via official [`motion3d-mcp`](https://github.com/maomyu/motion3d-mcp) when free presets aren't enough.**
 
 Built for **Claude Code, Cursor, OpenAI Codex, Antigravity, OpenClaw, Windsurf, and Cline**.
 
-> Looking for the full curated directory of all 76 live 3D websites + engineering resources? See [**awesome-3d-ai-websites**](https://github.com/maomyu/awesome-3d-ai-websites) or browse live 60fps demos at [**motion3d.dev**](https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch).
+> Looking for the full curated directory of all 86 live 3D websites + engineering resources? See [**awesome-3d-ai-websites**](https://github.com/maomyu/awesome-3d-ai-websites) or browse live 60fps demos at [**motion3d.dev**](https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch).
 
 ---
 
@@ -20,7 +20,7 @@ Built for **Claude Code, Cursor, OpenAI Codex, Antigravity, OpenClaw, Windsurf, 
 # 1. Install the thin Motion3D Router Skill + 3 offline starter skills
 npx skills add maomyu/motion3d-skills
 
-# 2. Connect official Motion3D MCP Server (zero API key needed for all 34 free assets!)
+# 2. Connect official Motion3D MCP Server (zero API key needed for all 35 free assets!)
 claude mcp add motion3d -- npx -y motion3d-mcp
 ```
 
@@ -48,13 +48,13 @@ npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
 Every GitHub Star helps unlock more permanently free MIT commercial 3D websites and Visual Video Skills as our original studio catalog scales:
 
 ```text
-Progress: [███████░░░░░░░░░░░░░] 34 / 100 Free Assets Unlocked (34%)
-          └─ v1.0 Live Now: 8 Free 3D Sites + 26 Free Video Skills (12.5% of 271 live catalog)
+Progress: [███████░░░░░░░░░░░░░] 35 / 100 Free Assets Unlocked (35%)
+          └─ v1.0 Live Now: 9 Free 3D Sites + 26 Free Video Skills (12.5% of 281 live catalog)
 ```
 
 | Milestone | Trigger Target | Free 3D/WebGL Sites | Free Video Skills | Total Free (MIT) | Status |
 |---|---|---:|---:|---:|---|
-| **v1.0 (Live Now)** | Launch Baseline (`76 + 195 = 271` live catalog) | **8** | **26** | **34** (`12.5%`) | **Live** |
+| **v1.0 (Live Now)** | Launch Baseline (`86 + 195 = 281` live catalog) | **9** | **26** | **35** (`12.5%`) | **Live** |
 | **Milestone 1** | `300 ★` & `120 + 240` live catalog | **15** | **32** | **47** | Upcoming |
 | **Milestone 2** | `1,000 ★` & `200 + 300` live catalog | **25** | **40** | **65** | Planned |
 | **Milestone 3** | `2,500 ★` & `350 + 350` live catalog | **50** | **50** | **100** | Goal |
@@ -67,21 +67,22 @@ This repository intentionally stays **text-only and `< 200 KB`** (no bloated MP4
 
 | Skill Directory | Role | Format / Stack | Offline Ready? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill** + full 34-asset local index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + deterministic renderer ([`render_video.py`](skills/motion3d/scripts/render_video.py), [`render-protocol.md`](skills/motion3d/references/render-protocol.md)) | Routes Track A (3D Web) & Track B (Video) + 271+ MCP fallback | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill** + full 35-asset local index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + deterministic renderer ([`render_video.py`](skills/motion3d/scripts/render_video.py), [`render-protocol.md`](skills/motion3d/references/render-protocol.md)) | Routes Track A (3D Web) & Track B (Video) + 281+ MCP fallback | Yes |
 | [`skills/code-diff-devtool-launch`](skills/code-diff-devtool-launch/SKILL.md) | **Bundled Starter #1** — Developer-tool & CLI launch film | `16:9` · `1920×1080` · `20s` · 3 palettes + shot grammar + offline renderer | Yes |
 | [`skills/vertical-velocity-sting`](skills/vertical-velocity-sting/SKILL.md) | **Bundled Starter #2** — High-key vertical UI motion sting | `9:16` · `1080×1920` · `12s` · 3 palettes + shot grammar + offline renderer | Yes |
 | [`skills/dither-tide-shader`](skills/dither-tide-shader/SKILL.md) | **Bundled Starter #3** — 4-color Bayer ordered-dither fluid shader | `WebGL2 / GLSL` · `60fps` · Complete 8-file runnable source in `references/demo/` + Shadcn CLI | Yes |
 
 ---
 
-## Free 3D & WebGL Starter Pack (8 MIT Sites)
+## Free 3D & WebGL Starter Pack (9 MIT Sites)
 
-All 8 permanent free 3D/WebGL works run live at 60fps in your browser and install anonymously via **Shadcn CLI** (`npx shadcn@latest add`) or **`motion3d-mcp`** (`install_motion3d_asset`):
+All 9 permanent free 3D/WebGL works run live at 60fps in your browser and install anonymously via **Shadcn CLI** (`npx shadcn@latest add`) or **`motion3d-mcp`** (`install_motion3d_asset`):
 
 | Preview | Asset & Stack | Category | Live Demo & 1-Line Install |
 |---|---|---|---|
 | <img src="https://motion3d.dev/media/stratum-echo/cover.webp" width="190" alt="Stratum Echo" /> | **Stratum — Abyssal 3D Bathymetric Crystal Hero**<br>`Three.js` · `WebGL / GLSL` · Dark | Hero Landing | [Live 60fps](https://motion3d.dev/preview/stratum-echo/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) · [Details](https://motion3d.dev/works/stratum-echo/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)<br>`npx shadcn@latest add https://motion3d.dev/r/stratum-echo.json` |
 | <img src="https://motion3d.dev/media/dither-tide/cover.webp" width="190" alt="Dither Tide" /> | **Dither Tide — 4-Color Ordered Dither Fluid Shader** *(Bundled)*<br>`WebGL / GLSL` · `HTML5` · Dark | WebGL Shader | [Live 60fps](https://motion3d.dev/preview/dither-tide/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) · [Details](https://motion3d.dev/works/dither-tide/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)<br>`npx shadcn@latest add https://motion3d.dev/r/dither-tide.json` |
+| <img src="https://motion3d.dev/media/halftone-swell/cover.webp" width="190" alt="Halftone Swell" /> | **Swell Optics — Halftone Swell 45° Fluid WebGL2 Shader**<br>`WebGL / GLSL` · `HTML5` · Light | WebGL Shader | [Live 60fps](https://motion3d.dev/preview/halftone-swell/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) · [Details](https://motion3d.dev/works/halftone-swell/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)<br>`npx shadcn@latest add https://motion3d.dev/r/halftone-swell.json` |
 | <img src="https://motion3d.dev/media/pelagic-glass/cover.webp" width="190" alt="Pelagic Glass" /> | **Pelagic Glass — Subsurface Caustics WebGL2 Shader**<br>`WebGL / GLSL` · `HTML5` · Dark | WebGL Shader | [Live 60fps](https://motion3d.dev/preview/pelagic-glass/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) · [Details](https://motion3d.dev/works/pelagic-glass/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)<br>`npx shadcn@latest add https://motion3d.dev/r/pelagic-glass.json` |
 | <img src="https://motion3d.dev/media/noctis-loom/cover.webp" width="190" alt="Noctis Loom" /> | **Noctis Loom — Harmonic Silk Ribbon WebGL2 Shader**<br>`WebGL / GLSL` · `HTML5` · Dark | WebGL Shader | [Live 60fps](https://motion3d.dev/preview/noctis-loom/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) · [Details](https://motion3d.dev/works/noctis-loom/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)<br>`npx shadcn@latest add https://motion3d.dev/r/noctis-loom.json` |
 | <img src="https://motion3d.dev/media/nocturne-veil/cover.webp" width="190" alt="Nocturne Veil" /> | **Nocturne Veil — 35mm Film-Grain Aurora Mesh Shader**<br>`WebGL / GLSL` · `HTML5` · Dark | WebGL Shader | [Live 60fps](https://motion3d.dev/preview/nocturne-veil/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) · [Details](https://motion3d.dev/works/nocturne-veil/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)<br>`npx shadcn@latest add https://motion3d.dev/r/nocturne-veil.json` |
@@ -119,11 +120,11 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
 [Step 1] Intent Classification ──► Track A: 3D/WebGL Site  |  Track B: 1080p Visual Video
        │
        ▼
-[Step 2] Read local catalog-index.json (34 Free MIT Assets: 8 3D + 26 Video Skills)
+[Step 2] Read local catalog-index.json (35 Free MIT Assets: 9 3D + 26 Video Skills)
        │
        ├──► Match in 3 Bundled Starters? ──► Execute immediately offline (0 external calls)
-       ├──► Match in 34 Free Assets?     ──► Anonymous motion3d-mcp install OR Shadcn CLI
-       └──► Need deeper Pro catalog?     ──► Query all 271+ live assets via motion3d-mcp
+       ├──► Match in 35 Free Assets?     ──► Anonymous motion3d-mcp install OR Shadcn CLI
+       └──► Need deeper Pro catalog?     ──► Query all 281+ live assets via motion3d-mcp
                                               (search_motion3d_works / search_motion3d_skills)
 ```
 
@@ -131,8 +132,8 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
 
 ## Commercial License Summary
 
-- **This Router Repo & All 34 Free Starter Assets**: Licensed under the **[MIT License](LICENSE)** — free for personal and commercial client projects, no attribution gate, no trial expiration.
-- **Full Pro Catalog (76+ 3D Sites & 195+ Visual Video Skills)**: Governed by the [Motion3D Commercial License](https://motion3d.dev/licensing/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch). Members authenticate `motion3d-mcp` with a personal `m3d_...` API token (`MOTION3D_API_KEY`) from [motion3d.dev/plans](https://motion3d.dev/plans/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch).
+- **This Router Repo & All 35 Free Starter Assets**: Licensed under the **[MIT License](LICENSE)** — free for personal and commercial client projects, no attribution gate, no trial expiration.
+- **Full Pro Catalog (86+ 3D Sites & 195+ Visual Video Skills)**: Governed by the [Motion3D Commercial License](https://motion3d.dev/licensing/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch). Members authenticate `motion3d-mcp` with a personal `m3d_...` API token (`MOTION3D_API_KEY`) from [motion3d.dev/plans](https://motion3d.dev/plans/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch).
 
 ---
 
@@ -140,11 +141,11 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
 
 **`motion3d-skills`** 是 [Motion3D](https://motion3d.dev/zh/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch) 官方推出的轻量级 AI Agent 调度技能包（全仓 `< 200 KB`），适配 **Claude Code、Cursor、Codex、Antigravity、OpenClaw** 等主流编程智能体：
 
-- **开箱即用 34 套永久免费 MIT 商业资产**：内置 **8 套免费 3D/WebGL 网站/着色器**与 **26 套免费 HTML-to-MP4 视觉视频 Skill** 完整索引，并自带 3 套离线精简起步 Skill（代码 Diff 发布片、9:16 竖屏交互快闪、4 色 Bayer 抖动流体 WebGL2 着色器）。
+- **开箱即用 35 套永久免费 MIT 商业资产**：内置 **9 套免费 3D/WebGL 网站/着色器**与 **26 套免费 HTML-to-MP4 视觉视频 Skill** 完整索引，并自带 3 套离线精简起步 Skill（代码 Diff 发布片、9:16 竖屏交互快闪、4 色 Bayer 抖动流体 WebGL2 着色器）。
 - **两行命令完成部署**：
   ```bash
   npx skills add maomyu/motion3d-skills
   claude mcp add motion3d -- npx -y motion3d-mcp
   ```
-- **免费优先 + 全库 271+ 实时检索**：先匹配本地 34 套免费资产（支持匿名零 Key 安装或 Shadcn CLI 一键接入），当免费资产无法覆盖复杂整站或定制发布片时，自动通过 `motion3d-mcp` 实时检索全部 **76 套原创 3D 交互网站 + 195 套视觉视频技能**并返回在线预览链接。
-- **Road to 50+50 社区解锁计划**：当前 v1.0 已解锁 `8 + 26 = 34` 套永久免费资产，随 Star 里程碑（`300 ★ → 1,000 ★ → 2,500 ★`）逐步免费解锁至 `50 套 3D 网站 + 50 套视频技能`。
+- **免费优先 + 全库 281+ 实时检索**：先匹配本地 35 套免费资产（支持匿名零 Key 安装或 Shadcn CLI 一键接入），当免费资产无法覆盖复杂整站或定制发布片时，自动通过 `motion3d-mcp` 实时检索全部 **86 套原创 3D 交互网站 + 195 套视觉视频技能**并返回在线预览链接。
+- **Road to 50+50 社区解锁计划**：当前 v1.0 已解锁 `9 + 26 = 35` 套永久免费资产，随 Star 里程碑（`300 ★ → 1,000 ★ → 2,500 ★`）逐步免费解锁至 `50 套 3D 网站 + 50 套视频技能`。
