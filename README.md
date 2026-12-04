@@ -2,9 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Thin Router](https://img.shields.io/badge/Repo_Size-%3C_200_KB-2563eb.svg)](#architecture--routing-flow)
-[![Free Commercial Assets](https://img.shields.io/badge/Free_MIT_Assets-35_Live-16a34a.svg)](#free-3d--webgl-starter-pack-9-mit-sites)
-[![Live MCP Catalog](https://img.shields.io/badge/Live_MCP_Catalog-281%2B_Assets-7c3aed.svg)](https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)
-[![Road to 50+50](https://img.shields.io/badge/Road_to_50%2B50-35%2F100_Unlocked-ea580c.svg)](#road-to-5050-community-unlock-tracker)
+[![Free Commercial Assets](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.free_total&suffix=%20Live&label=Free%20MIT%20Assets&color=16a34a)](#free-3d--webgl-starter-pack-9-mit-sites)
+[![Live MCP Catalog](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.all_total&suffix=%2B%20Assets&label=Live%20MCP%20Catalog&color=7c3aed)](https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch)
+[![Road to 50+50](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.free_total&suffix=%2F100%20Unlocked&label=Road%20to%2050%2B50&color=ea580c)](#road-to-5050-community-unlock-tracker)
 
 **One thin Agent Router Skill (`< 200 KB`) that dispatches 35 permanently free commercial 3D/WebGL web templates & HTML-to-MP4 Visual Video Skills out of the box—and seamlessly queries all 281+ live assets via official [`motion3d-mcp`](https://github.com/maomyu/motion3d-mcp) when free presets aren't enough.**
 
