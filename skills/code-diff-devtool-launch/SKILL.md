@@ -4,8 +4,11 @@ description: Direct a 20s 16:9 architectural developer-tool launch film with a f
 license: MIT
 metadata:
   author: Motion3D
-  version: "1.1.0"
+  version: "2.0.0"
+  pillar: video-skills
+  skill_group: commercial
   category: ui-demo
+  difficulty: intermediate
   tier: free
   aspect_ratio: "16:9"
   resolution: "1920x1080"

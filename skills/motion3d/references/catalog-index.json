@@ -1,58 +1,556 @@
 {
-  "schema_version": "1.0.0",
-  "source": "https://motion3d.dev/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+  "schema_version": "2.0.0",
+  "taxonomy_version": "2.0.0",
+  "updated_at": "2026-12-05",
+  "source": "https://motion3d.dev/",
   "mcp_server": "npx -y motion3d-mcp",
-  "roadmap_milestone": "v1.0 (35 Free: 9 3D Sites + 26 Video Skills — Road to 50+50)",
+  "roadmap_milestone": "v2.0 (35 Free MIT: 9 3D Works + 26 Video Skills + 2 Free Browser Tools — Road to 50+50)",
   "live_catalog_counts": {
     "works_total": 86,
     "works_free": 9,
     "skills_total": 195,
     "skills_free": 26,
+    "skills_pro": 169,
+    "tools_total": 2,
     "all_total": 281,
     "all_free": 35
+  },
+  "pillars": [
+    {
+      "key": "websites",
+      "en": "3D Websites",
+      "zh": "3D 整站",
+      "nav_label_en": "Websites",
+      "route": "/templates/",
+      "url": "https://motion3d.dev/templates/",
+      "item_type": "web",
+      "total": 26,
+      "subcategories": [
+        {
+          "key": "full-website",
+          "en": "Full Websites",
+          "zh": "品牌与官网整站",
+          "route": "/templates/full-website/",
+          "url": "https://motion3d.dev/templates/full-website/",
+          "total": 7
+        },
+        {
+          "key": "ecommerce-store",
+          "en": "3D E-Commerce",
+          "zh": "3D 电商与商品站",
+          "route": "/templates/ecommerce-store/",
+          "url": "https://motion3d.dev/templates/ecommerce-store/",
+          "total": 11
+        },
+        {
+          "key": "portfolio-studio",
+          "en": "Studios & Portfolios",
+          "zh": "工作室与作品集",
+          "route": "/templates/portfolio-studio/",
+          "url": "https://motion3d.dev/templates/portfolio-studio/",
+          "total": 3
+        },
+        {
+          "key": "scroll-film",
+          "en": "Scroll Films",
+          "zh": "滚屏叙事大片",
+          "route": "/templates/scroll-film/",
+          "url": "https://motion3d.dev/templates/scroll-film/",
+          "total": 5
+        }
+      ]
+    },
+    {
+      "key": "sections",
+      "en": "Sections",
+      "zh": "首屏与区块",
+      "nav_label_en": "Sections",
+      "route": "/sections/",
+      "url": "https://motion3d.dev/sections/",
+      "item_type": "web",
+      "total": 27,
+      "subcategories": [
+        {
+          "key": "hero-section",
+          "en": "3D & WebGL Heroes",
+          "zh": "3D 与 WebGL 首屏",
+          "route": "/sections/hero-section/",
+          "url": "https://motion3d.dev/sections/hero-section/",
+          "total": 14
+        },
+        {
+          "key": "scroll-section",
+          "en": "Scroll Sections",
+          "zh": "滚屏交互章节",
+          "route": "/sections/scroll-section/",
+          "url": "https://motion3d.dev/sections/scroll-section/",
+          "total": 4
+        },
+        {
+          "key": "product-stage",
+          "en": "3D Product Stages",
+          "zh": "3D 产品展示台",
+          "route": "/sections/product-stage/",
+          "url": "https://motion3d.dev/sections/product-stage/",
+          "total": 7
+        },
+        {
+          "key": "interactive-footer",
+          "en": "Interactive Footers",
+          "zh": "交互页脚与过渡区",
+          "route": "/sections/interactive-footer/",
+          "url": "https://motion3d.dev/sections/interactive-footer/",
+          "total": 2
+        }
+      ]
+    },
+    {
+      "key": "components",
+      "en": "Components",
+      "zh": "交互组件",
+      "nav_label_en": "Components",
+      "route": "/components/",
+      "url": "https://motion3d.dev/components/",
+      "item_type": "web",
+      "total": 15,
+      "subcategories": [
+        {
+          "key": "3d-ui",
+          "en": "3D UI & Spatial Cards",
+          "zh": "3D 卡片与空间组件",
+          "route": "/components/3d-ui/",
+          "url": "https://motion3d.dev/components/3d-ui/",
+          "total": 4
+        },
+        {
+          "key": "micro-interaction",
+          "en": "Micro-Interactions",
+          "zh": "微交互与拟物控件",
+          "route": "/components/micro-interaction/",
+          "url": "https://motion3d.dev/components/micro-interaction/",
+          "total": 3
+        },
+        {
+          "key": "navigation-layout",
+          "en": "Navigation & Bento",
+          "zh": "导航与展陈布局",
+          "route": "/components/navigation-layout/",
+          "url": "https://motion3d.dev/components/navigation-layout/",
+          "total": 2
+        },
+        {
+          "key": "data-hud",
+          "en": "Dashboards & HUD",
+          "zh": "仪表盘与数据终端",
+          "route": "/components/data-hud/",
+          "url": "https://motion3d.dev/components/data-hud/",
+          "total": 6
+        }
+      ]
+    },
+    {
+      "key": "scenes-shaders",
+      "en": "Scenes & Shaders",
+      "zh": "场景与着色器",
+      "nav_label_en": "Shaders & 3D",
+      "route": "/scenes-shaders/",
+      "url": "https://motion3d.dev/scenes-shaders/",
+      "item_type": "web",
+      "total": 18,
+      "subcategories": [
+        {
+          "key": "3d-scene",
+          "en": "3D Scenes",
+          "zh": "独立 3D 场景",
+          "route": "/scenes-shaders/3d-scene/",
+          "url": "https://motion3d.dev/scenes-shaders/3d-scene/",
+          "total": 5
+        },
+        {
+          "key": "webgl-shader",
+          "en": "WebGL Shaders",
+          "zh": "GLSL 着色器",
+          "route": "/scenes-shaders/webgl-shader/",
+          "url": "https://motion3d.dev/scenes-shaders/webgl-shader/",
+          "total": 8
+        },
+        {
+          "key": "ambient-background",
+          "en": "Ambient Backgrounds",
+          "zh": "无缝循环背景",
+          "route": "/scenes-shaders/ambient-background/",
+          "url": "https://motion3d.dev/scenes-shaders/ambient-background/",
+          "total": 5
+        }
+      ]
+    },
+    {
+      "key": "video-skills",
+      "en": "Video Skills",
+      "zh": "视频 Skills",
+      "nav_label_en": "Video Skills",
+      "route": "/skills/",
+      "url": "https://motion3d.dev/skills/",
+      "item_type": "skill",
+      "total": 195,
+      "groups": [
+        {
+          "key": "commercial",
+          "en": "Commercial & Launch",
+          "zh": "商业营销组",
+          "total": 127,
+          "categories": [
+            "launch-film",
+            "ui-demo",
+            "brand-ident",
+            "social-short"
+          ]
+        },
+        {
+          "key": "editorial-craft",
+          "en": "Editorial & Motion Craft",
+          "zh": "内容与镜头组",
+          "total": 68,
+          "categories": [
+            "explainer",
+            "motion-craft",
+            "shot-pack"
+          ]
+        }
+      ],
+      "subcategories": [
+        {
+          "key": "launch-film",
+          "en": "Launch Film",
+          "zh": "产品发布片",
+          "route": "/skills/launch-film/",
+          "url": "https://motion3d.dev/skills/launch-film/",
+          "group": "commercial",
+          "total": 41
+        },
+        {
+          "key": "ui-demo",
+          "en": "UI Demo",
+          "zh": "产品界面演示",
+          "route": "/skills/ui-demo/",
+          "url": "https://motion3d.dev/skills/ui-demo/",
+          "group": "commercial",
+          "total": 37
+        },
+        {
+          "key": "brand-ident",
+          "en": "Brand Ident",
+          "zh": "品牌片头",
+          "route": "/skills/brand-ident/",
+          "url": "https://motion3d.dev/skills/brand-ident/",
+          "group": "commercial",
+          "total": 23
+        },
+        {
+          "key": "social-short",
+          "en": "Social Short",
+          "zh": "社媒短片",
+          "route": "/skills/social-short/",
+          "url": "https://motion3d.dev/skills/social-short/",
+          "group": "commercial",
+          "total": 26
+        },
+        {
+          "key": "explainer",
+          "en": "Explainer",
+          "zh": "叙事解说",
+          "route": "/skills/explainer/",
+          "url": "https://motion3d.dev/skills/explainer/",
+          "group": "editorial-craft",
+          "total": 28
+        },
+        {
+          "key": "motion-craft",
+          "en": "Motion Craft",
+          "zh": "风格动效",
+          "route": "/skills/motion-craft/",
+          "url": "https://motion3d.dev/skills/motion-craft/",
+          "group": "editorial-craft",
+          "total": 22
+        },
+        {
+          "key": "shot-pack",
+          "en": "Shot Pack",
+          "zh": "原子镜头包",
+          "route": "/skills/shot-pack/",
+          "url": "https://motion3d.dev/skills/shot-pack/",
+          "group": "editorial-craft",
+          "total": 18
+        }
+      ]
+    },
+    {
+      "key": "assets-tools",
+      "en": "Assets & Tools",
+      "zh": "素材与工具",
+      "nav_label_en": "Tools & MCP",
+      "route": "/tools/",
+      "url": "https://motion3d.dev/tools/",
+      "item_type": "tool",
+      "total": 2,
+      "subcategories": [
+        {
+          "key": "browser-tools",
+          "en": "Browser 3D Tools",
+          "zh": "在线 3D 工具",
+          "route": "/tools/",
+          "url": "https://motion3d.dev/tools/",
+          "total": 2,
+          "items": [
+            {
+              "slug": "webgl-hero-generator",
+              "en": "WebGL Hero Generator",
+              "zh": "WebGL 首屏生成器",
+              "route": "/tools/webgl-hero-generator/",
+              "url": "https://motion3d.dev/tools/webgl-hero-generator/"
+            },
+            {
+              "slug": "3d-showcase-mockup",
+              "en": "3D Showcase Mockup",
+              "zh": "3D 展台样机工具",
+              "route": "/tools/3d-showcase-mockup/",
+              "url": "https://motion3d.dev/tools/3d-showcase-mockup/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "key": "ai-tech",
+      "en": "AI & Frontier Tech",
+      "zh": "AI 与前沿科技",
+      "route": "/industry/ai-tech/",
+      "url": "https://motion3d.dev/industry/ai-tech/",
+      "total": 16
+    },
+    {
+      "key": "saas-fintech",
+      "en": "SaaS & Fintech",
+      "zh": "SaaS 与金融",
+      "route": "/industry/saas-fintech/",
+      "url": "https://motion3d.dev/industry/saas-fintech/",
+      "total": 8
+    },
+    {
+      "key": "ecommerce-dtc",
+      "en": "Ecommerce & DTC",
+      "zh": "电商与消费品",
+      "route": "/industry/ecommerce-dtc/",
+      "url": "https://motion3d.dev/industry/ecommerce-dtc/",
+      "total": 6
+    },
+    {
+      "key": "luxury-fashion",
+      "en": "Luxury, Fashion & Fragrance",
+      "zh": "奢品时尚与香氛",
+      "route": "/industry/luxury-fashion/",
+      "url": "https://motion3d.dev/industry/luxury-fashion/",
+      "total": 9
+    },
+    {
+      "key": "studio-portfolio",
+      "en": "Design Studio & Portfolio",
+      "zh": "设计工作室与作品集",
+      "route": "/industry/studio-portfolio/",
+      "url": "https://motion3d.dev/industry/studio-portfolio/",
+      "total": 12
+    },
+    {
+      "key": "architecture-travel",
+      "en": "Architecture, Space & Travel",
+      "zh": "建筑空间与旅居",
+      "route": "/industry/architecture-travel/",
+      "url": "https://motion3d.dev/industry/architecture-travel/",
+      "total": 12
+    },
+    {
+      "key": "automotive-hardware",
+      "en": "Automotive, Mobility & Hardware",
+      "zh": "汽车出行与硬件工业",
+      "route": "/industry/automotive-hardware/",
+      "url": "https://motion3d.dev/industry/automotive-hardware/",
+      "total": 10
+    },
+    {
+      "key": "culture-food-media",
+      "en": "Culture, Food & Media",
+      "zh": "文化艺术饮食与娱乐",
+      "route": "/industry/culture-food-media/",
+      "url": "https://motion3d.dev/industry/culture-food-media/",
+      "total": 13
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "3d-object",
+      "en": "3D Objects & Worlds",
+      "zh": "3D 模型与空间物体",
+      "total": 46
+    },
+    {
+      "key": "scroll-choreography",
+      "en": "Scroll Choreography",
+      "zh": "滚动编排与分镜",
+      "total": 25
+    },
+    {
+      "key": "cursor-physics",
+      "en": "Cursor & Physics",
+      "zh": "光标与物理交互",
+      "total": 70
+    },
+    {
+      "key": "configurator-cart",
+      "en": "Configurator & Cart",
+      "zh": "配置器与购物车",
+      "total": 13
+    },
+    {
+      "key": "live-controller",
+      "en": "Live Parameter Controller",
+      "zh": "实时调参面板",
+      "total": 14
+    },
+    {
+      "key": "audio-reactive",
+      "en": "Audio & Sound Synthesis",
+      "zh": "音频交互与声学",
+      "total": 23
+    }
+  ],
+  "difficulties": [
+    {
+      "key": "beginner",
+      "en": "Beginner",
+      "zh": "快速上手",
+      "works_total": 7,
+      "skills_total": 15
+    },
+    {
+      "key": "intermediate",
+      "en": "Intermediate",
+      "zh": "进阶导演",
+      "works_total": 37,
+      "skills_total": 97
+    },
+    {
+      "key": "advanced",
+      "en": "Advanced",
+      "zh": "旗舰制作",
+      "works_total": 42,
+      "skills_total": 83
+    }
+  ],
+  "themes": [
+    {
+      "key": "dark",
+      "en": "Dark",
+      "zh": "深色暗调",
+      "total": 47
+    },
+    {
+      "key": "light",
+      "en": "Light",
+      "zh": "浅色明亮",
+      "total": 33
+    },
+    {
+      "key": "editorial-color",
+      "en": "Editorial Color",
+      "zh": "撞色编辑",
+      "total": 6
+    }
+  ],
+  "skill_groups": {
+    "commercial": 127,
+    "editorial-craft": 68
   },
   "skill_categories": [
     {
       "key": "launch-film",
+      "group": "commercial",
       "en": "Launch Film",
       "zh": "产品发布片",
+      "route": "/skills/launch-film/",
+      "url": "https://motion3d.dev/skills/launch-film/",
       "total": 41
     },
     {
       "key": "ui-demo",
+      "group": "commercial",
       "en": "UI Demo",
       "zh": "产品界面演示",
+      "route": "/skills/ui-demo/",
+      "url": "https://motion3d.dev/skills/ui-demo/",
       "total": 37
     },
     {
       "key": "brand-ident",
+      "group": "commercial",
       "en": "Brand Ident",
       "zh": "品牌片头",
+      "route": "/skills/brand-ident/",
+      "url": "https://motion3d.dev/skills/brand-ident/",
       "total": 23
     },
     {
       "key": "social-short",
+      "group": "commercial",
       "en": "Social Short",
       "zh": "社媒短片",
+      "route": "/skills/social-short/",
+      "url": "https://motion3d.dev/skills/social-short/",
       "total": 26
     },
     {
       "key": "explainer",
+      "group": "editorial-craft",
       "en": "Explainer",
       "zh": "叙事解说",
+      "route": "/skills/explainer/",
+      "url": "https://motion3d.dev/skills/explainer/",
       "total": 28
     },
     {
       "key": "motion-craft",
+      "group": "editorial-craft",
       "en": "Motion Craft",
       "zh": "风格动效",
+      "route": "/skills/motion-craft/",
+      "url": "https://motion3d.dev/skills/motion-craft/",
       "total": 22
     },
     {
       "key": "shot-pack",
+      "group": "editorial-craft",
       "en": "Shot Pack",
       "zh": "原子镜头包",
+      "route": "/skills/shot-pack/",
+      "url": "https://motion3d.dev/skills/shot-pack/",
       "total": 18
+    }
+  ],
+  "browser_tools": [
+    {
+      "slug": "webgl-hero-generator",
+      "en": "WebGL Hero Generator",
+      "zh": "WebGL 首屏生成器",
+      "route": "/tools/webgl-hero-generator/",
+      "url": "https://motion3d.dev/tools/webgl-hero-generator/"
+    },
+    {
+      "slug": "3d-showcase-mockup",
+      "en": "3D Showcase Mockup",
+      "zh": "3D 展台样机工具",
+      "route": "/tools/3d-showcase-mockup/",
+      "url": "https://motion3d.dev/tools/3d-showcase-mockup/"
     }
   ],
   "free_works": [
@@ -60,15 +558,22 @@
       "slug": "nocturne-veil",
       "title_en": "Nocturne Veil — 35mm Film-Grain Aurora Mesh Shader",
       "title_zh": "Nocturne Veil 35mm 胶片颗粒极光光球 WebGL 着色器",
-      "category": "webgl-shader",
+      "pillar": "scenes-shaders",
+      "pillar_en": "Scenes & Shaders",
+      "category": "ambient-background",
+      "category_en": "Ambient Backgrounds",
+      "industry": "studio-portfolio",
+      "industry_en": "Design Studio & Portfolio",
+      "capabilities": [
+        "cursor-physics",
+        "live-controller"
+      ],
       "theme": "dark",
+      "difficulty": "beginner",
+      "has_controller": true,
       "tech_stack": [
         "WebGL / GLSL",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics",
-        "glsl-shader"
       ],
       "tags": [
         "webgl",
@@ -76,12 +581,13 @@
         "film-grain",
         "ambient-shader",
         "gaussian-orbs",
-        "chromatic-bloom"
+        "chromatic-bloom",
+        "seamless-loop"
       ],
       "summary": "Seamless 12.0-second WebGL2 35mm film-grain aurora mesh shader orbiting four warm apricot, rose, violet, and pearl Gaussian light-fields across deep obsidian with screen-locked analog micro-grain.",
       "cover_url": "https://motion3d.dev/media/nocturne-veil/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/nocturne-veil/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/nocturne-veil/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/nocturne-veil/index.html",
+      "page_url": "https://motion3d.dev/works/nocturne-veil/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/nocturne-veil.json",
       "install_cmd": "install_motion3d_asset(slug='nocturne-veil', type='work')",
       "bundled_skill": null
@@ -90,14 +596,21 @@
       "slug": "cairn-seal",
       "title_en": "Cairn — Tactile Celadon Vault Seal Pill",
       "title_zh": "Cairn 拟物青瓷保险库印章交互组件",
-      "category": "interactive-ui",
+      "pillar": "components",
+      "pillar_en": "Components",
+      "category": "micro-interaction",
+      "category_en": "Micro-Interactions",
+      "industry": "saas-fintech",
+      "industry_en": "SaaS & Fintech",
+      "capabilities": [
+        "cursor-physics"
+      ],
       "theme": "light",
+      "difficulty": "beginner",
+      "has_controller": false,
       "tech_stack": [
         "Vanilla JS / CSS3",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics"
       ],
       "tags": [
         "micro-interaction",
@@ -105,12 +618,14 @@
         "soft-skeuomorphism",
         "tactile-ui",
         "state-machine",
-        "spring-physics"
+        "spring-physics",
+        "progress-button",
+        "css-craft"
       ],
       "summary": "Tactile celadon-ceramic soft-skeuomorphic pill control featuring a 5-stage directional spring state machine, non-linear recessed progress sweep, and crisp checkmark-to-label reveal.",
       "cover_url": "https://motion3d.dev/media/cairn-seal/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/cairn-seal/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/cairn-seal/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/cairn-seal/index.html",
+      "page_url": "https://motion3d.dev/works/cairn-seal/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/cairn-seal.json",
       "install_cmd": "install_motion3d_asset(slug='cairn-seal', type='work')",
       "bundled_skill": null
@@ -119,15 +634,22 @@
       "slug": "halftone-swell",
       "title_en": "Swell Optics — Halftone Swell 45° Fluid WebGL2 Shader",
       "title_zh": "Swell Optics 45° 石版半调圆点流体波前 WebGL2 着色器",
+      "pillar": "scenes-shaders",
+      "pillar_en": "Scenes & Shaders",
       "category": "webgl-shader",
+      "category_en": "WebGL Shaders",
+      "industry": "studio-portfolio",
+      "industry_en": "Design Studio & Portfolio",
+      "capabilities": [
+        "cursor-physics",
+        "live-controller"
+      ],
       "theme": "light",
+      "difficulty": "beginner",
+      "has_controller": true,
       "tech_stack": [
         "WebGL / GLSL",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics",
-        "glsl-shader"
       ],
       "tags": [
         "webgl2",
@@ -141,8 +663,8 @@
       ],
       "summary": "Free zero-dependency WebGL2 45° archival halftone fluid shader rendering a 10.000s closed-orbit laminar monochrome wave across warm rag paper with spring cursor gravity ripples and Light/Dark polarity switch.",
       "cover_url": "https://motion3d.dev/media/halftone-swell/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/halftone-swell/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/halftone-swell/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/halftone-swell/index.html",
+      "page_url": "https://motion3d.dev/works/halftone-swell/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/halftone-swell.json",
       "install_cmd": "install_motion3d_asset(slug='halftone-swell', type='work')",
       "bundled_skill": null
@@ -151,14 +673,21 @@
       "slug": "maren-desk",
       "title_en": "Maren — Architectural Practice Treasury Desk",
       "title_zh": "Maren 建筑事务所资金账务工作台",
-      "category": "interactive-ui",
+      "pillar": "components",
+      "pillar_en": "Components",
+      "category": "data-hud",
+      "category_en": "Dashboards & HUD",
+      "industry": "saas-fintech",
+      "industry_en": "SaaS & Fintech",
+      "capabilities": [
+        "cursor-physics"
+      ],
       "theme": "light",
+      "difficulty": "beginner",
+      "has_controller": false,
       "tech_stack": [
         "Vanilla JS / CSS3",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics"
       ],
       "tags": [
         "bento-dashboard",
@@ -166,12 +695,13 @@
         "swiss-minimalism",
         "vermilion-accent",
         "data-visualization",
-        "soft-elevation"
+        "soft-elevation",
+        "interactive-charts"
       ],
       "summary": "Swiss minimalist Bento treasury dashboard for architectural practices, pairing warm alabaster floating surfaces, restrained signal-vermilion accents, and tactile 2px card elevation micro-interactions.",
       "cover_url": "https://motion3d.dev/media/maren-desk/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/maren-desk/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/maren-desk/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/maren-desk/index.html",
+      "page_url": "https://motion3d.dev/works/maren-desk/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/maren-desk.json",
       "install_cmd": "install_motion3d_asset(slug='maren-desk', type='work')",
       "bundled_skill": null
@@ -180,15 +710,21 @@
       "slug": "noctis-loom",
       "title_en": "Noctis Loom — Harmonic Silk Ribbon WebGL2 Shader",
       "title_zh": "Noctis Loom 40 弦珠光丝绸等高波浪 WebGL2 着色器",
-      "category": "webgl-shader",
+      "pillar": "scenes-shaders",
+      "pillar_en": "Scenes & Shaders",
+      "category": "ambient-background",
+      "category_en": "Ambient Backgrounds",
+      "industry": "luxury-fashion",
+      "industry_en": "Luxury, Fashion & Fragrance",
+      "capabilities": [
+        "cursor-physics"
+      ],
       "theme": "dark",
+      "difficulty": "beginner",
+      "has_controller": false,
       "tech_stack": [
         "WebGL / GLSL",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics",
-        "glsl-shader"
       ],
       "tags": [
         "webgl-shader",
@@ -196,12 +732,14 @@
         "harmonic-waves",
         "filament-ribbon",
         "dark-minimal",
-        "simplex-fbm"
+        "simplex-fbm",
+        "seamless-loop",
+        "iridescent-gradient"
       ],
       "summary": "Seamless 10-second WebGL2 harmonic silk-wave shader weaving 40 anti-aliased pearlescent violet-to-amber micro-filaments diagonally across deep obsidian with fluid harmonic breathing.",
       "cover_url": "https://motion3d.dev/media/noctis-loom/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/noctis-loom/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/noctis-loom/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/noctis-loom/index.html",
+      "page_url": "https://motion3d.dev/works/noctis-loom/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/noctis-loom.json",
       "install_cmd": "install_motion3d_asset(slug='noctis-loom', type='work')",
       "bundled_skill": null
@@ -210,15 +748,22 @@
       "slug": "solaia-louvre",
       "title_en": "Solaia — Architectural Louvre Dimmer",
       "title_zh": "Solaia 建筑百叶拟物调光交互组件",
-      "category": "interactive-ui",
+      "pillar": "components",
+      "pillar_en": "Components",
+      "category": "micro-interaction",
+      "category_en": "Micro-Interactions",
+      "industry": "architecture-travel",
+      "industry_en": "Architecture, Space & Travel",
+      "capabilities": [
+        "cursor-physics",
+        "audio-reactive"
+      ],
       "theme": "light",
+      "difficulty": "intermediate",
+      "has_controller": false,
       "tech_stack": [
         "WebGL / GLSL",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics",
-        "glsl-shader"
       ],
       "tags": [
         "interactive-ui",
@@ -226,12 +771,13 @@
         "venetian-blinds",
         "lighting-transition",
         "skeuomorphic-minimal",
-        "physics-microinteraction"
+        "physics-microinteraction",
+        "day-to-dusk"
       ],
       "summary": "Minimal architectural louvre dimmer embedded in a warm plaster wall: click or continuously drag the ceramic toggle to rotate 9 mini blinds, sweep diagonal atrium sunbeams shut, and shift ambient light to dusk.",
       "cover_url": "https://motion3d.dev/media/solaia-louvre/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/solaia-louvre/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/solaia-louvre/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/solaia-louvre/index.html",
+      "page_url": "https://motion3d.dev/works/solaia-louvre/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/solaia-louvre.json",
       "install_cmd": "install_motion3d_asset(slug='solaia-louvre', type='work')",
       "bundled_skill": null
@@ -240,15 +786,22 @@
       "slug": "pelagic-glass",
       "title_en": "Pelagic Glass — Subsurface Caustics WebGL2 Shader",
       "title_zh": "Pelagic Glass 深海次表层焦散折射 WebGL2 着色器",
-      "category": "webgl-shader",
+      "pillar": "scenes-shaders",
+      "pillar_en": "Scenes & Shaders",
+      "category": "ambient-background",
+      "category_en": "Ambient Backgrounds",
+      "industry": "architecture-travel",
+      "industry_en": "Architecture, Space & Travel",
+      "capabilities": [
+        "cursor-physics",
+        "live-controller"
+      ],
       "theme": "dark",
+      "difficulty": "beginner",
+      "has_controller": true,
       "tech_stack": [
         "WebGL / GLSL",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics",
-        "glsl-shader"
       ],
       "tags": [
         "webgl",
@@ -256,12 +809,13 @@
         "underwater-caustics",
         "domain-warping",
         "seamless-loop",
-        "optical-refraction"
+        "optical-refraction",
+        "ambient-generative"
       ],
       "summary": "Seamless 10.000-second closed-orbit WebGL2 optical refraction & subsurface water caustics shader featuring two-stage domain-warped liquid ridges, gossamer secondary filaments, and spring-damped pointer ripples.",
       "cover_url": "https://motion3d.dev/media/pelagic-glass/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/pelagic-glass/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/pelagic-glass/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/pelagic-glass/index.html",
+      "page_url": "https://motion3d.dev/works/pelagic-glass/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/pelagic-glass.json",
       "install_cmd": "install_motion3d_asset(slug='pelagic-glass', type='work')",
       "bundled_skill": null
@@ -270,17 +824,23 @@
       "slug": "stratum-echo",
       "title_en": "Stratum — Abyssal 3D Bathymetric Crystal Hero",
       "title_zh": "Stratum 深海声呐 3D 晶格地形与线框遥测首屏",
-      "category": "hero-landing",
+      "pillar": "sections",
+      "pillar_en": "Sections",
+      "category": "hero-section",
+      "category_en": "3D & WebGL Heroes",
+      "industry": "ai-tech",
+      "industry_en": "AI & Frontier Tech",
+      "capabilities": [
+        "3d-object",
+        "cursor-physics"
+      ],
       "theme": "dark",
+      "difficulty": "intermediate",
+      "has_controller": false,
       "tech_stack": [
         "Three.js",
         "WebGL / GLSL",
         "HTML5"
-      ],
-      "interactions": [
-        "3d-scene",
-        "cursor-physics",
-        "glsl-shader"
       ],
       "tags": [
         "threejs",
@@ -288,12 +848,13 @@
         "volumetric-lighting",
         "faceted-crystal",
         "crosshair-grid",
-        "damped-orbit"
+        "damped-orbit",
+        "point-cloud"
       ],
       "summary": "Single-viewport abyssal dark-teal 3D hero pairing an exponentially damped dual-material faceted glass crystal core over a 4-quadrant hairline crosshair grid with a live 20fps wireframe sonar point-cloud monitor card.",
       "cover_url": "https://motion3d.dev/media/stratum-echo/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/stratum-echo/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/stratum-echo/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/stratum-echo/index.html",
+      "page_url": "https://motion3d.dev/works/stratum-echo/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/stratum-echo.json",
       "install_cmd": "install_motion3d_asset(slug='stratum-echo', type='work')",
       "bundled_skill": null
@@ -302,15 +863,21 @@
       "slug": "dither-tide",
       "title_en": "Dither Tide — 4-Color Ordered Dither Fluid Shader",
       "title_zh": "Dither Tide 四色有序抖动流体着色器",
+      "pillar": "scenes-shaders",
+      "pillar_en": "Scenes & Shaders",
       "category": "webgl-shader",
+      "category_en": "WebGL Shaders",
+      "industry": "studio-portfolio",
+      "industry_en": "Design Studio & Portfolio",
+      "capabilities": [
+        "cursor-physics"
+      ],
       "theme": "dark",
+      "difficulty": "beginner",
+      "has_controller": false,
       "tech_stack": [
         "WebGL / GLSL",
         "HTML5"
-      ],
-      "interactions": [
-        "cursor-physics",
-        "glsl-shader"
       ],
       "tags": [
         "webgl",
@@ -318,12 +885,14 @@
         "bayer-dithering",
         "domain-warping",
         "fbm-noise",
-        "thermal-palette"
+        "thermal-palette",
+        "risograph-halftone",
+        "seamless-loop"
       ],
       "summary": "Seamless full-screen WebGL generative art background combining two-stage domain-warped fluid FBM noise with a screen-locked 4×4 Bayer ordered dithering matrix in a 4-color thermal risograph palette.",
       "cover_url": "https://motion3d.dev/media/dither-tide/cover.webp",
-      "live_demo_url": "https://motion3d.dev/preview/dither-tide/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
-      "page_url": "https://motion3d.dev/works/dither-tide/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "live_demo_url": "https://motion3d.dev/preview/dither-tide/index.html",
+      "page_url": "https://motion3d.dev/works/dither-tide/",
       "shadcn_cmd": "npx shadcn@latest add https://motion3d.dev/r/dither-tide.json",
       "install_cmd": "install_motion3d_asset(slug='dither-tide', type='work')",
       "bundled_skill": "dither-tide-shader"
@@ -334,7 +903,12 @@
       "slug": "editorial-offset-poster-ident",
       "name_en": "Editorial Offset Poster Brand Ident",
       "name_zh": "双版专色套印海报动态片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "advanced",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 14,
@@ -357,7 +931,7 @@
         "Tactile light-mode lithographic hero films featuring true multiply overprint ink mixing, angled halftone dots, and live registration telemetry"
       ],
       "cover_url": "https://motion3d.dev/media/skills/editorial-offset-poster-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/editorial-offset-poster-ident/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/editorial-offset-poster-ident/",
       "install_cmd": "install_motion3d_asset(slug='editorial-offset-poster-ident', type='skill')",
       "bundled_skill": null
     },
@@ -365,7 +939,12 @@
       "slug": "searchlight-cinema-studio-ident",
       "name_en": "Searchlight Cinema Studio Ident",
       "name_zh": "银幕探照灯体积光与经典影业片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 12,
@@ -388,7 +967,7 @@
         "Timeless monochrome and champagne-lit title cards for luxury, architecture, and cultural institutions"
       ],
       "cover_url": "https://motion3d.dev/media/skills/searchlight-cinema-studio-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/searchlight-cinema-studio-ident/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/searchlight-cinema-studio-ident/",
       "install_cmd": "install_motion3d_asset(slug='searchlight-cinema-studio-ident', type='skill')",
       "bundled_skill": null
     },
@@ -396,7 +975,12 @@
       "slug": "acoustic-waveform-reveal",
       "name_en": "Acoustic Waveform Reveal",
       "name_zh": "声波脉冲品牌片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 20,
@@ -419,7 +1003,7 @@
         "Audio-visual sync feature announcement film"
       ],
       "cover_url": "https://motion3d.dev/media/skills/acoustic-waveform-reveal/cover.webp",
-      "page_url": "https://motion3d.dev/skills/acoustic-waveform-reveal/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/acoustic-waveform-reveal/",
       "install_cmd": "install_motion3d_asset(slug='acoustic-waveform-reveal', type='skill')",
       "bundled_skill": null
     },
@@ -427,7 +1011,12 @@
       "slug": "code-diff-devtool-launch",
       "name_en": "Code Diff Devtool Launch",
       "name_zh": "代码差分开发者工具发布",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "ui-demo",
+      "category_en": "UI Demo",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 20,
@@ -450,7 +1039,7 @@
         "Code review & performance proof demo"
       ],
       "cover_url": "https://motion3d.dev/media/skills/code-diff-devtool-launch/cover.webp",
-      "page_url": "https://motion3d.dev/skills/code-diff-devtool-launch/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/code-diff-devtool-launch/",
       "install_cmd": "install_motion3d_asset(slug='code-diff-devtool-launch', type='skill')",
       "bundled_skill": "code-diff-devtool-launch"
     },
@@ -458,7 +1047,12 @@
       "slug": "editorial-chalk-card-explainer",
       "name_en": "Editorial Chalk Card & Metaphor Explainer",
       "name_zh": "暗炭编辑卡片与视觉隐喻解说片",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "explainer",
+      "category_en": "Explainer",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 16,
@@ -481,7 +1075,7 @@
         "Editorial B2B explainers replacing generic flowcharts with memorable tactile metaphors (conveyor, stamp, sieve)"
       ],
       "cover_url": "https://motion3d.dev/media/skills/editorial-chalk-card-explainer/cover.webp",
-      "page_url": "https://motion3d.dev/skills/editorial-chalk-card-explainer/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/editorial-chalk-card-explainer/",
       "install_cmd": "install_motion3d_asset(slug='editorial-chalk-card-explainer', type='skill')",
       "bundled_skill": null
     },
@@ -489,7 +1083,12 @@
       "slug": "halftone-dots-kinetic-loop",
       "name_en": "Halftone Dots Kinetic Print Loop",
       "name_zh": "瑞士平版网点与机械字轮无缝动效循环",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 12,
@@ -512,7 +1111,7 @@
         "High-recognition brand bumpers, exhibition screens, and conference backdrops combining Swiss lithographic print craft with algorithmic op-art waves"
       ],
       "cover_url": "https://motion3d.dev/media/skills/halftone-dots-kinetic-loop/cover.webp",
-      "page_url": "https://motion3d.dev/skills/halftone-dots-kinetic-loop/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/halftone-dots-kinetic-loop/",
       "install_cmd": "install_motion3d_asset(slug='halftone-dots-kinetic-loop', type='skill')",
       "bundled_skill": null
     },
@@ -520,7 +1119,12 @@
       "slug": "halftone-vinyl-turntable-loop",
       "name_en": "Halftone Vinyl Turntable Acoustic Loop",
       "name_zh": "半调黑胶唱盘声波无尽循环",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 12,
@@ -543,7 +1147,7 @@
         "Tactile risograph-halftone audio motion graphics replacing generic flat equalizers with machined aluminum platters and prismatic acoustic dispersion rings"
       ],
       "cover_url": "https://motion3d.dev/media/skills/halftone-vinyl-turntable-loop/cover.webp",
-      "page_url": "https://motion3d.dev/skills/halftone-vinyl-turntable-loop/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/halftone-vinyl-turntable-loop/",
       "install_cmd": "install_motion3d_asset(slug='halftone-vinyl-turntable-loop', type='skill')",
       "bundled_skill": null
     },
@@ -551,7 +1155,12 @@
       "slug": "kinetic-stretch-type-ident",
       "name_en": "Kinetic Stretch Variable Type Ident",
       "name_zh": "动态拉伸可变字体品牌片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 12,
@@ -574,7 +1183,7 @@
         "Pure Swiss kinetic typography showcases combining optical variable-width stretching, wireframe 3D flips, and light-polarity caliper motion"
       ],
       "cover_url": "https://motion3d.dev/media/skills/kinetic-stretch-type-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/kinetic-stretch-type-ident/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/kinetic-stretch-type-ident/",
       "install_cmd": "install_motion3d_asset(slug='kinetic-stretch-type-ident', type='skill')",
       "bundled_skill": null
     },
@@ -582,7 +1191,12 @@
       "slug": "liquid-mercury-logo-reveal",
       "name_en": "Liquid Mercury Logo Reveal",
       "name_zh": "液态水银标志定版",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 8,
@@ -605,7 +1219,7 @@
         "Keynote opening ident"
       ],
       "cover_url": "https://motion3d.dev/media/skills/liquid-mercury-logo-reveal/cover.webp",
-      "page_url": "https://motion3d.dev/skills/liquid-mercury-logo-reveal/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/liquid-mercury-logo-reveal/",
       "install_cmd": "install_motion3d_asset(slug='liquid-mercury-logo-reveal', type='skill')",
       "bundled_skill": null
     },
@@ -613,7 +1227,12 @@
       "slug": "orbital-particle-ring-sting",
       "name_en": "Orbital Particle Ring Brand Sting",
       "name_zh": "轨道粒子凝环与激光刃品牌片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 8,
@@ -636,7 +1255,7 @@
         "Keynote stingers, launch-film sign-offs, and darkroom hero brand locks requiring surgical minimalism and physical light craft"
       ],
       "cover_url": "https://motion3d.dev/media/skills/orbital-particle-ring-sting/cover.webp",
-      "page_url": "https://motion3d.dev/skills/orbital-particle-ring-sting/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/orbital-particle-ring-sting/",
       "install_cmd": "install_motion3d_asset(slug='orbital-particle-ring-sting', type='skill')",
       "bundled_skill": null
     },
@@ -644,7 +1263,12 @@
       "slug": "pendulum-harmonograph-crest-ident",
       "name_en": "Pendulum Harmonograph Crest Brand Ident",
       "name_zh": "物理双摆谐振图纹与负空间徽章品牌片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "advanced",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 14,
@@ -667,7 +1291,7 @@
         "Editorial tactile openers uniting archival cotton paper, cast pendulum-arm shadows, anisotropic brass guilloche curves, and negative-space monogram relief"
       ],
       "cover_url": "https://motion3d.dev/media/skills/pendulum-harmonograph-crest-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/pendulum-harmonograph-crest-ident/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/pendulum-harmonograph-crest-ident/",
       "install_cmd": "install_motion3d_asset(slug='pendulum-harmonograph-crest-ident', type='skill')",
       "bundled_skill": null
     },
@@ -675,7 +1299,12 @@
       "slug": "retro-pixel-arcade-promo",
       "name_en": "Retro Pixel & Arcade Terminal Promo",
       "name_zh": "复古像素终端与街机动效宣传片",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 18,
@@ -691,14 +1320,15 @@
         "terminal",
         "cli",
         "dot-matrix-3d",
-        "crt"
+        "crt",
+        "free-starter"
       ],
       "use_cases": [
         "Zero-cost promo reels for open-source CLIs and developer SDKs",
         "Indie game engine, shader pack, and pixel portfolio trailers"
       ],
       "cover_url": "https://motion3d.dev/media/skills/retro-pixel-arcade-promo/cover.webp",
-      "page_url": "https://motion3d.dev/skills/retro-pixel-arcade-promo/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/retro-pixel-arcade-promo/",
       "install_cmd": "install_motion3d_asset(slug='retro-pixel-arcade-promo', type='skill')",
       "bundled_skill": null
     },
@@ -706,7 +1336,12 @@
       "slug": "satellite-trilateration-explainer",
       "name_en": "Satellite Atomic Clock & Trilateration Explainer",
       "name_zh": "轨道卫星原子钟与三边定位科普解说",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "explainer",
+      "category_en": "Explainer",
+      "difficulty": "intermediate",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 15,
@@ -729,7 +1364,7 @@
         "High-clarity 15-second narrative films combining alternating dark-cosmos and warm-paper tactile editorial cards"
       ],
       "cover_url": "https://motion3d.dev/media/skills/satellite-trilateration-explainer/cover.webp",
-      "page_url": "https://motion3d.dev/skills/satellite-trilateration-explainer/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/satellite-trilateration-explainer/",
       "install_cmd": "install_motion3d_asset(slug='satellite-trilateration-explainer', type='skill')",
       "bundled_skill": null
     },
@@ -737,7 +1372,12 @@
       "slug": "turbine-cutaway-exploded-view",
       "name_en": "3D Turbine Cutaway & Exploded Hardware",
       "name_zh": "3D 航空引擎剖视与轴向爆炸拆解大片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "launch-film",
+      "category_en": "Launch Film",
+      "difficulty": "advanced",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 18,
@@ -760,7 +1400,7 @@
         "Technical flagship hero videos explaining internal fluid/thermal dynamics alongside modular architecture"
       ],
       "cover_url": "https://motion3d.dev/media/skills/turbine-cutaway-exploded-view/cover.webp",
-      "page_url": "https://motion3d.dev/skills/turbine-cutaway-exploded-view/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/turbine-cutaway-exploded-view/",
       "install_cmd": "install_motion3d_asset(slug='turbine-cutaway-exploded-view', type='skill')",
       "bundled_skill": null
     },
@@ -768,7 +1408,12 @@
       "slug": "url-headline-metric-explainer",
       "name_en": "Editorial URL-to-Metric Cross-Device Explainer",
       "name_zh": "极简浏览器 URL 到双端指标叙事解说",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "explainer",
+      "category_en": "Explainer",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 14,
@@ -791,7 +1436,7 @@
         "High-clarity light-mode storytelling linking single-URL input, scannable headline typography, frosted KPI callouts, and synchronized desktop-mobile parity"
       ],
       "cover_url": "https://motion3d.dev/media/skills/url-headline-metric-explainer/cover.webp",
-      "page_url": "https://motion3d.dev/skills/url-headline-metric-explainer/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/url-headline-metric-explainer/",
       "install_cmd": "install_motion3d_asset(slug='url-headline-metric-explainer', type='skill')",
       "bundled_skill": null
     },
@@ -799,7 +1444,12 @@
       "slug": "vertical-burst-statement-reel",
       "name_en": "Vertical Burst Statement Reel",
       "name_zh": "竖屏档案网格快闪金句短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "beginner",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "duration_s": 12,
@@ -822,7 +1472,7 @@
         "Zero-footage high-authority vertical shorts that stop the scroll through crisp condensed-italic pacing and tactile Swiss drafting paper craft"
       ],
       "cover_url": "https://motion3d.dev/media/skills/vertical-burst-statement-reel/cover.webp",
-      "page_url": "https://motion3d.dev/skills/vertical-burst-statement-reel/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/vertical-burst-statement-reel/",
       "install_cmd": "install_motion3d_asset(slug='vertical-burst-statement-reel', type='skill')",
       "bundled_skill": null
     },
@@ -830,7 +1480,12 @@
       "slug": "vertical-chart-comparison-reel",
       "name_en": "Vertical SaaS Chart Upgrade & VS Reel",
       "name_zh": "竖屏数据图表改造与高转化 SaaS 短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "intermediate",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "duration_s": 16,
@@ -853,7 +1508,7 @@
         "Before-and-after chart upgrade storytelling showcasing radial cards, dual VS radars, streamgraphs, and multi-aspect export"
       ],
       "cover_url": "https://motion3d.dev/media/skills/vertical-chart-comparison-reel/cover.webp",
-      "page_url": "https://motion3d.dev/skills/vertical-chart-comparison-reel/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/vertical-chart-comparison-reel/",
       "install_cmd": "install_motion3d_asset(slug='vertical-chart-comparison-reel', type='skill')",
       "bundled_skill": null
     },
@@ -861,7 +1516,12 @@
       "slug": "vertical-midnight-app-spotlight",
       "name_en": "Vertical Midnight Habit App Spotlight",
       "name_zh": "竖屏暗夜时钟与专注习惯 App 发布短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "advanced",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "duration_s": 15,
@@ -884,7 +1544,7 @@
         "15s atmospheric narrative reels combining kinetic text hooks, live verification UX, and iconic app-icon search CTAs"
       ],
       "cover_url": "https://motion3d.dev/media/skills/vertical-midnight-app-spotlight/cover.webp",
-      "page_url": "https://motion3d.dev/skills/vertical-midnight-app-spotlight/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/vertical-midnight-app-spotlight/",
       "install_cmd": "install_motion3d_asset(slug='vertical-midnight-app-spotlight', type='skill')",
       "bundled_skill": null
     },
@@ -892,7 +1552,12 @@
       "slug": "vertical-stat-manifesto-reel",
       "name_en": "Vertical Dark-Gold Stat Manifesto Reel",
       "name_zh": "竖屏暗金数据钩子与宣言短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "intermediate",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "duration_s": 15,
@@ -915,7 +1580,7 @@
         "Visualizing multi-year decay metrics (organic reach, margin compression, retention erosion) via live ember incineration"
       ],
       "cover_url": "https://motion3d.dev/media/skills/vertical-stat-manifesto-reel/cover.webp",
-      "page_url": "https://motion3d.dev/skills/vertical-stat-manifesto-reel/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/vertical-stat-manifesto-reel/",
       "install_cmd": "install_motion3d_asset(slug='vertical-stat-manifesto-reel', type='skill')",
       "bundled_skill": null
     },
@@ -923,7 +1588,12 @@
       "slug": "vertical-topic-tag-burst-reel",
       "name_en": "Vertical Topic Tag Burst Reel",
       "name_zh": "竖屏高光标签连发短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "intermediate",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "duration_s": 12,
@@ -946,7 +1616,7 @@
         "High-contrast sunlit architectural window framing with soft-feathered botanical leaf-shadow gobos, crisp satin-white italic-serif sticker pills, offset highlighter backing plates, and a dark machined acoustic cadence deck"
       ],
       "cover_url": "https://motion3d.dev/media/skills/vertical-topic-tag-burst-reel/cover.webp",
-      "page_url": "https://motion3d.dev/skills/vertical-topic-tag-burst-reel/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/vertical-topic-tag-burst-reel/",
       "install_cmd": "install_motion3d_asset(slug='vertical-topic-tag-burst-reel', type='skill')",
       "bundled_skill": null
     },
@@ -954,7 +1624,12 @@
       "slug": "vertical-velocity-sting",
       "name_en": "Vertical Velocity Sting",
       "name_zh": "竖屏极速交互快闪",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
       "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "intermediate",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "duration_s": 12,
@@ -977,7 +1652,7 @@
         "12s vertical mobile feature hook"
       ],
       "cover_url": "https://motion3d.dev/media/skills/vertical-velocity-sting/cover.webp",
-      "page_url": "https://motion3d.dev/skills/vertical-velocity-sting/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/vertical-velocity-sting/",
       "install_cmd": "install_motion3d_asset(slug='vertical-velocity-sting', type='skill')",
       "bundled_skill": "vertical-velocity-sting"
     },
@@ -985,7 +1660,12 @@
       "slug": "voxel-terrain-galaxy-reel",
       "name_en": "3D Voxel Terrain Wave & Particle Galaxy",
       "name_zh": "3D 赤边体素地形波浪与彩尘星系动效片",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "advanced",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 15,
@@ -1008,7 +1688,7 @@
         "High-impact capability reel for 3D engines, shader pipelines, and generative creative software"
       ],
       "cover_url": "https://motion3d.dev/media/skills/voxel-terrain-galaxy-reel/cover.webp",
-      "page_url": "https://motion3d.dev/skills/voxel-terrain-galaxy-reel/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/voxel-terrain-galaxy-reel/",
       "install_cmd": "install_motion3d_asset(slug='voxel-terrain-galaxy-reel', type='skill')",
       "bundled_skill": null
     },
@@ -1016,7 +1696,12 @@
       "slug": "explainer-chapter-opener-pack",
       "name_en": "Explainer Chapter Opener Atomic Pack",
       "name_zh": "解说章节片头与步骤卡·原子镜头大师包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 18,
@@ -1039,7 +1724,7 @@
         "Course lesson step trackers and methodology milestone cards"
       ],
       "cover_url": "https://motion3d.dev/media/skills/explainer-chapter-opener-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/explainer-chapter-opener-pack/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/explainer-chapter-opener-pack/",
       "install_cmd": "install_motion3d_asset(slug='explainer-chapter-opener-pack', type='skill')",
       "bundled_skill": null
     },
@@ -1047,7 +1732,12 @@
       "slug": "explainer-kinetic-cards-pack",
       "name_en": "Explainer Kinetic Cards & Checklist Shot Pack",
       "name_zh": "解说动态卡片与清单·原子镜头包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 20,
@@ -1070,7 +1760,7 @@
         "Productivity folder matrices and card-driven feature overviews"
       ],
       "cover_url": "https://motion3d.dev/media/skills/explainer-kinetic-cards-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/explainer-kinetic-cards-pack/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/explainer-kinetic-cards-pack/",
       "install_cmd": "install_motion3d_asset(slug='explainer-kinetic-cards-pack', type='skill')",
       "bundled_skill": null
     },
@@ -1078,7 +1768,12 @@
       "slug": "explainer-seam-transition-pack",
       "name_en": "Explainer Seam Transition Atomic Pack",
       "name_zh": "几何切缝与桥接转场·原子镜头大师包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 14,
@@ -1101,7 +1796,7 @@
         "Before/After contrast pivots bridged by bold editorial typographic stingers"
       ],
       "cover_url": "https://motion3d.dev/media/skills/explainer-seam-transition-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/explainer-seam-transition-pack/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/explainer-seam-transition-pack/",
       "install_cmd": "install_motion3d_asset(slug='explainer-seam-transition-pack', type='skill')",
       "bundled_skill": null
     },
@@ -1109,7 +1804,12 @@
       "slug": "launch-prompt-command-pack",
       "name_en": "Launch Prompt & Command Shot Pack",
       "name_zh": "商业发布·指令交互与工作台原子镜头包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
       "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
       "aspect_ratio": "16:9",
       "resolution": "1920x1080",
       "duration_s": 18,
@@ -1132,7 +1832,7 @@
         "Pain-to-workspace narrative transitions from scattered records to live dashboards"
       ],
       "cover_url": "https://motion3d.dev/media/skills/launch-prompt-command-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/launch-prompt-command-pack/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch",
+      "page_url": "https://motion3d.dev/skills/launch-prompt-command-pack/",
       "install_cmd": "install_motion3d_asset(slug='launch-prompt-command-pack', type='skill')",
       "bundled_skill": null
     }
