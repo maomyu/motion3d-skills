@@ -4,8 +4,11 @@ description: Direct a 12s 9:16 vertical UI motion sting featuring macro card pus
 license: MIT
 metadata:
   author: Motion3D
-  version: "1.1.0"
+  version: "2.0.0"
+  pillar: video-skills
+  skill_group: commercial
   category: social-short
+  difficulty: intermediate
   tier: free
   aspect_ratio: "9:16"
   resolution: "1080x1920"

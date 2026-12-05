@@ -1,22 +1,30 @@
 ---
 name: dither-tide-shader
-description: Build or install Dither Tide, a 60fps WebGL2 4x4 Bayer ordered-dither fluid shader in a 4-color thermal risograph palette via Shadcn CLI, motion3d-mcp, or GLSL source. Use when adding a tactile generative shader background or hero; not for multi-section full sites.
+description: Build or install Dither Tide, a 60fps WebGL2 4x4 Bayer ordered-dither fluid shader in a 4-color thermal risograph palette via bundled offline source, Shadcn CLI, or motion3d-mcp. Use when adding a tactile generative shader background or hero; not for multi-section full sites.
 license: MIT
 metadata:
   author: Motion3D
-  version: "1.0.0"
+  version: "2.0.0"
+  pillar: scenes-shaders
   category: webgl-shader
+  industry: studio-portfolio
+  difficulty: beginner
+  capabilities:
+    - cursor-physics
   tier: free
-  live_demo: "https://motion3d.dev/preview/dither-tide/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch"
+  live_demo: "https://motion3d.dev/preview/dither-tide/index.html"
+  page_url: "https://motion3d.dev/works/dither-tide/"
   shadcn_registry: "https://motion3d.dev/r/dither-tide.json"
 ---
 
 # Dither Tide — 4-Color Ordered Bayer Dither Fluid WebGL2 Shader
 
-Build or install **Dither Tide**, a permanently free (MIT) full-viewport WebGL2 generative artwork: a two-stage domain-warped 4D Simplex fluid field quantized through a razor-sharp screen-locked **4×4 Bayer ordered dithering matrix** onto a strict **4-color thermal-risograph palette**, looping seamlessly every **10.0 seconds** at 60fps.
+> **Self-Contained Offline WebGL2 Shader Skill (`Scenes & Shaders` / `webgl-shader` · `60fps` · MIT)**
+> Build or install **Dither Tide**, a permanently free full-viewport WebGL2 generative artwork: a two-stage domain-warped 4D Simplex fluid field quantized through a razor-sharp screen-locked **4×4 Bayer ordered dithering matrix** onto a strict **4-color thermal-risograph palette**, looping seamlessly every **10.0 seconds** at 60fps.
+> *中文触发提示：四色有序抖动流体 WebGL2 着色器、像素点阵背景 / 复古热成像流体 Shader（免费 MIT，内置完整 8 文件源码开箱即跑）。*
 
-- **Live 60fps Interactive Preview**: `https://motion3d.dev/preview/dither-tide/index.html?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch`
-- **Asset Details**: `https://motion3d.dev/works/dither-tide/?utm_source=github&utm_medium=skills_repo&utm_campaign=v1_launch`
+- **Live 60fps Interactive Preview**: `https://motion3d.dev/preview/dither-tide/index.html`
+- **Canonical Asset Details**: `https://motion3d.dev/works/dither-tide/`
 
 ---
 
