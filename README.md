@@ -2,7 +2,7 @@
 
 # Motion3D Skills (`motion3d-skills`)
 
-**Self-contained MIT Agent Skills (`< 300 KB`) for Three.js / WebGL2 3D websites and deterministic HTML-to-MP4 launch videos—plus a Taxonomy v2 router to 35 free MIT assets, 2 free browser 3D tools & all 281 live studio blueprints via [`motion3d-mcp`](https://github.com/maomyu/motion3d-mcp).**
+**Self-contained MIT Agent Skills (`< 400 KB`) for Three.js / WebGL2 3D websites and deterministic HTML-to-MP4 launch videos—plus a Taxonomy v2 router to 35 free MIT assets, 2 free browser 3D tools & all 281 live studio blueprints via [`motion3d-mcp`](https://github.com/maomyu/motion3d-mcp).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Offline Ready](https://img.shields.io/badge/Offline_Starters-4_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo)
@@ -70,10 +70,11 @@ npx skills add maomyu/motion3d-skills --skill dither-tide-shader
 claude mcp add motion3d -- npx -y motion3d-mcp
 ```
 
-**Zero-MCP Alternative for All 9 Free 3D/WebGL Blocks (Shadcn CLI):**
+**Zero-MCP Alternative for All 9 Free 3D/WebGL Blocks (Shadcn CLI — React/Next.js + Static):**
 
 ```bash
-# Writes a standalone zero-build static folder at motion3d/<slug>/ (serve via npx serve motion3d/dither-tide)
+# Requires components.json: installs an importable React component (components/<slug>.tsx)
+# plus standalone static source in public/motion3d/<slug>/ (native WebGL2 <canvas> for dither-tide)
 npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
 ```
 
@@ -90,14 +91,14 @@ npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
 
 ## What Ships Inside This Repo
 
-Every skill directory is **100% self-contained**—installing any single skill with `--skill <name>` includes its own runnable HTML starter or WebGL source and local `scripts/render_video.py`, with zero broken cross-directory paths:
+Every skill directory is **100% self-contained**—installing any single skill with `--skill <name>` includes its own runnable HTML starter or WebGL/React source and dual-runtime local renderers (`scripts/render_video.mjs` for zero-Python Node 22+ & Chrome CDP, plus `scripts/render_video.py`), with zero broken cross-directory paths:
 
 | Skill Directory | Role | Format / Taxonomy v2 Placement | Self-Contained Offline? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill (v2)** + full 35-asset Taxonomy v2 index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + deterministic render protocol ([`render-protocol.md`](skills/motion3d/references/render-protocol.md)) | Routes all `5+1` Pillars across 35 Free MIT + 2 Browser Tools + 281 live MCP | Yes |
-| [`skills/code-diff-devtool-launch`](skills/code-diff-devtool-launch/SKILL.md) | **Starter #1** — Architectural developer-tool & CLI launch film | `video-skills` / `commercial` / `ui-demo` · `16:9` · `20s` · `starter-template.html` + `render_video.py` | Yes |
-| [`skills/vertical-velocity-sting`](skills/vertical-velocity-sting/SKILL.md) | **Starter #2** — High-key vertical UI motion sting for Reels/Shorts | `video-skills` / `commercial` / `social-short` · `9:16` · `12s` · `starter-template.html` + `render_video.py` | Yes |
-| [`skills/dither-tide-shader`](skills/dither-tide-shader/SKILL.md) | **Starter #3** — 4-color 4×4 Bayer ordered-dither fluid shader | `scenes-shaders` / `webgl-shader` · `WebGL2 / GLSL` · `60fps` · Complete 8-file source in `references/demo/` | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill (v2)** + 35-asset index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + zero-MCP CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) + render protocol ([`render-protocol.md`](skills/motion3d/references/render-protocol.md)) | Routes all `5+1` Pillars across 35 Free MIT + 2 Browser Tools + 281 live assets (MCP or zero-MCP CLI) | Yes |
+| [`skills/code-diff-devtool-launch`](skills/code-diff-devtool-launch/SKILL.md) | **Starter #1** — Architectural developer-tool & CLI launch film | `video-skills` / `commercial` / `ui-demo` · `16:9` · `20s` · `starter-template.html` + `render_video.mjs` / `render_video.py` | Yes |
+| [`skills/vertical-velocity-sting`](skills/vertical-velocity-sting/SKILL.md) | **Starter #2** — High-key vertical UI motion sting for Reels/Shorts | `video-skills` / `commercial` / `social-short` · `9:16` · `12s` · `starter-template.html` + `render_video.mjs` / `render_video.py` | Yes |
+| [`skills/dither-tide-shader`](skills/dither-tide-shader/SKILL.md) | **Starter #3** — 4-color 4×4 Bayer ordered-dither fluid shader | `scenes-shaders` / `webgl-shader` · `WebGL2 / GLSL` · `60fps` · 8-file vanilla source (`references/demo/`) + native React component (`references/react/DitherTideCanvas.tsx`) | Yes |
 
 ---
 
@@ -210,7 +211,7 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
 
 ## 中文速览
 
-**`motion3d-skills`** 是 [Motion3D](https://motion3d.dev/zh/) 开源的轻量级 AI Agent 技能包（`< 300 KB`），已全面升级至 **Taxonomy v2（5 + 1 支柱架构）**，适配 **Claude Code、Cursor、Codex、Antigravity、OpenClaw** 等主流编程智能体：
+**`motion3d-skills`** 是 [Motion3D](https://motion3d.dev/zh/) 开源的轻量级 AI Agent 技能包（`< 400 KB`），已全面升级至 **Taxonomy v2（5 + 1 支柱架构）**，适配 **Claude Code、Cursor、Codex、Antigravity、OpenClaw** 等主流编程智能体：
 
 - **4 套完全独立离线可跑的 MIT 技能**：支持整包安装或 `--skill <名称>` 单装，两套视频起步 Skill（`code-diff-devtool-launch`、`vertical-velocity-sting`）均内置完整 `starter-template.html` 与 `render_video.py`，`dither-tide-shader` 内置完整 8 文件 WebGL2 源码，零跨目录断链。
 - **5 + 1 清晰支柱与正交检索**：覆盖 **3D 整站（26）** · **首屏与区块（27）** · **交互组件（15）** · **场景与着色器（18）** · **视频 Skills（195：商业营销 127 + 内容与镜头 68）** · **在线 3D 工具（2 款免费免登录浏览器工具）**，配套 8 个纯业务行业、6 项正交能力与 3 级标准化难度（`beginner` / `intermediate` / `advanced`）。

@@ -112,22 +112,26 @@ Pair with **minimal tactile foley over a clean `128 BPM` plucked synth/marimba g
 
 ## 6. Deterministic Local Preview & 1080×1920 MP4 Render Workflow
 
-This skill is **100% self-contained offline**—[references/starter-template.html](references/starter-template.html) and [scripts/render_video.py](scripts/render_video.py) ship directly inside this directory (requires Python 3 + Playwright Chromium + FFmpeg):
+This skill is **100% self-contained offline**—[references/starter-template.html](references/starter-template.html), [scripts/render_video.mjs](scripts/render_video.mjs) (zero-Python Node 22+ & Chrome CDP), and [scripts/render_video.py](scripts/render_video.py) (Python Playwright + Chrome fallback) ship directly inside this directory:
 
 ```bash
+# 0. Preflight check (verifies browser + FFmpeg and prints exact 1-line fixes if needed)
+node scripts/render_video.mjs --check-env
+# (or Python: python3 scripts/render_video.py --check-env)
+
 # 1. Generate a 6-frame 9:16 visual QA contact sheet (~3s)
-python3 scripts/render_video.py \
+node scripts/render_video.mjs \
   references/starter-template.html \
   --qa-sheet out/qa_vertical_velocity.png
 
 # 2. Customize via JSON and render native 1080x1920 MP4
-python3 scripts/render_video.py \
+node scripts/render_video.mjs \
   references/starter-template.html \
   --config app-config.json \
   --out out/vertical_9x16.mp4
 ```
 
-You can also open `references/starter-template.html` directly in a browser to preview and scrub frames live before exporting.
+*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — all flags are identical. You can also open `references/starter-template.html` directly in a browser to preview and scrub frames live before exporting.)*
 
 ---
 

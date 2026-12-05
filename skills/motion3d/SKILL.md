@@ -74,30 +74,44 @@ Present the top **1–3** free matches with their verified live preview or canon
 Once a free asset matches, pick the fastest path that works in the user's current environment:
 
 ### Path 3A — Instant Self-Contained Offline Starter Skills (Zero External Calls)
-Three self-contained MIT starter skills ship alongside this router in `maomyu/motion3d-skills`, each with its own runnable source or HTML starter + deterministic renderer:
-- `code-diff-devtool-launch` — 16:9 20s architectural developer-tool & CLI launch film (`video-skills` / `commercial` / `ui-demo`, includes `references/starter-template.html` + `scripts/render_video.py`)
-- `vertical-velocity-sting` — 9:16 12s high-key vertical UI motion sting (`video-skills` / `commercial` / `social-short`, includes `references/starter-template.html` + `scripts/render_video.py`)
-- `dither-tide-shader` — 60fps 4-color WebGL2 4×4 Bayer ordered-dither fluid shader (`scenes-shaders` / `webgl-shader`, includes complete runnable 8-file source in `references/demo/`)
-- Shared offline video protocol: [render-protocol.md](references/render-protocol.md) (`window.__KINO_RENDER__` contract) and [render_video.py](scripts/render_video.py).
+Three self-contained MIT starter skills ship alongside this router in `maomyu/motion3d-skills`, each with its own runnable source or HTML starter + dual-runtime deterministic renderers (`scripts/render_video.mjs` for zero-Python Node 22+ & Chrome CDP, plus `scripts/render_video.py` for Python Playwright):
+- `code-diff-devtool-launch` — 16:9 20s architectural developer-tool & CLI launch film (`video-skills` / `commercial` / `ui-demo`, includes `references/starter-template.html` + `scripts/render_video.mjs` / `render_video.py`)
+- `vertical-velocity-sting` — 9:16 12s high-key vertical UI motion sting (`video-skills` / `commercial` / `social-short`, includes `references/starter-template.html` + `scripts/render_video.mjs` / `render_video.py`)
+- `dither-tide-shader` — 60fps 4-color WebGL2 4×4 Bayer ordered-dither fluid shader (`scenes-shaders` / `webgl-shader`, includes native React component `references/react/DitherTideCanvas.tsx` + complete runnable 8-file vanilla source in `references/demo/`)
+- Shared offline video protocol: [render-protocol.md](references/render-protocol.md) (`window.__KINO_RENDER__` contract), [render_video.mjs](scripts/render_video.mjs), and [render_video.py](scripts/render_video.py) (run `--check-env` first if unsure about local browser/FFmpeg setup).
 
 If the user's request matches one of these three, invoke or follow that sibling skill immediately—zero network calls or MCP setup required.
 
-### Path 3B — Install Any of the 35 Free Assets via Anonymous MCP (Zero API Key)
-For all **9 Free 3D Works** and **26 Free Video Skills**, `motion3d-mcp` works **100% anonymously with zero API key**:
-1. Call `install_motion3d_asset(slug="<slug>", type="work" | "skill", overwrite=true)` (or pass a custom `target_dir`).
-   - Video Skills unpack cleanly into `.agents/skills/<slug>/` with `SKILL.md`, `references/shot-grammar.md`, `references/design-tokens.json`, `references/starter-template.html`, `scripts/render_video.py`, and MIT `LICENSE`.
+### Path 3B — Install Any of the 35 Free Assets via Anonymous MCP or Zero-MCP CLI (Zero API Key)
+For all **9 Free 3D Works** and **26 Free Video Skills**, both `motion3d-mcp` and the bundled zero-dependency CLI work **100% anonymously with zero API key**:
+1. **If `motion3d-mcp` is connected (Claude Code / Cursor / Codex / Antigravity / Cline)**:
+   Call `install_motion3d_asset(slug="<slug>", type="work" | "skill", overwrite=true)` (or pass a custom `target_dir`).
+   - Video Skills unpack cleanly into `.agents/skills/<slug>/` with `SKILL.md`, `references/shot-grammar.md`, `references/design-tokens.json`, `references/starter-template.html`, `scripts/render_video.py` (+ `render_video.mjs` on newly synced bundles), and MIT `LICENSE`.
    - 3D Works unpack cleanly into `./motion3d-<slug>/` with runnable standalone source (`index.html`, shaders/JS/CSS, offline `vendor/`), customization guides, and MIT `LICENSE`.
-2. If `motion3d-mcp` is not connected yet, give the user the 1-line setup command:
+2. **If running in a Skills-first agent without stdio MCP (such as DeepSeek Harness `dsh`, or any shell-capable agent)**:
+   Use the bundled zero-dependency CLI [scripts/motion3d_cli.mjs](scripts/motion3d_cli.mjs) directly via Node 18+ (supports anonymous install of all 35 free MIT assets, or Pro assets when `MOTION3D_API_KEY` is set):
+   ```bash
+   # Search all 86 live 3D works or 195 live video skills
+   node scripts/motion3d_cli.mjs search --type work --pillar sections --free
+   node scripts/motion3d_cli.mjs search --type skill --aspect 9:16 --free
+
+   # Install any free MIT asset directly into a target folder (zero API key)
+   node scripts/motion3d_cli.mjs install stratum-echo --dir ./my-hero
+   node scripts/motion3d_cli.mjs install acoustic-waveform-reveal --dir ./my-video
+   ```
+3. If the user prefers MCP in Claude Code, share the 1-line setup command:
    ```bash
    claude mcp add motion3d -- npx -y motion3d-mcp
    ```
    *(Cursor, Codex, Windsurf, Antigravity, and Cline JSON/TOML configs are documented at `https://motion3d.dev/mcp/`.)*
 
-### Path 3C — Zero-MCP Shadcn CLI for All 9 Free 3D Blocks
-For any of the **9 Free 3D/WebGL works** (`stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`), also offer the zero-MCP 1-line Shadcn registry install (requires an initialized Shadcn `components.json`; writes a standalone static folder to `motion3d/<slug>/` served over HTTP such as `npx serve motion3d/<slug>`):
+### Path 3C — Zero-MCP Shadcn CLI & React / Next.js Integration for All 9 Free 3D Blocks
+For any of the **9 Free 3D/WebGL works** (`stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`), offer the zero-MCP 1-line Shadcn registry install (requires an initialized Shadcn `components.json` via `npx shadcn@latest init`):
 ```bash
 npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 ```
+- **React / Next.js / Vite apps**: Each block installs an importable `'use client'` React component (`components/<slug>.tsx` — native WebGL2 `<canvas>` for `dither-tide`, responsive iframe stage for the other 8) alongside the static source in `public/motion3d/<slug>/` (automatically served at `/motion3d/<slug>/index.html`).
+- **Non-Shadcn / static HTML projects**: Prefer `motion3d-mcp` (`install_motion3d_asset`) or copy the bundled `references/demo/` or `references/react/DitherTideCanvas.tsx` directly so `components.json` is not required.
 
 ---
 

@@ -87,17 +87,26 @@ When driven by `scripts/render_video.py`, two globals are injected via `page.add
 
 ---
 
-## 3. CLI Rendering & QA Verification Commands
+## 3. CLI Rendering, Preflight & QA Verification Commands
 
-Prerequisites: Python 3 + Playwright (`pip install playwright && playwright install chromium`) + `ffmpeg` in `PATH`.
+Two identical renderers ship in `scripts/` so both JavaScript/TypeScript and Python environments work out of the box:
+
+- **Option A — Zero-Python Node.js (`scripts/render_video.mjs`)**: Works on Node 22+ with your existing Google Chrome / Edge / Brave via built-in Chrome DevTools Protocol (**zero `npm install` and zero Python**), or via `playwright` / `playwright-core` on Node 18+. Requires `ffmpeg` in `PATH` for MP4/WebM/GIF/QA sheets (`--stills-dir` works even without FFmpeg).
+- **Option B — Python (`scripts/render_video.py`)**: Uses Python 3 + Playwright (`pip install playwright && python3 -m playwright install chromium`) with automatic fallback to local Chrome/Edge if Chromium is not downloaded, plus Pillow fallback for `--qa-sheet` if FFmpeg is missing.
 
 ```bash
-# 1. Fast 3x2 visual QA contact sheet (6 frames across timeline)
-python3 scripts/render_video.py composition.html --qa-sheet out/qa_sheet.png
+# 0. Preflight check (fast, <1s — prints exact install commands if anything is missing)
+node scripts/render_video.mjs --check-env
+# or: python3 scripts/render_video.py --check-env
+
+# 1. Fast 3x2 visual QA contact sheet (6 frames across timeline, ~3s)
+node scripts/render_video.mjs composition.html --qa-sheet out/qa_sheet.png
+# or: python3 scripts/render_video.py composition.html --qa-sheet out/qa_sheet.png
 
 # 2. Full 1080p MP4 render with optional brand config override
-python3 scripts/render_video.py composition.html --config brand.json --out out/launch.mp4
+node scripts/render_video.mjs composition.html --config brand.json --out out/launch.mp4
+# or: python3 scripts/render_video.py composition.html --config brand.json --out out/launch.mp4
 
-# 3. Export specific still keyframes (e.g. cover frames)
-python3 scripts/render_video.py composition.html --stills-dir out/stills --still-times 0,4.5,11.5
+# 3. Export specific still keyframes (works even without FFmpeg)
+node scripts/render_video.mjs composition.html --stills-dir out/stills --still-times 0,4.5,11.5
 ```

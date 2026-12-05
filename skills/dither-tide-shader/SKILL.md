@@ -32,19 +32,32 @@ metadata:
 
 Choose the option that fits the user's stack before hand-coding from scratch:
 
-1. **Instant Offline Bundled Source (Zero Network / Zero MCP)**:
+1. **React / Next.js Drop-In Component (Zero External Deps, Zero Iframe)**:
+   A self-contained `'use client'` WebGL2 component ships directly inside [`references/react/DitherTideCanvas.tsx`](references/react/DitherTideCanvas.tsx) with both GLSL shaders inlined, `ResizeObserver`, `prefers-reduced-motion`, pointer ripples, and unmount cleanup:
+   ```tsx
+   import { DitherTideCanvas } from "./components/motion3d/DitherTideCanvas";
+
+   export function Hero() {
+     return (
+       <DitherTideCanvas className="min-h-screen flex items-center justify-center">
+         <h1 className="text-5xl font-bold text-[#F2EEE5]">Your Product</h1>
+       </DitherTideCanvas>
+     );
+   }
+   ```
+2. **Instant Offline Vanilla Static Source (Zero Build / Zero MCP)**:
    A complete, runnable 8-file WebGL2 implementation (`index.html`, `styles/main.css`, `shaders/fullscreen.vert.glsl`, `shaders/dither-tide.frag.glsl`, and `js/*.js`) ships right inside [`references/demo/`](references/demo/). Copy `references/demo/` into the target project and serve over HTTP (ES modules & GLSL fetch require HTTP, not `file://`):
    ```bash
    npx serve references/demo
    ```
-2. **Zero-MCP Shadcn CLI (Projects with `components.json`)**:
-   Writes the standalone zero-build static folder into `motion3d/dither-tide/` (serve via `npx serve motion3d/dither-tide`):
+3. **Zero-MCP Shadcn CLI (Projects with `components.json`)**:
+   Installs both the ready-to-import React component (`components/dither-tide.tsx` — `import { DitherTide } from "@/components/dither-tide"`) and the standalone static bundle (`public/motion3d/dither-tide/`):
    ```bash
    npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
    ```
-3. **Zero-Login `motion3d-mcp` Full Standalone Bundle**:
+4. **Zero-Login `motion3d-mcp` Full Standalone Bundle**:
    Call `install_motion3d_asset(slug="dither-tide", type="work")` (anonymous, no API key required) to unpack the full standalone MIT source bundle plus `PROMPT-EN.txt` / `GUIDE-ZH.md`.
-4. **Pure Custom Build**: Follow Sections 2–5 below to embed directly in any WebGL2/TypeScript project with zero external dependencies.
+5. **Pure Custom Build**: Follow Sections 2–5 below to embed directly in any WebGL2/TypeScript or Vue project with zero external dependencies.
 
 ---
 

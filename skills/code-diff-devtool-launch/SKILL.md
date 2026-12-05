@@ -56,13 +56,14 @@ Create a small JSON override file (for example `brand.json`) to customize every 
 | Field | Required | Default Example | Constraints & Notes |
 |---|---|---|---|
 | `brandName` | Yes | `PATCHFLOW` | Brand wordmark rendered with tracked uppercase styling on the endplate |
-| `palette` | Optional | `terracotta-chalk` | Built-in presets: `terracotta-chalk` · `cobalt-vellum` · `amber-graphite` |
-| `repoPath` | Optional | `patchflow / core` | Top terminal chrome repository breadcrumb |
-| `initialPrompt` / `repoTag` | Yes | `review PR #318 for the zero-copy parser` / `@patchflow/core` | Opening command bar prompt and context pill |
-| `diffFile` / `diffLines[]` | Optional | 10-line real TypeScript unified diff | Focus on 1 architectural diff hunk; keep each line `<= 64` chars |
-| `statementEyebrow` / `statementBody` | Yes | `WHAT CHANGED` + 2-line plain-English engineering payoff | Strictly `<= 18` English words (or `<= 34` CJK chars) |
-| `cliCommand` / `cliSummary` | Optional | `patchflow notes pr/318` + 2 concise output lines | Mid-film CLI reproduction trace |
-| `proofCards` | Optional | 3 white proof cards (step bars / live progress / peak delta) | Card 3 expects `heroNum`, `unit`, `beforeVal`, `deltaBadge` |
+| `palette` | Optional | `terracotta-chalk` | Built-in presets: `terracotta-chalk` · `cobalt-vellum` · `amber-graphite` (plus optional `paletteOverrides`) |
+| `repoPath` / `prTitle` | Optional | `patchflow / core` / `patchflow / core · pr/318 · 36 files changed` | Top terminal chrome repository breadcrumb & expanded workbench title |
+| `initialPrompt` / `repoTag` | Yes | `review PR #318 for the zero-copy parser refactor` / `@patchflow/core` | Opening command bar prompt and context pill |
+| `diffFile` / `diffLines[]` | Optional | 12-line unified diff array (`{ oldLn, newLn, type: "ctx"\|"del"\|"add", code }`) | Focus on 1 architectural diff hunk; keep each line `<= 64` chars |
+| `statementEyebrow` / `statementBody` | Yes | `— WHAT CHANGED` + concise 1–2 line engineering payoff | Strictly `<= 18` English words (or `<= 34` CJK chars) |
+| `consoleCmd` | Optional | `patchflow notes pr/318` | Mid-film CLI command typed in Shot 4 (`CONSOLE-TRACE`) |
+| `card1Title` / `card2Title` / `card2Total` | Optional | `Streams instead of buffering` / `Progress you can trace` / `50000` | Proof Cards 01 & 02 headings and live tabular counter target |
+| `card3Title` / `card3Hero` / `card3Compare` / `card3Delta` | Optional | `Half the peak memory` / `0.8` / `GB  ← 2.1 GB` / `-62% HEAP` | Proof Card 03 headline, hero metric, comparison readout, and green delta badge |
 | `installCmd` | Yes | `npx patchflow init` | Final closing one-line install or run command |
 
 ---
@@ -121,22 +122,26 @@ Pair with **dry minimal percussion or soft Rhodes synth grooves (`112–120 BPM`
 
 ## 6. Deterministic Local Preview & 1080p MP4 Render Workflow
 
-This skill is **100% self-contained offline**—[references/starter-template.html](references/starter-template.html) and [scripts/render_video.py](scripts/render_video.py) ship directly inside this directory (requires Python 3 + Playwright Chromium + FFmpeg):
+This skill is **100% self-contained offline**—[references/starter-template.html](references/starter-template.html), [scripts/render_video.mjs](scripts/render_video.mjs) (zero-Python Node 22+ & Chrome CDP), and [scripts/render_video.py](scripts/render_video.py) (Python Playwright + Chrome fallback) ship directly inside this directory:
 
 ```bash
+# 0. Preflight check (verifies browser + FFmpeg and prints exact 1-line fixes if needed)
+node scripts/render_video.mjs --check-env
+# (or Python: python3 scripts/render_video.py --check-env)
+
 # 1. Generate a 3x2 visual QA contact sheet first (fast, ~3s)
-python3 scripts/render_video.py \
+node scripts/render_video.mjs \
   references/starter-template.html \
   --qa-sheet out/qa_code_diff.png
 
 # 2. Customize brand copy / diff / metrics via JSON and render 1920x1080 MP4
-python3 scripts/render_video.py \
+node scripts/render_video.mjs \
   references/starter-template.html \
   --config brand.json \
   --out out/launch_1080p.mp4
 ```
 
-You can also open `references/starter-template.html` directly in any browser to scrub the timeline interactively before rendering.
+*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — all flags are identical. You can also open `references/starter-template.html` directly in any browser to scrub the timeline live before rendering.)*
 
 ---
 
