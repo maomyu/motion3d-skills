@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" data-width="1080" data-height="1920" data-fps="30" data-duration="12.0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vertical Velocity Sting — Motion3D Template</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #14151a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'SF Pro Display', 'Inter', 'Helvetica Neue', 'PingFang SC', system-ui, sans-serif;
+    }
+    #stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #canvas {
+      width: 100%;
+      height: 100%;
+      max-width: 1080px;
+      max-height: 1920px;
+      object-fit: contain;
+      display: block;
+    }
+    body.capture-mode #canvas {
+      width: 1080px;
+      height: 1920px;
+      max-width: none;
+      max-height: none;
+    }
+    #preview-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(18, 19, 26, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f4f5fa;
+      font-size: 12px;
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+    body.capture-mode #preview-bar { display: none !important; }
+    #preview-bar button {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+    }
+    #preview-bar input[type="range"] {
+      width: 180px;
+      accent-color: #4b3df5;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="canvas" width="1080" height="1920"></canvas>
+  </div>
+  <div id="preview-bar">
+    <button id="btn-play" type="button">Pause</button>
+    <input id="scrub" type="range" min="0" max="12" step="0.01" value="0" />
+    <span id="time-readout">00.00 / 12.00s</span>
+  </div>
+
+  <script>
+    (function () {
+      const WIDTH = 1080;
+      const HEIGHT = 1920;
+      const FPS = 30;
+      const DURATION = 12.0;
+
+      const PALETTES = {
+        'cobalt-studio': {
+          bg: '#F6F7FA',
+          cardBg: '#FFFFFF',
+          cardBorder: 'rgba(18, 19, 26, 0.08)',
+          inputBg: '#FAFBFD',
+          inputBorder: 'rgba(18, 19, 26, 0.15)',
+          textPrimary: '#12131A',
+          textMuted: '#7A7E8C',
+          accent: '#4B3DF5',
+          accentMid: '#7F74FA',
+          accentSoft: '#BDB7FC',
+          accentTint: '#E9E6FF',
+          accentText: '#FFFFFF',
+          shadowCol: 'rgba(18, 22, 42, 0.12)',
+          cursorFill: '#12131A',
+          cursorStroke: '#FFFFFF'
+        },
+        'tangerine-paper': {
+          bg: '#FBF8F3',
+          cardBg: '#FFFFFF',
+          cardBorder: 'rgba(24, 20, 18, 0.08)',
+          inputBg: '#FDFBF8',
+          inputBorder: 'rgba(24, 20, 18, 0.15)',
+          textPrimary: '#181412',
+          textMuted: '#837970',
+          accent: '#EC5524',
+          accentMid: '#F2825C',
+          accentSoft: '#F8B9A3',
+          accentTint: '#FCEAE3',
+          accentText: '#FFFFFF',
+          shadowCol: 'rgba(38, 22, 14, 0.11)',
+          cursorFill: '#181412',
+          cursorStroke: '#FFFFFF'
+        },
+        'obsidian-volt': {
+          bg: '#0D1017',
+          cardBg: '#171B26',
+          cardBorder: 'rgba(255, 255, 255, 0.10)',
+          inputBg: '#11151E',
+          inputBorder: 'rgba(255, 255, 255, 0.16)',
+          textPrimary: '#F5F7FB',
+          textMuted: '#8C93A4',
+          accent: '#C7F33C',
+          accentMid: '#9BC42B',
+          accentSoft: '#5E781F',
+          accentTint: '#253015',
+          accentText: '#11150B',
+          shadowCol: 'rgba(0, 0, 0, 0.45)',
+          cursorFill: '#F5F7FB',
+          cursorStroke: '#0D1017'
+        }
+      };
+
+      const DEFAULT_CONFIG = {
+        palette: 'cobalt-studio',
+        customColors: null,
+        brandName: 'VOLTIX',
+        taglineLead: 'Every signal,',
+        taglineTail: ' in one place.',
+        cardTitle: 'Quick access',
+        fieldOneLabel: 'Handle',
+        typedHandle: 'studio@voltix.io',
+        fieldTwoLabel: 'Passkey',
+        cardButton: 'Continue',
+        metricLabel: 'Assets in your vault',
+        metricTarget: 14820,
+        navItems: ['Workspace', 'Channels', 'Shared', 'Releases', 'Archive'],
+        navActiveIndex: 2,
+        ctaLabel: '+ Create',
+        popoverItems: ['New workspace', 'Upload media', 'Import via link'],
+        seed: 8042
+      };
+
+      const OVERRIDE = window.__KINO_CONFIG_OVERRIDE__ || {};
+      const CONFIG = Object.assign({}, DEFAULT_CONFIG, OVERRIDE);
+      const THEME = Object.assign(
+        {},
+        PALETTES[CONFIG.palette] || PALETTES['cobalt-studio'],
+        CONFIG.customColors || {}
+      );
+
+      const DISPLAY_FONT = "'SF Pro Display', 'Inter', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif";
+      const MONO_FONT = "'SF Mono', 'JetBrains Mono', 'Menlo', monospace";
+
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function mix(a, b, u) { return a + (b - a) * u; }
+      function norm(t, a, b) { return clamp((t - a) / Math.max(0.0001, b - a), 0, 1); }
+      function easeOutCubic(u) { return 1 - Math.pow(1 - u, 3); }
+      function easeOutExpo(u) { return u >= 1 ? 1 : 1 - Math.pow(2, -10 * u); }
+      function easeInOutCubic(u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+      function easeOutBack(u) {
+        const c1 = 1.4;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+      }
+
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+
+      function drawRoundedRect(x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawStudioBackground(t) {
+        ctx.fillStyle = THEME.bg;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        // Very subtle top-center studio overhead softbox luminance gradient
+        const g = ctx.createRadialGradient(
+          WIDTH * 0.5, HEIGHT * 0.34, 40,
+          WIDTH * 0.5, HEIGHT * 0.45, WIDTH * 0.92
+        );
+        g.addColorStop(0, 'rgba(255,255,255,0.22)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      }
+
+      // Custom 100% original VOLTIX emblem: 3-tier angled kinetic velocity chevrons / plates
+      function drawBrandEmblem(cx, cy, scale, animU) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+
+        const bars = [
+          { y: -62, w: 176, h: 42, color: THEME.accentSoft, shift: mix(-14, 0, easeOutExpo(clamp(animU * 1.3, 0, 1))) },
+          { y: 0,   w: 196, h: 42, color: THEME.accentMid,  shift: mix(14, 0, easeOutExpo(clamp((animU - 0.08) * 1.35, 0, 1))) },
+          { y: 62,  w: 176, h: 42, color: THEME.accent,     shift: mix(-10, 0, easeOutExpo(clamp((animU - 0.16) * 1.4, 0, 1))) }
+        ];
+
+        for (let i = 0; i < bars.length; i++) {
+          const b = bars[i];
+          ctx.save();
+          ctx.translate(b.shift, b.y);
+          // Subtle diagonal velocity slant via parallelogram-rounded pill look
+          ctx.transform(1, 0, -0.14, 1, 0, 0);
+          drawRoundedRect(-b.w * 0.5, -b.h * 0.5, b.w, b.h, 21);
+          ctx.fillStyle = b.color;
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // Crisp studio pointer cursor
+      function drawCursor(x, y, clickPress) {
+        ctx.save();
+        ctx.translate(x, y);
+        const s = mix(1.0, 0.86, clickPress);
+        ctx.scale(s, s);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 6;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 44);
+        ctx.lineTo(12, 34);
+        ctx.lineTo(22, 52);
+        ctx.lineTo(30, 48);
+        ctx.lineTo(20, 30);
+        ctx.lineTo(34, 28);
+        ctx.closePath();
+
+        ctx.fillStyle = THEME.cursorFill;
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = THEME.cursorStroke;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Scene 1 (0.00 - 1.40s): Poster Frame 0 Vertical Brand Hero
+      function renderSceneOpening(t) {
+        // At t = 0, already crisp & fully visible (Poster Frame 0)
+        const settle = norm(t, 0.0, 0.55);
+        const lift = mix(0.985, 1.0, easeOutExpo(settle));
+
+        ctx.save();
+        ctx.translate(WIDTH * 0.5, HEIGHT * 0.48);
+        ctx.scale(lift, lift);
+
+        drawBrandEmblem(0, -102, 1.02, 0.45 + settle * 0.55);
+
+        ctx.font = `800 108px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textPrimary;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(CONFIG.brandName, 0, 74);
+
+        // Minimal top release badge for Poster Frame 0 craft polish
+        ctx.font = `600 20px ${MONO_FONT}`;
+        ctx.fillStyle = THEME.textMuted;
+        ctx.fillText('RELEASE 3.0  ·  VELOCITY', 0, 152);
+        ctx.restore();
+      }
+
+      // Scene 2 (1.40 - 3.70s): Elevated Quick Access Card + Macro Push-In + Typing
+      function renderSceneCardPush(t) {
+        const localT = t - 1.40;
+        const enter = easeOutBack(norm(localT, 0.0, 0.42));
+        const pushU = easeInOutCubic(norm(localT, 0.72, 2.05));
+        const camScale = mix(1.0, 1.34, pushU);
+        const camOffsetY = mix(0, 62, pushU);
+
+        // Typing starts cleanly once card pops in
+        const fullStr = CONFIG.typedHandle;
+        const typeU = norm(localT, 0.22, 1.55);
+        const charCount = Math.floor(fullStr.length * easeOutCubic(typeU));
+        const typed = fullStr.slice(0, charCount);
+        const caretVisible = Math.floor(localT * 4.5) % 2 === 0 || (typeU > 0 && typeU < 1);
+
+        const cardW = 800;
+        const cardH = 540;
+
+        ctx.save();
+        ctx.translate(WIDTH * 0.5, HEIGHT * 0.49 + camOffsetY);
+        ctx.scale(camScale * mix(0.92, 1.0, clamp(enter, 0, 1.04)), camScale * mix(0.92, 1.0, clamp(enter, 0, 1.04)));
+
+        // Elevated card soft ambient shadow
+        ctx.save();
+        ctx.shadowColor = THEME.shadowCol;
+        ctx.shadowBlur = 64;
+        ctx.shadowOffsetY = 26;
+        drawRoundedRect(-cardW * 0.5, -cardH * 0.5, cardW, cardH, 30);
+        ctx.fillStyle = THEME.cardBg;
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundedRect(-cardW * 0.5, -cardH * 0.5, cardW, cardH, 30);
+        ctx.strokeStyle = THEME.cardBorder;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const padX = 52;
+        const left = -cardW * 0.5 + padX;
+        const innerW = cardW - padX * 2;
+
+        // Card title
+        ctx.font = `700 38px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textPrimary;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(CONFIG.cardTitle, left, -cardH * 0.5 + 78);
+
+        // Input Row 1 (Active Handle / Email field)
+        const r1Y = -cardH * 0.5 + 140;
+        const rowH = 88;
+        drawRoundedRect(left, r1Y, innerW, rowH, 16);
+        ctx.fillStyle = THEME.inputBg;
+        ctx.fill();
+        ctx.strokeStyle = typeU > 0 ? THEME.accent : THEME.inputBorder;
+        ctx.lineWidth = typeU > 0 ? 2.5 : 2;
+        ctx.stroke();
+
+        ctx.font = `500 24px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textMuted;
+        ctx.fillText(CONFIG.fieldOneLabel, left + 26, r1Y + rowH * 0.5);
+
+        const valueX = left + 210;
+        ctx.font = `500 28px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textPrimary;
+        ctx.fillText(typed, valueX, r1Y + rowH * 0.5);
+        const typedW = ctx.measureText(typed).width;
+
+        if (caretVisible) {
+          ctx.fillStyle = THEME.accent;
+          ctx.fillRect(valueX + typedW + 4, r1Y + 24, 3.5, 40);
+        }
+
+        // Input Row 2 (Passkey dots)
+        const r2Y = r1Y + rowH + 22;
+        drawRoundedRect(left, r2Y, innerW, rowH, 16);
+        ctx.fillStyle = THEME.inputBg;
+        ctx.fill();
+        ctx.strokeStyle = THEME.inputBorder;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.font = `500 24px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textMuted;
+        ctx.fillText(CONFIG.fieldTwoLabel, left + 26, r2Y + rowH * 0.5);
+
+        ctx.fillStyle = THEME.textPrimary;
+        for (let d = 0; d < 10; d++) {
+          ctx.beginPath();
+          ctx.arc(valueX + 8 + d * 20, r2Y + rowH * 0.5, 4.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Primary CTA Button
+        const btnY = r2Y + rowH + 34;
+        const btnH = 88;
+        const btnPress = pushU > 0.92 ? Math.sin(norm(pushU, 0.92, 1.0) * Math.PI) * 0.04 : 0;
+        ctx.save();
+        ctx.translate(0, btnY + btnH * 0.5);
+        ctx.scale(1 - btnPress, 1 - btnPress);
+        drawRoundedRect(-innerW * 0.5, -btnH * 0.5, innerW, btnH, 18);
+        ctx.fillStyle = THEME.accent;
+        ctx.fill();
+
+        ctx.font = `600 28px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.accentText;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(CONFIG.cardButton, 0, 1);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      // Scene 3 (3.70 - 5.45s): Monumental Tabular Metric Counter
+      function renderSceneMetric(t) {
+        const localT = t - 3.70;
+        const countU = easeOutExpo(norm(localT, 0.0, 1.12));
+        const val = Math.round(mix(1240, CONFIG.metricTarget, countU));
+        const formatted = val.toLocaleString('en-US');
+
+        const pop = norm(localT, 1.05, 1.32);
+        const punchScale = 1 + Math.sin(pop * Math.PI) * 0.032;
+
+        ctx.save();
+        ctx.translate(WIDTH * 0.5, HEIGHT * 0.49);
+
+        // Eyebrow label
+        ctx.font = `500 32px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textMuted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(CONFIG.metricLabel, 0, -112);
+
+        // Huge bold tabular counter
+        ctx.save();
+        ctx.scale(punchScale, punchScale);
+        ctx.font = `800 162px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textPrimary;
+        ctx.fillText(formatted, 0, 16);
+        ctx.restore();
+
+        // Subtle live progress bar accent below counter
+        const barW = 240;
+        drawRoundedRect(-barW * 0.5, 136, barW, 8, 999);
+        ctx.fillStyle = THEME.accentTint;
+        ctx.fill();
+        drawRoundedRect(-barW * 0.5, 136, barW * clamp(countU, 0.15, 1), 8, 999);
+        ctx.fillStyle = THEME.accent;
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Scene 4 (5.45 - 7.80s): Kinetic Staggered Vertical Nav Stack
+      function renderSceneNavStack(t) {
+        const localT = t - 5.45;
+        const items = CONFIG.navItems;
+        const activeIdx = clamp(CONFIG.navActiveIndex, 0, items.length - 1);
+        const rowStep = 114;
+        const baseX = 270;
+        const startY = HEIGHT * 0.49 - ((items.length - 1) * rowStep) * 0.5;
+        const startOffsets = [-165, 125, -240, 145, -110];
+
+        const pillU = easeOutExpo(norm(localT, 0.85, 1.38));
+
+        ctx.save();
+        ctx.font = `700 66px ${DISPLAY_FONT}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i < items.length; i++) {
+          const itemU = easeOutExpo(norm(localT, i * 0.08, 0.72 + i * 0.08));
+          const x = baseX + mix(startOffsets[i % startOffsets.length], 0, itemU);
+          const y = startY + i * rowStep;
+          const label = items[i];
+          const textW = ctx.measureText(label).width;
+
+          if (i === activeIdx && pillU > 0.01) {
+            const padX = 28;
+            const padY = 44;
+            ctx.save();
+            ctx.globalAlpha = pillU;
+            drawRoundedRect(
+              x - padX,
+              y - padY,
+              (textW + padX * 2) * mix(0.76, 1.0, pillU),
+              padY * 2,
+              20
+            );
+            ctx.fillStyle = THEME.accentTint;
+            ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.fillStyle = i === activeIdx && pillU > 0.45 ? THEME.accent : THEME.textPrimary;
+          ctx.fillText(label, x, y);
+        }
+
+        ctx.restore();
+      }
+
+      // Scene 5 (7.80 - 10.20s): Cursor Click on + Create -> Elevated Popover Menu Unfold
+      function renderSceneCursorPopover(t) {
+        const localT = t - 7.80;
+        const btnEnter = easeOutBack(norm(localT, 0.0, 0.35));
+
+        // Button lifts smoothly when popover opens so the pair stays perfectly centered
+        const openU = easeOutExpo(norm(localT, 0.92, 1.48));
+        const groupShiftY = mix(0, -108, openU);
+
+        // Click depression pulse at 0.82s - 0.98s
+        const clickPulse = Math.sin(norm(localT, 0.80, 1.02) * Math.PI);
+
+        const btnW = 290;
+        const btnH = 104;
+        const btnCX = WIDTH * 0.5;
+        const btnCY = HEIGHT * 0.49 + groupShiftY;
+
+        ctx.save();
+
+        // Subtle click ripple halo around button
+        if (localT >= 0.84 && localT < 1.38) {
+          const ru = easeOutExpo(norm(localT, 0.84, 1.38));
+          ctx.save();
+          ctx.strokeStyle = THEME.accent;
+          ctx.globalAlpha = (1 - ru) * 0.42;
+          ctx.lineWidth = mix(5, 1, ru);
+          drawRoundedRect(
+            btnCX - btnW * 0.5 - ru * 42,
+            btnCY - btnH * 0.5 - ru * 28,
+            btnW + ru * 84,
+            btnH + ru * 56,
+            24 + ru * 14
+          );
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Popover Dropdown Card unfolding smoothly underneath button
+        if (openU > 0.01) {
+          const popW = 540;
+          const popH = 310;
+          const popX = WIDTH * 0.5 - popW * 0.5;
+          const popY = btnCY + btnH * 0.5 + 26;
+
+          ctx.save();
+          ctx.translate(WIDTH * 0.5, popY);
+          ctx.scale(mix(0.92, 1.0, openU), mix(0.75, 1.0, openU));
+          ctx.globalAlpha = clamp(openU * 1.4, 0, 1);
+
+          ctx.save();
+          ctx.shadowColor = THEME.shadowCol;
+          ctx.shadowBlur = 54;
+          ctx.shadowOffsetY = 22;
+          drawRoundedRect(-popW * 0.5, 0, popW, popH, 26);
+          ctx.fillStyle = THEME.cardBg;
+          ctx.fill();
+          ctx.restore();
+
+          drawRoundedRect(-popW * 0.5, 0, popW, popH, 26);
+          ctx.strokeStyle = THEME.cardBorder;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // 3 staggered action items
+          const items = CONFIG.popoverItems;
+          ctx.font = `600 32px ${DISPLAY_FONT}`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+
+          for (let i = 0; i < items.length; i++) {
+            const rowU = easeOutCubic(norm(localT, 0.98 + i * 0.1, 1.35 + i * 0.1));
+            const ry = 66 + i * 88;
+            ctx.save();
+            ctx.globalAlpha = rowU;
+
+            // Hover highlight on first item near end of scene
+            if (i === 0 && localT > 1.55) {
+              const hU = easeOutCubic(norm(localT, 1.55, 1.85));
+              drawRoundedRect(-popW * 0.5 + 20, ry - 36, popW - 40, 72, 16);
+              ctx.fillStyle = THEME.accentTint;
+              ctx.globalAlpha = hU * 0.85;
+              ctx.fill();
+              ctx.globalAlpha = rowU;
+            }
+
+            // Crisp accent dot bullet
+            ctx.fillStyle = THEME.accent;
+            ctx.beginPath();
+            ctx.arc(-popW * 0.5 + 56, ry, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = THEME.textPrimary;
+            ctx.fillText(items[i], -popW * 0.5 + 88, ry + mix(12, 0, rowU));
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        // Primary "+ Create" Pill Button
+        ctx.save();
+        ctx.translate(btnCX, btnCY);
+        const bs = clamp(btnEnter, 0, 1.04) * (1 - clickPulse * 0.075);
+        ctx.scale(bs, bs);
+
+        ctx.save();
+        ctx.shadowColor = THEME.shadowCol;
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 14;
+        drawRoundedRect(-btnW * 0.5, -btnH * 0.5, btnW, btnH, 24);
+        ctx.fillStyle = THEME.accent;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.font = `700 34px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.accentText;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(CONFIG.ctaLabel, 0, 1);
+        ctx.restore();
+
+        // Smooth curved cursor choreography: sweeps to button, clicks, then glides onto Row 1
+        let curX, curY;
+        if (localT < 0.82) {
+          const u = easeInOutCubic(norm(localT, 0.08, 0.80));
+          curX = mix(WIDTH * 0.5 + 230, btnCX + 78, u);
+          curY = mix(HEIGHT * 0.49 + 210, btnCY + 24, u) - Math.sin(u * Math.PI) * 32;
+        } else {
+          const u = easeInOutCubic(norm(localT, 1.15, 1.85));
+          curX = mix(btnCX + 78, WIDTH * 0.5 + 115, u);
+          curY = mix(btnCY + 24, btnCY + btnH * 0.5 + 94, u);
+        }
+        drawCursor(curX, curY, clickPulse);
+
+        ctx.restore();
+      }
+
+      // Scene 6 (10.20 - 12.00s): Loop-Ready Brand Lockup + Two-Tone Tagline
+      function renderSceneOutro(t) {
+        const localT = t - 10.20;
+        const enter = easeOutExpo(norm(localT, 0.0, 0.55));
+        const tagU = easeOutCubic(norm(localT, 0.25, 0.85));
+
+        ctx.save();
+        ctx.translate(WIDTH * 0.5, HEIGHT * 0.48);
+
+        drawBrandEmblem(0, -112, mix(0.92, 1.02, enter), enter);
+
+        ctx.font = `800 108px ${DISPLAY_FONT}`;
+        ctx.fillStyle = THEME.textPrimary;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.globalAlpha = clamp(0.35 + enter * 0.65, 0, 1);
+        ctx.fillText(CONFIG.brandName, 0, 62);
+
+        // Two-tone tagline centered cleanly
+        ctx.font = `600 34px ${DISPLAY_FONT}`;
+        const lead = CONFIG.taglineLead;
+        const tail = CONFIG.taglineTail;
+        const leadW = ctx.measureText(lead).width;
+        const tailW = ctx.measureText(tail).width;
+        const totalW = leadW + tailW;
+        const sx = -totalW * 0.5;
+        const ty = 152 + mix(18, 0, tagU);
+
+        ctx.globalAlpha = tagU;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = THEME.textPrimary;
+        ctx.fillText(lead, sx, ty);
+        ctx.fillStyle = THEME.textMuted;
+        ctx.fillText(tail, sx + leadW, ty);
+
+        ctx.restore();
+      }
+
+      function seek(rawTime) {
+        const t = clamp(Number(rawTime) || 0, 0, DURATION);
+        drawStudioBackground(t);
+
+        if (t < 1.40) renderSceneOpening(t);
+        else if (t < 3.70) renderSceneCardPush(t);
+        else if (t < 5.45) renderSceneMetric(t);
+        else if (t < 7.80) renderSceneNavStack(t);
+        else if (t < 10.20) renderSceneCursorPopover(t);
+        else renderSceneOutro(t);
+      }
+
+      window.__KINO_RENDER__ = {
+        width: WIDTH,
+        height: HEIGHT,
+        fps: FPS,
+        duration: DURATION,
+        seek,
+        config: CONFIG
+      };
+      window.__seek = seek;
+
+      const isCapture =
+        window.__HEADLESS_CAPTURE__ === true ||
+        new URLSearchParams(window.location.search).get('capture') === '1';
+
+      if (isCapture) {
+        document.body.classList.add('capture-mode');
+        seek(0);
+      } else {
+        const btnPlay = document.getElementById('btn-play');
+        const scrub = document.getElementById('scrub');
+        const readout = document.getElementById('time-readout');
+        let playing = true;
+        let currentT = 0;
+        let lastTs = null;
+
+        function updateBar(val) {
+          scrub.value = val.toFixed(2);
+          readout.textContent = `${val.toFixed(2).padStart(5, '0')} / ${DURATION.toFixed(2)}s`;
+        }
+
+        btnPlay.addEventListener('click', () => {
+          playing = !playing;
+          btnPlay.textContent = playing ? 'Pause' : 'Play';
+          lastTs = null;
+        });
+
+        scrub.addEventListener('input', () => {
+          playing = false;
+          btnPlay.textContent = 'Play';
+          currentT = parseFloat(scrub.value);
+          seek(currentT);
+          updateBar(currentT);
+        });
+
+        function tick(ts) {
+          if (playing) {
+            if (lastTs !== null) {
+              currentT = (currentT + (ts - lastTs) / 1000) % DURATION;
+            }
+            lastTs = ts;
+            seek(currentT);
+            updateBar(currentT);
+          }
+          requestAnimationFrame(tick);
+        }
+        seek(0);
+        updateBar(0);
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+<script>
+/* KINOFORM-EMBED-AUTOPLAY */
+(function () {
+  if (window.__HEADLESS_CAPTURE__ === true) return;
+  const sp = new URLSearchParams(location.search);
+  if (sp.get("embed") !== "1") return;
+  const api = window.__KINO_RENDER__;
+  const seekFn = (api && typeof api.seek === "function") ? api.seek : window.__seek;
+  if (typeof seekFn !== "function") return;
+  const dur = Number((api && api.duration) || document.documentElement.dataset.duration || 16);
+  const reqFps = Math.max(8, Math.min(60, Number(sp.get("fps") || 30) || 30));
+  const frameMs = 1000 / reqFps;
+  let playing = sp.get("paused") !== "1";
+  let curT = ((Number(sp.get("t0") || 0) % dur) + dur) % dur;
+  let lastTs = null, lastDraw = 0, rafId = 0;
+  function stopLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    lastTs = null;
+  }
+  function loop(ts) {
+    rafId = 0;
+    if (!playing || document.hidden) { lastTs = null; return; }
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.1, (ts - lastTs) / 1000);
+    lastTs = ts;
+    curT = (curT + dt) % dur;
+    if (ts - lastDraw >= frameMs) { lastDraw = ts; seekFn(curT); }
+    rafId = requestAnimationFrame(loop);
+  }
+  function startLoop() {
+    if (!playing || document.hidden || rafId) return;
+    lastTs = null;
+    rafId = requestAnimationFrame(loop);
+  }
+  window.addEventListener("message", function (ev) {
+    const d = ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "kino:play") { playing = true; startLoop(); }
+    else if (d.type === "kino:pause") { playing = false; stopLoop(); }
+    else if (d.type === "kino:seek" && typeof d.t === "number") { curT = ((d.t % dur) + dur) % dur; seekFn(curT); }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopLoop();
+    else if (playing) startLoop();
+  });
+  seekFn(curT);
+  if (playing && !document.hidden) startLoop();
+})();
+</script>
+</body>
+</html>

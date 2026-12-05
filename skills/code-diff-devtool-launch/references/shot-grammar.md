@@ -1,73 +1,73 @@
-# Shot Grammar · 代码差分开发者工具发布 (`code-diff-devtool-launch`)
+# Shot Grammar — Code Diff Devtool Launch (`code-diff-devtool-launch`)
 
-本镜头语法库围绕「暖灰画廊浅底 + 雕塑感深炭终端窗体」的双极视觉张力，提供 7 种动词驱动镜头单元，适用于开源 CLI、代码审查工具、CI/CD 引擎与编译器更新发布。
-
----
-
-## 1. `PROMPT-PILL` · 紧凑命令浮窗起手镜
-- **功能动词**：发问（Invoke）— 第 0 帧即明确展示开发者的真实自然语言或命令输入。
-- **推荐时长**：`2.0s – 2.8s`
-- **画幅占比**：深炭终端浮窗居中占宽 `51%`（`980px`）、高 `17.8%`（`192px`），四周留出大量温润浅底负空间，配长距柔扩散落地阴影。
-- **内部结构**：顶栏左置 3 颗低饱和圆点 + 仓库路径（如 `patchflow / core`）；中区为圆角输入槽，内含等宽命令文本、强调色竖线光标、上下文标签胶囊与右侧圆形触发按钮。
-- **动态曲线**：第 0 帧已显示 45% 预置文字（避免空窗），随后以 `24 chars/s` 敲完并点亮右侧强调色提交圆钮。
+This shot-grammar library defines **7 verb-driven architectural shots** built on the high-contrast tension between a warm studio chalk canvas and a sculpted matte-charcoal terminal monolith. Designed for CLIs, code review engines, CI/CD pipelines, and compiler releases (`1920×1080`, `16:9`).
 
 ---
 
-## 2. `WORKBENCH-MORPH` · 窗体展开代码 Diff 审查镜
-- **功能动词**：剖解（Inspect）— 将紧凑输入条无缝撑开为完整代码差分审查工作台。
-- **推荐时长**：`3.6s – 4.6s`
-- **画幅占比**：窗体在 `0.6s` 内沿中心平滑展开至 `75% × 67.5%`（`1440px × 730px`），曲线采用 `window_morph (0.68, 0, 0.18, 1)`。
-- **内部结构**：
-  - 顶栏更新为分支与改动统计（`pr/318 · 36 files changed`）；
-  - 正文展示真实可读的统一格式代码 Diff：删除行（`-`）带淡红底与左侧色条，新增行（`+`）带淡绿底与左侧色条，等宽数字行号列严格右对齐；
-  - 底部浮动状态条实时滚动已校验模块数与零回归标记。
-- **避坑护栏**：Diff 代码必须控制在 10–12 行关键核心变更，字号 ≥ `19px`，绝不塞入密密麻麻看不清的百行源码。
+## 1. `PROMPT-PILL` — Compact Command Pill Opener
+- **Action Verb**: *Invoke* — show a real developer command or natural-language request from Frame 0.
+- **Duration**: `2.0s – 2.8s` (default `0.00s – 2.25s`)
+- **Framing**: Centered charcoal monolith occupying `51%` width (`980px`) × `17.8%` height (`192px`), surrounded by generous warm negative space and a long, soft ambient ground shadow.
+- **Anatomy**: Top bar with 3 muted window dots + repository path (`patchflow / core`); rounded command slot containing monospace text, accent vertical cursor, context tag pill, and circular submit trigger on the right.
+- **Motion Curve**: Frame 0 starts with ~45% pre-typed copy (zero dead blank opener), finishes typing at `24 chars/s`, then triggers the accent submit button pulse.
 
 ---
 
-## 3. `GALLERY-THESIS` · 画廊留白观点切入镜
-- **功能动词**：定论（Summarize）— 跳出代码细节，用一句人话总结工程价值。
-- **推荐时长**：`2.4s – 3.2s`
-- **画幅占比**：深色窗口瞬切退场，整屏回归纯净暖灰画布；居中最大行宽 `64%`（`1220px`）。
-- **构图层次**：上方 1 行极小强调色大写眉标（`— WHAT CHANGED`，字号 `14px`，字距 `0.18em`），下方 2 行大号无衬线核心结论（`56px`，字重 `740`，行高 `1.22`）。
-- **动态曲线**：眉标与正文字行依次向上微滑 `22px -> 0` 入位，保留 ≥ `1.8s` 静默阅读期。
+## 2. `WORKBENCH-MORPH` — Monolith Code-Diff Expansion
+- **Action Verb**: *Inspect* — seamlessly expand the compact input pill into a full code-diff review workbench.
+- **Duration**: `3.6s – 4.6s` (default `2.25s – 6.40s`)
+- **Framing**: Expands smoothly from center to `75% × 67.5%` (`1440px × 730px`) over `0.60s` using `window_morph (0.68, 0, 0.18, 1)`.
+- **Anatomy**:
+  - Top bar updates to branch + diff count (`pr/318 · 36 files changed`).
+  - Body renders a clean unified diff: removed (`-`) rows with soft rose tint + left bar; added (`+`) rows with soft emerald tint + left bar; right-aligned tabular line numbers.
+  - Bottom status ticker rolls verified module counts and a zero-regression badge.
+- **Guardrail**: Keep diffs to **10–12 high-signal lines** at `>= 19px` font size—never cram unreadable 100-line dumps into a frame.
 
 ---
 
-## 4. `CONSOLE-TRACE` · 中型命令行输出镜
-- **功能动词**：复现（Command）— 演示用户如何在终端用一条命令得到结构化摘要。
-- **推荐时长**：`2.2s – 3.0s`
-- **画幅占比**：中型深炭控制台居中（`1060px × 340px`），上方命令行逐字敲入 `> patchflow notes pr/318`，下方紧跟 2–3 行克制的统计摘要与状态标签。
+## 3. `GALLERY-THESIS` — Clean Editorial Payoff Cut
+- **Action Verb**: *Summarize* — step back from raw code to state the engineering payoff in plain language.
+- **Duration**: `2.4s – 3.2s` (default `6.40s – 9.15s`)
+- **Framing**: Charcoal monolith hard-cuts away to pure warm chalk canvas; centered copy block constrained to `64%` max measure (`1220px`).
+- **Hierarchy**: Small tracked uppercase accent eyebrow (`— WHAT CHANGED`, `14px`, `0.18em` tracking) above 2 bold sans-serif headline lines (`56px`, weight `740`, line-height `1.22`).
+- **Motion Curve**: Eyebrow and headline rise smoothly (`22px -> 0`), holding `>= 1.8s` of calm reading time.
 
 ---
 
-## 5. `PROOF-BARS` · 步进柱状验证卡
-- **功能动词**：图解（Quantify-Flow）— 用极简柱状阶梯表达「流式分块 / 吞吐攀升」。
-- **推荐时长**：`1.6s – 2.2s`
-- **画幅占比**：纯白圆角悬浮卡居中（`860px × 300px`），内含左上角小写序号（`ONE`）、加粗标题（`38px`）及下方 9 根错峰弹起的阶梯柱体；前 8 根为低饱和暖灰，最右峰值柱体以品牌强调色点亮。
+## 4. `CONSOLE-TRACE` — Mid-Film CLI Verification
+- **Action Verb**: *Reproduce* — prove that a single terminal command produces structured output.
+- **Duration**: `2.2s – 3.0s` (default `9.15s – 11.75s`)
+- **Framing**: Medium centered dark console (`1060px × 340px`), typing `> patchflow notes pr/318` followed by 2–3 restrained summary log lines and a clean status pill.
 
 ---
 
-## 6. `PROOF-PROGRESS` · 实时进度验证卡
-- **功能动词**：追踪（Quantify-Progress）— 用极简进度轨道与等宽跳动数字证明「过程可见」。
-- **推荐时长**：`1.6s – 2.2s`
-- **画幅占比**：同尺寸纯白悬浮卡（保持卡片网格锚点一致，零视觉跳动），内含 `TWO` + 标题 + 细长强调色进度条（`12% -> 94%` 平滑推进）+ 下方 `tabular-nums` 实时行数统计。
+## 5. `PROOF-BARS` — Streaming Step-Bar Proof Card
+- **Action Verb**: *Quantify Flow* — visualize throughput scaling with minimal geometric clarity.
+- **Duration**: `1.6s – 2.2s` (default `11.75s – 13.50s`)
+- **Framing**: Pure-white rounded floating card (`860px × 300px`) with subtle step tag (`ONE`), bold headline (`38px`), and 9 staggered rising step bars—first 8 in muted warm grey, final peak bar illuminated in primary accent.
 
 ---
 
-## 7. `PROOF-METRIC` & `CLI-LOCKUP` · 峰值指标卡与安装收尾镜
-- **功能动词**：收口（Prove & Ship）— 先用巨型数字证明硬指标，再回归紧凑深色 CLI 浮窗收束安装动作。
-- **推荐时长**：指标卡 `1.8s – 2.2s` + 安装落版 `2.4s – 3.0s`
-- **构图**：
-  - 指标卡以 `92px` 超粗数字呈现核心结果（如 `0.8`）+ 灰字对照基准（`GB ← 2.1 GB`）+ 微型降幅胶囊（`-62%`）；
-  - 落版回归第 1 镜的紧凑深炭命令浮窗，敲入 `npx patchflow init` 并点亮右侧强调色对勾圆章，下方居中放置小巧品牌几何标与宽字距大写品牌名。
+## 6. `PROOF-PROGRESS` — Live Tabular Progress Card
+- **Action Verb**: *Track* — convey real-time deterministic processing.
+- **Duration**: `1.6s – 2.2s` (default `13.50s – 15.20s`)
+- **Framing**: Identical card dimensions and anchor coordinates as `PROOF-BARS` (zero layout jump), displaying `TWO`, bold title, slim accent progress rail (`12% -> 94%`), and a jitter-free `tabular-nums` row counter below.
 
 ---
 
-## 标准时间轴组装公式
+## 7. `PROOF-METRIC` & `CLI-LOCKUP` — Peak Benchmark + Install Close
+- **Action Verb**: *Prove & Ship* — seal credibility with one unmistakable benchmark delta, then close on the install command.
+- **Duration**: Metric card `1.8s – 2.2s` + CLI lockup `2.4s – 3.0s` (default `15.20s – 20.00s`)
+- **Anatomy**:
+  - Metric card features a `92px` bold hero numeral (`0.8`), muted baseline comparison (`GB ← 2.1 GB`), and compact delta badge (`-62%`).
+  - Closing lockup returns to Shot 1's compact charcoal pill, typing `npx patchflow init`, lighting an accent checkmark circle, and anchoring the minimal brand mark + tracked uppercase wordmark centered beneath.
 
-| 目标片长 | 镜头串联序列 | 节奏特征 |
+---
+
+## Timeline Assembly Formulas
+
+| Target Cut | Shot Sequence | Best Use Case |
 |---|---|---|
-| **14s 速览版** | `PROMPT-PILL(1.8s)` → `WORKBENCH-MORPH(3.2s)` → `GALLERY-THESIS(2.2s)` → `PROOF-BARS(1.6s)` → `PROOF-METRIC(1.8s)` → `CLI-LOCKUP(3.4s)` | Changelog 推文附图/视频 |
-| **20s 标准版** | `PROMPT-PILL(2.25s)` → `WORKBENCH-MORPH(4.15s)` → `GALLERY-THESIS(2.75s)` → `CONSOLE-TRACE(2.6s)` → `PROOF-BARS(1.75s)` → `PROOF-PROGRESS(1.7s)` → `PROOF-METRIC(2.0s)` → `CLI-LOCKUP(2.8s)` | 完整起承转合，默认模板结构 |
-| **28s 深度版** | 在 20s 基础上扩展 `WORKBENCH-MORPH` 为双文件标签页切换，并增加第 4 张验证卡 | 官网主发布页 / 开发者大会短片 |
+| **14s Fast Cut** | `PROMPT-PILL(1.8s)` → `WORKBENCH-MORPH(3.2s)` → `GALLERY-THESIS(2.2s)` → `PROOF-BARS(1.6s)` → `PROOF-METRIC(1.8s)` → `CLI-LOCKUP(3.4s)` | Release-note X / social clips |
+| **20s Standard *(Default)*** | `PROMPT-PILL(2.25s)` → `WORKBENCH-MORPH(4.15s)` → `GALLERY-THESIS(2.75s)` → `CONSOLE-TRACE(2.6s)` → `PROOF-BARS(1.75s)` → `PROOF-PROGRESS(1.7s)` → `PROOF-METRIC(2.0s)` → `CLI-LOCKUP(2.8s)` | Complete narrative arc (default starter) |
+| **28s Deep Cut** | Extend `WORKBENCH-MORPH` with a 2-file tab switch and append a 4th proof card | Homepage hero & conference keynote |

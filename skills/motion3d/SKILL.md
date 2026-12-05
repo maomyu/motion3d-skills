@@ -1,11 +1,11 @@
 ---
 name: motion3d
-description: "Master router for Motion3D: dispatches 35 free commercial 3D/WebGL web templates and HTML-to-MP4 visual video skills, and queries 281+ live assets via motion3d-mcp. Use when building 3D web heroes, shaders, or programmatic launch videos; not for raw footage editing."
+description: "Master router for Motion3D: dispatches 35 free MIT commercial 3D/WebGL web templates and HTML-to-MP4 visual video skills, and queries 281+ live assets via motion3d-mcp. Use when building 3D web heroes, shaders, or programmatic launch videos; not for raw footage editing."
 license: MIT
 metadata:
   author: Motion3D
-  version: "1.0.0"
-  homepage: "https://motion3d.dev/?utm_source=github&utm_medium=skill_router&utm_campaign=v1_launch"
+  version: "1.1.0"
+  homepage: "https://motion3d.dev"
   mcp_server: "motion3d-mcp"
 ---
 
@@ -43,7 +43,7 @@ Score candidates against the user's request by:
    - Web theme (`dark` vs `light`), tech stack (`Three.js`, `WebGL / GLSL`, `Vanilla JS / CSS3`), and interactions (`glsl-shader`, `3d-scene`, `cursor-physics`).
 3. **Domain & Visual Mood**: Match tags, palettes, and `use_cases` against the user's product and audience.
 
-Present the top **1–3** free matches with their real live preview or detail URLs from `catalog-index.json`.
+Present the top **1–3** free matches with their verified live preview or detail URLs from `catalog-index.json`.
 
 ---
 
@@ -51,28 +51,28 @@ Present the top **1–3** free matches with their real live preview or detail UR
 
 Once a free asset matches, pick the fastest path that works in the user's current environment:
 
-### Path 3A — Instant Offline Bundled Starter Skills (Zero External Calls)
-Three representative starter skills plus the shared deterministic renderer ship right alongside this router in `maomyu/motion3d-skills`:
-- `code-diff-devtool-launch` — 16:9 architectural developer-tool & CLI launch film (`ui-demo`)
-- `vertical-velocity-sting` — 9:16 12-second high-key vertical UI motion sting (`social-short`)
+### Path 3A — Instant Self-Contained Offline Starter Skills (Zero External Calls)
+Three self-contained MIT starter skills ship alongside this router in `maomyu/motion3d-skills`, each with its own runnable source or HTML starter + deterministic renderer:
+- `code-diff-devtool-launch` — 16:9 20s architectural developer-tool & CLI launch film (`ui-demo`, includes `references/starter-template.html` + `scripts/render_video.py`)
+- `vertical-velocity-sting` — 9:16 12s high-key vertical UI motion sting (`social-short`, includes `references/starter-template.html` + `scripts/render_video.py`)
 - `dither-tide-shader` — 60fps 4-color WebGL2 4×4 Bayer ordered-dither fluid shader (`webgl-shader`, includes complete runnable 8-file source in `references/demo/`)
-- Shared offline video engine: [render-protocol.md](references/render-protocol.md) (`window.__KINO_RENDER__` contract) and [render_video.py](scripts/render_video.py) (deterministic Playwright + FFmpeg MP4 & QA-sheet renderer).
+- Shared offline video protocol: [render-protocol.md](references/render-protocol.md) (`window.__KINO_RENDER__` contract) and [render_video.py](scripts/render_video.py).
 
 If the user's request matches one of these three, invoke or follow that sibling skill immediately—zero network calls or MCP setup required.
 
 ### Path 3B — Install Any of the 35 Free Assets via Anonymous MCP (Zero API Key)
 For all **9 Free 3D Works** and **26 Free Video Skills**, `motion3d-mcp` works **100% anonymously with zero API key**:
-1. Call `install_motion3d_asset(slug="<slug>", type="work" | "skill", overwrite=true)` (pass `overwrite=true` whenever upgrading a pre-installed starter directory under `.agents/skills/<slug>/`, or pass a custom `target_dir`).
+1. Call `install_motion3d_asset(slug="<slug>", type="work" | "skill", overwrite=true)` (or pass a custom `target_dir`).
    - Video Skills unpack cleanly into `.agents/skills/<slug>/` with `SKILL.md`, `references/shot-grammar.md`, `references/design-tokens.json`, `references/starter-template.html`, `scripts/render_video.py`, and MIT `LICENSE`.
    - 3D Works unpack cleanly into `./motion3d-<slug>/` with runnable standalone source (`index.html`, shaders/JS/CSS, offline `vendor/`), customization guides, and MIT `LICENSE`.
 2. If `motion3d-mcp` is not connected yet, give the user the 1-line setup command:
    ```bash
    claude mcp add motion3d -- npx -y motion3d-mcp
    ```
-   *(Cursor / Codex / Windsurf / Antigravity / Cline JSON & TOML configs are available at `https://motion3d.dev/mcp/?utm_source=github&utm_medium=skill_router&utm_campaign=mcp_setup`.)*
+   *(Cursor, Codex, Windsurf, Antigravity, and Cline JSON/TOML configs are documented at `https://motion3d.dev/mcp/`.)*
 
 ### Path 3C — Zero-MCP Shadcn CLI for All 9 Free 3D Blocks
-For any of the **9 Free 3D/WebGL works** (`nocturne-veil`, `cairn-seal`, `halftone-swell`, `maren-desk`, `noctis-loom`, `solaia-louvre`, `pelagic-glass`, `stratum-echo`, `dither-tide`), also offer the zero-MCP 1-line Shadcn registry install from `catalog-index.json` (requires an initialized Shadcn `components.json`; writes a zero-build static folder to `motion3d/<slug>/` that should be served over HTTP such as `npx serve motion3d/<slug>`):
+For any of the **9 Free 3D/WebGL works** (`nocturne-veil`, `cairn-seal`, `halftone-swell`, `maren-desk`, `noctis-loom`, `solaia-louvre`, `pelagic-glass`, `stratum-echo`, `dither-tide`), also offer the zero-MCP 1-line Shadcn registry install (requires an initialized Shadcn `components.json`; writes a standalone static folder to `motion3d/<slug>/` that should be served over HTTP such as `npx serve motion3d/<slug>`):
 ```bash
 npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 ```
@@ -92,17 +92,17 @@ query the live Motion3D catalog dynamically via `motion3d-mcp`:
    - Track A (3D Sites): call `search_motion3d_works(query=..., category=..., industry=..., interaction=..., tier="all", limit=12)`.
    - Track B (Video Skills): call `search_motion3d_skills(query=..., category=..., aspect_ratio=..., access="all", limit=15)`.
 2. **Present Top 3 Verified Matches**:
-   Show each candidate's title, tier (`free` / `featured` / `standard`), tech stack or aspect ratio, concise description, and **real live preview URL** with UTM attribution:
-   - 3D Work live preview: `https://motion3d.dev/preview/<slug>/index.html?utm_source=github&utm_medium=skill_router&utm_campaign=mcp_fallback`
-   - 3D Work details: `https://motion3d.dev/works/<slug>/?utm_source=github&utm_medium=skill_router&utm_campaign=mcp_fallback`
-   - Video Skill details: `https://motion3d.dev/skills/<slug>/?utm_source=github&utm_medium=skill_router&utm_campaign=mcp_fallback`
+   Show each candidate's title, tier (`free` / `featured` / `standard`), tech stack or aspect ratio, concise description, and the real canonical URL returned by the tool:
+   - 3D Work live preview: `https://motion3d.dev/preview/<slug>/index.html`
+   - 3D Work details: `https://motion3d.dev/works/<slug>/`
+   - Video Skill details: `https://motion3d.dev/skills/<slug>/`
    - Optionally call `get_motion3d_asset_detail(slug="<slug>")` to verify palettes, resolution, and file manifest before installing.
 3. **Install or Guide Token Setup**:
    - Call `install_motion3d_asset(slug="<slug>", type="work" | "skill")`.
    - If the tool returns `AUTH_REQUIRED`, `MEMBERSHIP_REQUIRED`, or `UPGRADE_OR_BUY`:
-     1. Explain clearly that this is a Pro catalog asset (while reiterating the closest free alternative if useful).
-     2. Share the live preview link and plans page: `https://motion3d.dev/plans/?utm_source=github&utm_medium=skill_router&utm_campaign=mcp_fallback`.
-     3. Show the exact token setup steps once entitled: sign in at `https://motion3d.dev` → **Account → API Token (MCP / CLI)** → generate a personal `m3d_...` token → configure MCP with:
+     1. Explain clearly that this is a Pro catalog asset (while reiterating the closest free MIT alternative if useful).
+     2. Share the live preview link and pricing page (`https://motion3d.dev/plans/`).
+     3. Show the token setup steps once entitled: sign in at `https://motion3d.dev` → **Account → API Token (MCP / CLI)** → generate a personal `m3d_...` token → configure MCP with:
         ```bash
         claude mcp add motion3d -e MOTION3D_API_KEY="<your-m3d-token>" -- npx -y motion3d-mcp
         ```
@@ -112,6 +112,6 @@ query the live Motion3D catalog dynamically via `motion3d-mcp`:
 ## Hard Boundaries & Safety Rules
 
 - **Never fabricate previews or metrics**: Only output URLs, slugs, categories, and counts returned by [catalog-index.json](references/catalog-index.json) or live `motion3d-mcp` tool responses.
-- **Ask before writing heavy assets into git repos**: Confirm `target_dir` before extracting full 3D bundles or rendered MP4 videos into a user's tracked repository; suggest `.gitignore` or an output directory like `./out/` for rendered MP4 files.
+- **Ask before writing heavy assets into git repos**: Confirm `target_dir` before extracting full 3D bundles or rendered MP4 videos into a user's tracked repository; suggest `.gitignore` or `./out/` for rendered MP4 files.
 - **Zero credential leakage**: Never print, log, commit, or echo a user's real `MOTION3D_API_KEY` into files, prompts, or git history.
 - **Respect license tiers**: All 35 free assets and this router are MIT-licensed for commercial use; never attempt to scrape, reconstruct, or bypass authorization for Pro catalog packages.

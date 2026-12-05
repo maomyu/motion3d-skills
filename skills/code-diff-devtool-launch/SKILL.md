@@ -1,157 +1,148 @@
 ---
 name: code-diff-devtool-launch
-description: Direct a 20s 16:9 architectural developer-tool launch film with a floating matte-dark terminal, live syntax code-diff morph, animated proof cards, and CLI install endplate. Use when promoting dev tools, CLIs, or open-source releases; not for mobile consumer app demos.
+description: Direct a 20s 16:9 architectural developer-tool launch film with a floating matte-dark terminal, live syntax code-diff morph, animated proof cards, and CLI install endplate. Self-contained offline starter + deterministic 1080p MP4 renderer. Use when promoting dev tools, CLIs, or open-source releases; not for mobile consumer app demos.
 license: MIT
 metadata:
   author: Motion3D
-  version: "1.0.0"
+  version: "1.1.0"
   category: ui-demo
-  category_zh: 产品界面演示
   tier: free
   aspect_ratio: "16:9"
   resolution: "1920x1080"
   default_duration_s: 20
+  render_protocol: window.__KINO_RENDER__
   tags:
     - devtool
     - code-diff
     - terminal-ui
     - cli-launch
     - metric-cards
+    - html-to-mp4
 ---
 
-# Code Diff Devtool Launch · 代码差分开发者工具发布
+# Code Diff Devtool Launch
 
-> **English Quick Start (Execution Summary)**
-> - **Goal**: Produce a deterministic **20-second `1920×1080` (16:9, 30fps)** architectural developer-tool launch film (matte-dark floating terminal over warm studio chalk canvas `#F2F1EB` → monolith code-diff morph → 3 white proof cards → CLI install lockup).
-> - **Path A — Instant Full Template via Anonymous MCP (Recommended)**: Call `install_motion3d_asset(slug="code-diff-devtool-launch", type="skill", overwrite=true)` (zero API key; `overwrite=true` upgrades this starter folder with the full pre-built `references/starter-template.html` and `scripts/render_video.py`), then render with `python3 scripts/render_video.py references/starter-template.html --config brand.json --out out/launch.mp4`.
-> - **Path B — 100% Offline Build (Zero MCP)**: Read [references/design-tokens.json](references/design-tokens.json) and [references/shot-grammar.md](references/shot-grammar.md), author a single Canvas2D HTML composition implementing the `window.__KINO_RENDER__` contract in [`../motion3d/references/render-protocol.md`](../motion3d/references/render-protocol.md), and render locally using [`../motion3d/scripts/render_video.py`](../motion3d/scripts/render_video.py).
-
----
-
-## 1. 风格定位与适用边界（Style Identity & Scope）
-
-本技能专为**开发者工具、CLI、代码审查引擎、构建器与开源框架发布**设计，刻意摒弃「纯黑底 + 荧光绿代码雨 + 炫光赛博网格」的陈旧套路，转而采用**工业设计画廊美学**：
-
-1. **暖灰浅底 × 雕塑深炭终端**：整个世界是一块温润安静的粉灰画布（`#F2F1EB`），深炭色命令行窗口像一块精工阳极氧化铝硬件悬浮在画布中央，瞬间赋予开发工具稀缺的克制感与信任度。
-2. **一镜窗体变形（Monolith Morph）**：从单行紧凑命令输入栏平滑延展为全尺寸代码 Diff 审查工作台，明确交代「开发者一句话 / 一条命令 → 工具真实看懂代码改动」的因果链条。
-3. **证据卡片连击 + 一行安装闭合**：用三张同位置锚定的纯白极简验证卡（阶梯吞吐柱图 / 实时进度条 / 巨型峰值对比数字）依次交付硬核收益，最后回到紧凑深炭浮窗敲出 `npx <tool> init` 完成闭环。
-
-**最适用场景**：
-- PR 审查、自动化 Changelog、重构助手、静态分析与编译加速工具；
-- 开源项目 Release Note 宣传片、GitHub README 动图、技术社区首发短片。
-
-**不适用场景**：
-- 需要多终端屏幕展示或移动端手势演示的消费级 App（请通过 `motion3d-mcp` 检索 `floating-device-canvas-demo`）；
-- 以深色对话式 AI 副驾驶为核心交互的多源分析工作台（请检索 `prompt-to-output-ai-showcase`）。
+> **Self-Contained Offline Video Skill (`1920×1080` · `16:9` · `20s` · MIT)**
+> Directs and locally renders a deterministic 1080p developer-tool launch film: warm architectural chalk canvas (`#F2F1EB`) + floating matte-dark terminal → smooth monolith code-diff workbench morph → editorial engineering thesis → 3 anchored white proof cards → CLI install lockup.
+> *中文触发提示：开发者工具 / CLI / 开源发布宣传片、代码 Diff 演示视频（16:9 横屏 20 秒，全离线开箱直渲 1080p MP4）。*
 
 ---
 
-## 2. 最小输入采集表（Brief & Parameter Contract）
+## 1. Style Identity & Scope
 
-| 参数字段 | 是否必填 | 默认值（示例） | 说明与字数约束 |
+Built specifically for **developer tools, CLIs, code review engines, compilers, and open-source releases**—deliberately rejecting generic neon-on-black hacker tropes in favor of **industrial-design gallery minimalism**:
+
+1. **Warm Studio Chalk × Sculpted Matte Charcoal**: A quiet alabaster-chalk canvas (`#F2F1EB`) with a subtle `48px` architectural dot matrix frames a dark anodized-aluminum terminal monolith centered with soft dual-layer elevation shadows.
+2. **Single-Take Monolith Morph**: A compact command pill smoothly expands into a full `1440×730` unified code-diff workbench, visually proving the causal loop from one natural-language prompt or CLI command to real syntax-aware code verification.
+3. **Proof-Card Triad + One-Line CLI Lockup**: Three pixel-anchored pure-white proof cards (streaming step bars → live tabular progress bar → oversized benchmark delta) establish engineering credibility before returning to a compact dark pill typing `npx <tool> init`.
+
+**Use When:**
+- Launching PR reviewers, automated changelogs, refactoring engines, static analyzers, linters, or build-speed tools.
+- Producing GitHub README hero clips, release-note announcement videos, or Product Hunt / X launch trailers.
+
+**Out of Scope:**
+- Multi-device consumer mobile app showcases (search `floating-device-canvas-demo` via `motion3d-mcp`).
+- Dark conversational AI workspace walkthroughs (search `prompt-to-output-ai-showcase` via `motion3d-mcp`).
+
+---
+
+## 2. Brief & Parameter Contract (`CONFIG`)
+
+Create a small JSON override file (for example `brand.json`) to customize every copy slot, diff line, metric, and palette without touching rendering math:
+
+| Field | Required | Default Example | Constraints & Notes |
 |---|---|---|---|
-| `brandName` | 必填 | `PATCHFLOW` | 品牌主称，落版以宽字距大写呈现 |
-| `palette` | 选填 | `terracotta-chalk` | 支持 `terracotta-chalk` / `cobalt-vellum` / `amber-graphite` |
-| `repoPath` | 选填 | `patchflow / core` | 终端顶栏路径标识 |
-| `initialPrompt` / `repoTag` | 必填 | `review PR #318 for the zero-copy parser` / `@patchflow/core` | 开场输入栏命令与上下文标签 |
-| `diffFile` / `diffLines[]` | 选填 | 10 行真实 TypeScript 增删 Diff | 仅放最核心的 1 处架构变化，单行 ≤ 64 字符 |
-| `statementEyebrow` / `statementBody` | 必填 | `WHAT CHANGED` + 2 行白话工程价值总结 | 严控 ≤ 18 英文词或 ≤ 34 汉字 |
-| `cliCommand` / `cliSummary` | 选填 | `patchflow notes pr/318` + 2 行结果日志 | 中段终端复现指令 |
-| `proofCards` | 选填 | 3 张验证卡（阶梯柱图 / 进度计数 / 前后指标对比） | 卡片 3 需提供 `heroNum`, `unit`, `beforeVal`, `deltaBadge` |
-| `installCmd` | 必填 | `npx patchflow init` | 结尾落版一行安装或运行命令 |
+| `brandName` | Yes | `PATCHFLOW` | Brand wordmark rendered with tracked uppercase styling on the endplate |
+| `palette` | Optional | `terracotta-chalk` | Built-in presets: `terracotta-chalk` · `cobalt-vellum` · `amber-graphite` |
+| `repoPath` | Optional | `patchflow / core` | Top terminal chrome repository breadcrumb |
+| `initialPrompt` / `repoTag` | Yes | `review PR #318 for the zero-copy parser` / `@patchflow/core` | Opening command bar prompt and context pill |
+| `diffFile` / `diffLines[]` | Optional | 10-line real TypeScript unified diff | Focus on 1 architectural diff hunk; keep each line `<= 64` chars |
+| `statementEyebrow` / `statementBody` | Yes | `WHAT CHANGED` + 2-line plain-English engineering payoff | Strictly `<= 18` English words (or `<= 34` CJK chars) |
+| `cliCommand` / `cliSummary` | Optional | `patchflow notes pr/318` + 2 concise output lines | Mid-film CLI reproduction trace |
+| `proofCards` | Optional | 3 white proof cards (step bars / live progress / peak delta) | Card 3 expects `heroNum`, `unit`, `beforeVal`, `deltaBadge` |
+| `installCmd` | Yes | `npx patchflow init` | Final closing one-line install or run command |
 
 ---
 
-## 3. 视觉设计系统（Color Presets, Typography, Grid & Material Craft）
+## 3. Visual Design System
 
-完整 Token 见 [design-tokens.json](references/design-tokens.json)。
+Full machine-readable tokens ship in [references/design-tokens.json](references/design-tokens.json).
 
-### 3.1 三套原创色板预设
-| 预设名 | 工作室浅底 | 终端深炭底 | 纯白验证卡 | 核心强调色 |
+### Built-In Original Color Presets
+| Preset | Studio Canvas | Terminal Surface | Proof Card | Primary Accent |
 |---|---|---|---|---|
-| `terracotta-chalk`（默认） | `#F2F1EB` | `#181B17` | `#FCFCF9` | `#D45D3A`（陶红） |
-| `cobalt-vellum` | `#EFF2F7` | `#111621` | `#FFFFFF` | `#2C68F6`（钴蓝） |
-| `amber-graphite` | `#F4F0E8` | `#1C1A17` | `#FFFDF9` | `#D9841A`（暖琥珀） |
+| `terracotta-chalk` *(default)* | `#F2F1EB` | `#181B17` | `#FCFCF9` | `#D45D3A` (Terracotta) |
+| `cobalt-vellum` | `#EFF2F7` | `#111621` | `#FFFFFF` | `#2C68F6` (Cobalt) |
+| `amber-graphite` | `#F4F0E8` | `#1C1A17` | `#FFFDF9` | `#D9841A` (Warm Amber) |
 
-### 3.2 字体与等宽数字纪律
-- **无衬线展示栈**：`'SF Pro Display', 'Inter', 'Helvetica Neue', 'PingFang SC', system-ui, sans-serif`；
-- **等宽代码栈**：`'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace`；
-- **强制等宽数字**：所有行号、进度行数、峰值内存数字统一开启 `font-variant-numeric: tabular-nums`，杜绝滚动计数时的水平微颤。
-
-### 3.3 材质与微网格工艺
-- 暖灰画廊背景在 Canvas2D 上铺设极淡的 `48px` 建筑制图点阵（不透明度 `3.5%`）与轻微四周暗角柔光，让浅色背景具有真实纸板深度而非苍白纯色；
-- 深炭终端窗体使用双层柔影与 `1px` 低对比内高光描边，呈现出阳极氧化金属硬件的雕塑悬浮质感。
+### Typography & Surface Craft
+- **Display Sans Stack**: `'SF Pro Display', 'Inter', 'Helvetica Neue', system-ui, sans-serif` (zero external font latency).
+- **Code Monospace Stack**: `'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace`.
+- **Tabular Numerals Discipline**: All line numbers, row counters, and benchmark readouts enforce `tabular-nums` alignment so fast counters never jitter horizontally.
+- **Architectural Depth**: Subtle `48px` drafting dots (`3.5%` opacity) plus soft radial studio vignetting keep light frames tactile rather than flat white; the charcoal monolith pairs dual ambient shadows with a `1px` low-contrast inner highlight rim.
 
 ---
 
-## 4. 镜头语法与时间轴节奏（Shot Grammar & Pacing Curve）
+## 4. Shot Grammar & 20s Timeline (116 BPM)
 
-完整 7 个镜头模块见 [shot-grammar.md](references/shot-grammar.md)。标准 20 秒（116 BPM）时间轴编排：
+Full 7-shot choreography specs ship in [references/shot-grammar.md](references/shot-grammar.md):
 
-| 时段 | 镜头代码 | 视觉动作 |
+| Timecode | Shot Code | Visual Action |
 |---|---|---|
-| `0.00s – 2.25s` | `PROMPT-PILL` | **第 0 帧即海报**：居中深炭命令条续敲 PR 审查请求，附加 `@patchflow/core` 芯片并触发强调色提交圆钮 |
-| `2.25s – 6.40s` | `WORKBENCH-MORPH` | 浮窗平滑展开为 `1440×730` 代码 Diff 审查台，逐行高亮增删代码块并滚动模块核验状态 |
-| `6.40s – 9.15s` | `GALLERY-THESIS` | 瞬切纯净暖灰画布，居中呈现 2 行极简工程总结 |
-| `9.15s – 11.75s` | `CONSOLE-TRACE` | 中型深炭终端回归，键入 `patchflow notes pr/318` 并打印改动统计摘要 |
-| `11.75s – 13.50s` | `PROOF-BARS` | 白卡 01：9 柱流式阶梯图逐柱弹升，末柱陶红点亮 |
-| `13.50s – 15.20s` | `PROOF-PROGRESS` | 白卡 02：实时进度条顺滑推进，下方等宽计数跳动至 `46,840 / 50,000 rows` |
-| `15.20s – 17.20s` | `PROOF-METRIC` | 白卡 03：巨型指标 `0.8 GB ← 2.1 GB` 配合 `-62%` 降幅徽标定格 |
-| `17.20s – 20.00s` | `CLI-LOCKUP` | 回归紧凑深炭浮窗敲出 `npx patchflow init` 与对勾圆章，下方居中落版品牌徽标与宽距字标 |
+| `0.00s – 2.25s` | `PROMPT-PILL` | **Frame-0 Poster**: Centered dark command pill completes a live PR review prompt, attaches `@patchflow/core`, and fires the accent submit dot |
+| `2.25s – 6.40s` | `WORKBENCH-MORPH` | Pill smoothly expands to a `1440×730` code-diff workbench, stepping through highlighted `-`/`+` diff lines with a rolling module-verification status bar |
+| `6.40s – 9.15s` | `GALLERY-THESIS` | Clean hard cut to uncluttered warm canvas displaying a 2-line plain-English engineering payoff |
+| `9.15s – 11.75s` | `CONSOLE-TRACE` | Medium charcoal console returns, typing `patchflow notes pr/318` and printing structured summary metrics |
+| `11.75s – 13.50s` | `PROOF-BARS` | White Card 01: 9 staggered streaming bars rise in sequence, illuminating the peak bar in accent color |
+| `13.50s – 15.20s` | `PROOF-PROGRESS` | White Card 02: Smooth progress rail advances while tabular row counters climb to `46,840 / 50,000 rows` |
+| `15.20s – 17.20s` | `PROOF-METRIC` | White Card 03: Oversized metric `0.8 GB ← 2.1 GB` locks alongside a `-62%` improvement badge |
+| `17.20s – 20.00s` | `CLI-LOCKUP` | Compact dark pill returns, typing `npx patchflow init` with an accent check seal above the tracked brand wordmark |
 
 ---
 
-## 5. 音效与音乐设计指南（Audio & SFX Timing Architecture）
+## 5. Audio & SFX Cue Sheet (Optional Post-Mix)
 
-推荐搭配**干爽极简打击乐 / 模拟合成器节奏（112–120 BPM，Clean Minimal Techno / Soft Rhodes）**：
+Pair with **dry minimal percussion or soft Rhodes synth grooves (`112–120 BPM`)**:
 
-| 精确时间点（20s 版） | 声效事件 | 声音质地建议 |
+| Cue Time | Event | Sonic Texture |
 |---|---|---|
-| `0.00s – 1.70s` | 开场输入打字 | 干爽低频静音机械轴微击声，节奏克制 |
-| `2.25s – 2.85s` | 窗体变形展开 | 紧致低频气压舒展音（Crisp Mechanical Unfold） |
-| `3.00s – 5.80s` | Diff 扫描推进 | 极微弱脉冲节拍点（Soft Precision Ticks，与行高同步） |
-| `6.40s` | 瞬切画廊白底观点 | 音乐瞬间留白半拍 + 干净哑光木击落点（Dry Rim Click） |
-| `9.15s` | 中型终端登场 | 柔和低频纸面落桌音（Subtle Card Thud） |
-| `11.75s / 13.50s / 15.20s` | 三张白色验证卡切换 | 递增音高的三连清脆拨音（Ascending Pluck Triad），制造推进爽感 |
-| `17.20s` | 结尾 CLI 浮窗回归 | 与开头呼应的键击声，在 `18.35s` 对勾点亮时落一颗明亮干净的和弦泛音 |
+| `0.00s – 1.70s` | Opening prompt typing | Crisp muted tactile mechanical keystrokes |
+| `2.25s – 2.85s` | Workbench morph unfold | Tight low-end mechanical air-whoosh |
+| `3.00s – 5.80s` | Diff line scan | Subtle precision pulse ticks aligned to active rows |
+| `6.40s` | Gallery thesis hard cut | Half-beat music drop + dry wood rim click |
+| `9.15s` | Mid console enter | Soft matte card thud |
+| `11.75s / 13.50s / 15.20s` | 3 proof cards | Ascending three-note plucked triad |
+| `17.20s` / `18.35s` | CLI lockup + check seal | Matching keystrokes resolving into a clean harmonic chime |
 
 ---
 
-## 6. 确定性制作与本地渲染工作流（Build, Preview & Render Workflow）
+## 6. Deterministic Local Preview & 1080p MP4 Render Workflow
 
-本技能提供两种零门槛执行路径：
-
-### 路径 A：匿名安装官方离线 HTML 渲染器 + FFmpeg 导出脚本（零 API Key）
-调用 `motion3d-mcp` 匿名安装完整离线渲染包（务必传入 `overwrite=true` 以覆盖升级本起步目录，自动解压 `references/starter-template.html` 与 `scripts/render_video.py` 到 `.agents/skills/code-diff-devtool-launch/`）：
-
-```text
-install_motion3d_asset(slug="code-diff-devtool-launch", type="skill", overwrite=true)
-```
-
-解压完成后直接导出 6 帧 QA 联系表或 1080p MP4：
+This skill is **100% self-contained offline**—[references/starter-template.html](references/starter-template.html) and [scripts/render_video.py](scripts/render_video.py) ship directly inside this directory (requires Python 3 + Playwright Chromium + FFmpeg):
 
 ```bash
-# 导出 3x2 质检联系表
-python3 .agents/skills/code-diff-devtool-launch/scripts/render_video.py \
-  .agents/skills/code-diff-devtool-launch/references/starter-template.html \
+# 1. Generate a 3x2 visual QA contact sheet first (fast, ~3s)
+python3 scripts/render_video.py \
+  references/starter-template.html \
   --qa-sheet out/qa_code_diff.png
 
-# 覆盖品牌参数并渲染 1080p MP4
-python3 .agents/skills/code-diff-devtool-launch/scripts/render_video.py \
-  .agents/skills/code-diff-devtool-launch/references/starter-template.html \
-  --config my_devtool.json \
-  --out out/patchflow_launch.mp4
+# 2. Customize brand copy / diff / metrics via JSON and render 1920x1080 MP4
+python3 scripts/render_video.py \
+  references/starter-template.html \
+  --config brand.json \
+  --out out/launch_1080p.mp4
 ```
 
-### 路径 B：离线纯代码直出（无需 MCP）
-直接依据 [shot-grammar.md](references/shot-grammar.md) 的精确时间码与 [design-tokens.json](references/design-tokens.json) 的色板/排版规范，参照主路由包内随附的 [`../motion3d/references/render-protocol.md`](../motion3d/references/render-protocol.md) 编写遵循 `window.__KINO_RENDER__` 确定性时间函数的独立 `1920×1080` Canvas2D HTML 页面，并使用 [`../motion3d/scripts/render_video.py`](../motion3d/scripts/render_video.py) 逐帧导出 QA 联系表与 1080p MP4。
+You can also open `references/starter-template.html` directly in any browser to scrub the timeline interactively before rendering.
 
 ---
 
-## 7. 视觉质检与去 AI 味清单（Visual QA & Anti-Slop Checklist）
+## 7. Visual QA & Anti-Slop Checklist
 
-- [ ] **第 0 帧即海报**：`t = 0.00s` 暖灰画布与深炭命令窗体已完整居中，输入槽已有首段真实文字与清晰光标，绝不空白。
-- [ ] **窗体变形顺滑**：`2.25s -> 2.85s` 宽/高变形无文字溢出、无圆角变形撕裂、无内容闪烁。
-- [ ] **Diff 语法一眼可读**：增删行背景色对比清晰，红/绿差异不刺眼，行号与代码严格对齐。
-- [ ] **三联白卡锚点统一**：卡片 01/02/03 中心点严格锁定在同一视觉坐标，避免版面漂移。
-- [ ] **无禁用霓虹杂音**：浅底干净克制，不使用浮夸渐变发光边框，无任何截断溢出文本，控制台零报错。
+Inspect `out/qa_code_diff.png` before delivering the final MP4:
+
+- [ ] **Frame-0 Poster Guarantee**: At `t = 0.00s`, the warm canvas and dark command pill are already centered with real pre-filled text and a visible cursor—never a blank frame.
+- [ ] **Clean Monolith Morph**: Between `2.25s` and `2.85s`, width/height interpolation shows zero clipped text, border-radius jitter, or flicker.
+- [ ] **Scannable Unified Diff**: Added (`+`) and removed (`-`) lines are legible at `>= 19px` with aligned monospace line numbers and restrained contrast.
+- [ ] **Locked Proof-Card Anchor**: Cards 01, 02, and 03 share the exact same center coordinate with zero vertical/horizontal drift.
+- [ ] **Zero Console Errors or Neon Clutter**: Clean studio surface, no glowing neon borders, no truncated text, zero console errors in headless render mode.
