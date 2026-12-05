@@ -1,6 +1,6 @@
 ---
 name: motion3d
-description: "Master router for Motion3D Taxonomy v2: dispatches 35 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 2 free browser 3D tools, and queries all 281 live assets via motion3d-mcp. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
+description: "Master router for Motion3D Taxonomy v2: dispatches 40 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 2 free browser 3D tools, and queries all 331 live assets via motion3d-mcp@1.2.0. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
 license: MIT
 metadata:
   author: Motion3D
@@ -12,9 +12,9 @@ metadata:
 
 # Motion3D — Master 3D Web & Visual Video Router (Taxonomy v2)
 
-> **Self-Contained Router (`35` Free MIT Assets + `2` Free Browser Tools · `281` Live Catalog via MCP)**
-> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **35 permanently free MIT assets** (`9` 3D works + `26` Visual Video Skills) and **2 zero-login browser 3D tools**, then querying all **281 verified live assets** (`86` 3D works + `195` Video Skills) via `motion3d-mcp`.
-> *中文触发提示：3D 网站模板 / 3D 首屏 / 交互组件 / WebGL2 着色器、HTML-to-MP4 产品发布片与在线 3D 工具总调度（优先匹配 35 套永久免费 MIT 资产，按需经 `motion3d-mcp` 检索 281 套全库）。*
+> **Self-Contained Router (`40` Free MIT Assets + `2` Free Browser Tools · `331` Live Catalog via MCP)**
+> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **40 permanently free MIT assets** (`9` 3D works + `31` Visual Video Skills, `12.65%` free ratio on skills) and **2 zero-login browser 3D tools**, then querying all **331 verified live assets** (`86` 3D works + `245` Video Skills) via `motion3d-mcp@1.2.0`.
+> *中文触发提示：3D 网站模板 / 3D 首屏 / 交互组件 / WebGL2 着色器、HTML-to-MP4 产品发布片与在线 3D 工具总调度（优先匹配 40 套永久免费 MIT 资产，按需经 `motion3d-mcp@1.2.0` 检索 331 套全库）。*
 
 ---
 
@@ -30,10 +30,10 @@ Identify which pillar and track the user needs before recommending or installing
 | **Components** (`components`) | `https://motion3d.dev/components/` | **15** | `3d-ui` (4), `micro-interaction` (3), `navigation-layout` (2), `data-hud` (6) |
 | **Shaders & 3D** (`scenes-shaders`) | `https://motion3d.dev/scenes-shaders/` | **18** | `3d-scene` (5), `webgl-shader` (8), `ambient-background` (5) |
 
-### Track B — Programmatic Visual Video (`skill`, 195 live skills · 26 Free MIT)
+### Track B — Programmatic Visual Video (`skill`, 245 live skills · 31 Free MIT)
 | Pillar | Route | Live Count | Groups & Subcategories |
 |---|---|---:|---|
-| **Video Skills** (`video-skills`) | `https://motion3d.dev/skills/` | **195** | **`commercial` (127)**: `launch-film` (41), `ui-demo` (37), `brand-ident` (23), `social-short` (26)<br>**`editorial-craft` (68)**: `explainer` (28), `motion-craft` (22), `shot-pack` (18) |
+| **Video Skills** (`video-skills`) | `https://motion3d.dev/skills/` | **245** | **`commercial` (161)**: `launch-film` (51), `ui-demo` (49), `brand-ident` (30), `social-short` (31)<br>**`editorial-craft` (84)**: `explainer` (37), `motion-craft` (29), `shot-pack` (18) |
 
 ### Track C — Zero-Login Browser 3D Tools (`tool`, 2 Free)
 | Pillar | Route | Live Count | Free Browser Tools |
@@ -54,7 +54,7 @@ If the request is ambiguous (for example, "make a launch showcase for my AI app"
 
 ## Step 2 — Match the Local Free Index First
 
-Always read [catalog-index.json](references/catalog-index.json) first (`9` free 3D works + `26` free Visual Video Skills + `2` free browser 3D tools, MIT commercial license, zero login).
+Always read [catalog-index.json](references/catalog-index.json) first (`9` free 3D works + `31` free Visual Video Skills + `2` free browser 3D tools, MIT commercial license, zero login).
 
 Score candidates against the user's request by:
 1. **Pillar & Subcategory**:
@@ -82,16 +82,16 @@ Three self-contained MIT starter skills ship alongside this router in `maomyu/mo
 
 If the user's request matches one of these three, invoke or follow that sibling skill immediately—zero network calls or MCP setup required.
 
-### Path 3B — Install Any of the 35 Free Assets via Anonymous MCP or Zero-MCP CLI (Zero API Key)
-For all **9 Free 3D Works** and **26 Free Video Skills**, both `motion3d-mcp` and the bundled zero-dependency CLI work **100% anonymously with zero API key**:
+### Path 3B — Install Any of the 40 Free Assets via Anonymous MCP or Zero-MCP CLI (Zero API Key)
+For all **9 Free 3D Works** and **31 Free Video Skills**, both `motion3d-mcp@1.2.0` and the bundled zero-dependency CLI work **100% anonymously with zero API key**:
 1. **If `motion3d-mcp` is connected (Claude Code / Cursor / Codex / Antigravity / Cline)**:
    Call `install_motion3d_asset(slug="<slug>", type="work" | "skill", overwrite=true)` (or pass a custom `target_dir`).
    - Video Skills unpack cleanly into `.agents/skills/<slug>/` with `SKILL.md`, `references/shot-grammar.md`, `references/design-tokens.json`, `references/starter-template.html`, `scripts/render_video.py` (+ `render_video.mjs` on newly synced bundles), and MIT `LICENSE`.
    - 3D Works unpack cleanly into `./motion3d-<slug>/` with runnable standalone source (`index.html`, shaders/JS/CSS, offline `vendor/`), customization guides, and MIT `LICENSE`.
 2. **If running in a Skills-first agent without stdio MCP (such as DeepSeek Harness `dsh`, or any shell-capable agent)**:
-   Use the bundled zero-dependency CLI [scripts/motion3d_cli.mjs](scripts/motion3d_cli.mjs) directly via Node 18+ (supports anonymous install of all 35 free MIT assets, or Pro assets when `MOTION3D_API_KEY` is set):
+   Use the bundled zero-dependency CLI [scripts/motion3d_cli.mjs](scripts/motion3d_cli.mjs) directly via Node 18+ (supports anonymous install of all 40 free MIT assets, or Pro assets when `MOTION3D_API_KEY` is set):
    ```bash
-   # Search all 86 live 3D works or 195 live video skills
+   # Search all 86 live 3D works or 245 live video skills
    node scripts/motion3d_cli.mjs search --type work --pillar sections --free
    node scripts/motion3d_cli.mjs search --type skill --aspect 9:16 --free
 
@@ -115,16 +115,16 @@ npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 
 ---
 
-## Step 4 — Live MCP Fallback Across All 281 Verified Assets
+## Step 4 — Live MCP Fallback Across All 331 Verified Assets
 
-When the 35 free assets do not satisfy the user's specific format, industry, or production depth—for example:
+When the 40 free assets do not satisfy the user's specific format, industry, or production depth—for example:
 - a full multi-section flagship 3D storefront or scroll film (`pillar="websites"`),
 - a 3D hardware X-ray teardown, product stage, or interactive footer (`pillar="sections"`),
 - a 3D UI widget, spatial card, or fintech telemetry cockpit (`pillar="components"`),
 - a standalone 3D world or live-controller GLSL shader (`pillar="scenes-shaders"`),
-- a specialized commercial launch trailer or editorial motion explainer from the 195 live Video Skills catalog (`pillar="video-skills"`),
+- a specialized commercial launch trailer or editorial motion explainer from the 245 live Video Skills catalog (`pillar="video-skills"`),
 
-query the live Motion3D catalog dynamically via `motion3d-mcp` using **Taxonomy v2 parameters**:
+query the live Motion3D catalog dynamically via `motion3d-mcp@1.2.0` using **Taxonomy v2 parameters**:
 
 1. **Search Live Catalog**:
    - **Track A (3D Works — 86 live)**:
@@ -144,7 +144,7 @@ query the live Motion3D catalog dynamically via `motion3d-mcp` using **Taxonomy 
        limit=12
      )
      ```
-   - **Track B (Video Skills — 195 live)**:
+   - **Track B (Video Skills — 245 live)**:
      ```text
      search_motion3d_skills(
        query="...",
@@ -179,4 +179,4 @@ query the live Motion3D catalog dynamically via `motion3d-mcp` using **Taxonomy 
 - **Never fabricate previews or metrics**: Only output URLs, slugs, pillars, categories, and counts returned by [catalog-index.json](references/catalog-index.json) or live `motion3d-mcp` tool responses.
 - **Ask before writing heavy assets into git repos**: Confirm `target_dir` before extracting full 3D bundles or rendered MP4 videos into a user's tracked repository; suggest `.gitignore` or `./out/` for rendered MP4 files.
 - **Zero credential leakage**: Never print, log, commit, or echo a user's real `MOTION3D_API_KEY` into files, prompts, or git history.
-- **Respect license tiers**: All 35 free assets, the 2 browser 3D tools, and this router are free to use (35 assets MIT-licensed for commercial use); never attempt to scrape, reconstruct, or bypass authorization for Pro catalog packages.
+- **Respect license tiers**: All 40 free assets, the 2 browser 3D tools, and this router are free to use (40 assets MIT-licensed for commercial use); never attempt to scrape, reconstruct, or bypass authorization for Pro catalog packages.

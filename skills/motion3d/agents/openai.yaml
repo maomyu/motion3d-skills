@@ -1,4 +1,4 @@
 interface:
   display_name: "motion3d（Motion3D 3D 网站与视觉视频总调度）"
-  short_description: "Route 35 free MIT 3D & video skills + 2 browser tools, or query 281 live assets via MCP."
-  default_prompt: "Use $motion3d to match my 3D website, section, component, shader, or launch video request against the 35 free Motion3D starter assets first, and search all 281 live Taxonomy v2 Motion3D assets via MCP if needed."
+  short_description: "Route 40 free MIT 3D & video skills + 2 browser tools, or query 331 live assets via MCP."
+  default_prompt: "Use $motion3d to match my 3D website, section, component, shader, or launch video request against the 40 free Motion3D starter assets first, and search all 331 live Taxonomy v2 Motion3D assets via motion3d-mcp@1.2.0 if needed."

@@ -4,16 +4,16 @@
   "updated_at": "2026-12-05",
   "source": "https://motion3d.dev/",
   "mcp_server": "npx -y motion3d-mcp",
-  "roadmap_milestone": "v2.0 (35 Free MIT: 9 3D Works + 26 Video Skills + 2 Free Browser Tools — Road to 50+50)",
+  "roadmap_milestone": "v2.1 Wave-7 (40 Free MIT: 9 3D Works + 31 Video Skills + 2 Free Browser Tools — Road to 50+50)",
   "live_catalog_counts": {
     "works_total": 86,
     "works_free": 9,
-    "skills_total": 195,
-    "skills_free": 26,
-    "skills_pro": 169,
+    "skills_total": 245,
+    "skills_free": 31,
+    "skills_pro": 214,
     "tools_total": 2,
-    "all_total": 281,
-    "all_free": 35
+    "all_total": 331,
+    "all_free": 40
   },
   "pillars": [
     {
@@ -192,13 +192,13 @@
       "route": "/skills/",
       "url": "https://motion3d.dev/skills/",
       "item_type": "skill",
-      "total": 195,
+      "total": 245,
       "groups": [
         {
           "key": "commercial",
           "en": "Commercial & Launch",
           "zh": "商业营销组",
-          "total": 127,
+          "total": 161,
           "categories": [
             "launch-film",
             "ui-demo",
@@ -210,7 +210,7 @@
           "key": "editorial-craft",
           "en": "Editorial & Motion Craft",
           "zh": "内容与镜头组",
-          "total": 68,
+          "total": 84,
           "categories": [
             "explainer",
             "motion-craft",
@@ -226,7 +226,7 @@
           "route": "/skills/launch-film/",
           "url": "https://motion3d.dev/skills/launch-film/",
           "group": "commercial",
-          "total": 41
+          "total": 51
         },
         {
           "key": "ui-demo",
@@ -235,7 +235,7 @@
           "route": "/skills/ui-demo/",
           "url": "https://motion3d.dev/skills/ui-demo/",
           "group": "commercial",
-          "total": 37
+          "total": 49
         },
         {
           "key": "brand-ident",
@@ -244,7 +244,7 @@
           "route": "/skills/brand-ident/",
           "url": "https://motion3d.dev/skills/brand-ident/",
           "group": "commercial",
-          "total": 23
+          "total": 30
         },
         {
           "key": "social-short",
@@ -253,7 +253,7 @@
           "route": "/skills/social-short/",
           "url": "https://motion3d.dev/skills/social-short/",
           "group": "commercial",
-          "total": 26
+          "total": 31
         },
         {
           "key": "explainer",
@@ -262,7 +262,7 @@
           "route": "/skills/explainer/",
           "url": "https://motion3d.dev/skills/explainer/",
           "group": "editorial-craft",
-          "total": 28
+          "total": 37
         },
         {
           "key": "motion-craft",
@@ -271,7 +271,7 @@
           "route": "/skills/motion-craft/",
           "url": "https://motion3d.dev/skills/motion-craft/",
           "group": "editorial-craft",
-          "total": 22
+          "total": 29
         },
         {
           "key": "shot-pack",
@@ -431,21 +431,21 @@
       "en": "Beginner",
       "zh": "快速上手",
       "works_total": 7,
-      "skills_total": 15
+      "skills_total": 17
     },
     {
       "key": "intermediate",
       "en": "Intermediate",
       "zh": "进阶导演",
       "works_total": 37,
-      "skills_total": 97
+      "skills_total": 129
     },
     {
       "key": "advanced",
       "en": "Advanced",
       "zh": "旗舰制作",
       "works_total": 42,
-      "skills_total": 83
+      "skills_total": 99
     }
   ],
   "themes": [
@@ -469,8 +469,8 @@
     }
   ],
   "skill_groups": {
-    "commercial": 127,
-    "editorial-craft": 68
+    "commercial": 161,
+    "editorial-craft": 84
   },
   "skill_categories": [
     {
@@ -480,7 +480,7 @@
       "zh": "产品发布片",
       "route": "/skills/launch-film/",
       "url": "https://motion3d.dev/skills/launch-film/",
-      "total": 41
+      "total": 51
     },
     {
       "key": "ui-demo",
@@ -489,7 +489,7 @@
       "zh": "产品界面演示",
       "route": "/skills/ui-demo/",
       "url": "https://motion3d.dev/skills/ui-demo/",
-      "total": 37
+      "total": 49
     },
     {
       "key": "brand-ident",
@@ -498,7 +498,7 @@
       "zh": "品牌片头",
       "route": "/skills/brand-ident/",
       "url": "https://motion3d.dev/skills/brand-ident/",
-      "total": 23
+      "total": 30
     },
     {
       "key": "social-short",
@@ -507,7 +507,7 @@
       "zh": "社媒短片",
       "route": "/skills/social-short/",
       "url": "https://motion3d.dev/skills/social-short/",
-      "total": 26
+      "total": 31
     },
     {
       "key": "explainer",
@@ -516,7 +516,7 @@
       "zh": "叙事解说",
       "route": "/skills/explainer/",
       "url": "https://motion3d.dev/skills/explainer/",
-      "total": 28
+      "total": 37
     },
     {
       "key": "motion-craft",
@@ -525,7 +525,7 @@
       "zh": "风格动效",
       "route": "/skills/motion-craft/",
       "url": "https://motion3d.dev/skills/motion-craft/",
-      "total": 22
+      "total": 29
     },
     {
       "key": "shot-pack",
@@ -1834,6 +1834,186 @@
       "cover_url": "https://motion3d.dev/media/skills/launch-prompt-command-pack/cover.webp",
       "page_url": "https://motion3d.dev/skills/launch-prompt-command-pack/",
       "install_cmd": "install_motion3d_asset(slug='launch-prompt-command-pack', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "closing-symbol-claim-ident",
+      "name_en": "Closing Symbol & Claim Brand Ident",
+      "name_zh": "凝核收敛与斜体主张品牌收官片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "porcelain-cobalt-ident",
+        "alabaster-vermilion-press",
+        "mineral-emerald-atelier"
+      ],
+      "tags": [
+        "brand-ident",
+        "logo-reveal",
+        "orbital-convergence",
+        "kinetic-typography",
+        "optical-focus-pull",
+        "minimal-porcelain"
+      ],
+      "use_cases": [
+        "12-second closing brand idents and keynote stingers for design systems, creative tooling suites, and unified platforms",
+        "Visualizing multi-capability convergence into a single cohesive emblem and brand claim with serene gallery minimalism"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/closing-symbol-claim-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/closing-symbol-claim-ident/",
+      "install_cmd": "install_motion3d_asset(slug='closing-symbol-claim-ident', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "ink-crumble-dissolve-craft",
+      "name_en": "Ink Crumble & Optical Scan Dissolve Craft",
+      "name_zh": "墨尘崩解与光学扫描动效工艺",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "advanced",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "alabaster-cobalt-ink",
+        "vellum-vermilion-press",
+        "mineral-emerald-proof"
+      ],
+      "tags": [
+        "ink-crumble",
+        "particle-dissolve",
+        "optical-scan",
+        "kinetic-typography",
+        "editorial-motion",
+        "light-minimal"
+      ],
+      "use_cases": [
+        "High-authority light-mode kinetic brand manifestos and motion craft reels for studios, creative tools, and digital products",
+        "Product narrative sequences pairing condensed italic editorial type, causal vertical scan-beam lock-in, and physical dry-ink particle erosion"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/ink-crumble-dissolve-craft/cover.webp",
+      "page_url": "https://motion3d.dev/skills/ink-crumble-dissolve-craft/",
+      "install_cmd": "install_motion3d_asset(slug='ink-crumble-dissolve-craft', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "kinetic-word-build-ident",
+      "name_en": "Kinetic Word-Build Capability Ident",
+      "name_zh": "弹性字阵构建与品牌能力片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "intermediate",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "gallery-cobalt-press",
+        "warm-vellum-vermilion",
+        "mineral-mint-emerald"
+      ],
+      "tags": [
+        "kinetic-typography",
+        "word-build",
+        "brand-ident",
+        "swiss-minimal",
+        "elastic-reflow",
+        "capability-reveal"
+      ],
+      "use_cases": [
+        "12-second capability launch idents for AI publishing engines, workflow tools, plugins, and modular SaaS connectors",
+        "Single-sentence elastic typography showcases cycling through four action verbs with dual-tone optical washes and morphing capability micro-plates"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/kinetic-word-build-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/kinetic-word-build-ident/",
+      "install_cmd": "install_motion3d_asset(slug='kinetic-word-build-ident', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "roi-metric-board-explainer",
+      "name_en": "ROI Metric Board & Attribution Explainer",
+      "name_zh": "营收归因指标看板与渠道转化解说片",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "explainer",
+      "category_en": "Explainer",
+      "difficulty": "intermediate",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 14,
+      "fps": 30,
+      "palettes": [
+        "porcelain-cobalt-ledger",
+        "alabaster-emerald-vault",
+        "parchment-vermilion-press"
+      ],
+      "tags": [
+        "roi-dashboard",
+        "revenue-attribution",
+        "saas-explainer",
+        "kpi-board",
+        "kinetic-typography",
+        "light-studio-ui"
+      ],
+      "use_cases": [
+        "Homepage hero explainers for B2B SaaS, revenue attribution suites, marketing analytics, CRM, and monetization platforms",
+        "Crisp light-mode product launch films demonstrating measurable commercial ROI through live metric boards and channel card stacks"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/roi-metric-board-explainer/cover.webp",
+      "page_url": "https://motion3d.dev/skills/roi-metric-board-explainer/",
+      "install_cmd": "install_motion3d_asset(slug='roi-metric-board-explainer', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "vertical-quote-underline-reel",
+      "name_en": "Vertical Editorial Quote & Marker Underline Reel",
+      "name_zh": "竖屏方格手稿荧光划线金句短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "beginner",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "archival-paper-ochre",
+        "newsprint-vermilion",
+        "vellum-cobalt"
+      ],
+      "tags": [
+        "vertical-reel",
+        "kinetic-typography",
+        "editorial-quote",
+        "marker-underline",
+        "halftone-print",
+        "grid-paper"
+      ],
+      "use_cases": [
+        "9:16 vertical three-plate manifesto reels for independent publications, founders, design essays, and editorial creators",
+        "High-save silent-autoplay editorial motion combining millimeter drafting sheets, skip-ink marker highlights, and 3D variable-radius halftone architectural proof plates"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/vertical-quote-underline-reel/cover.webp",
+      "page_url": "https://motion3d.dev/skills/vertical-quote-underline-reel/",
+      "install_cmd": "install_motion3d_asset(slug='vertical-quote-underline-reel', type='skill')",
       "bundled_skill": null
     }
   ]

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Motion3D Zero-Dependency CLI (for DeepSeek Harness & Skills-first Agents)
- * Search all 281 live assets (bilingual EN/ZH ranked search with synonyms) and
- * install all 35 permanently free MIT assets (zero API key) or Pro assets
+ * Search all 331 live assets (86 3D works + 245 video skills, bilingual EN/ZH ranked search with synonyms) and
+ * install all 40 permanently free MIT assets (9 3D works + 31 video skills, zero API key) or Pro assets
  * (with MOTION3D_API_KEY) without requiring MCP.
  *
  * Usage:
@@ -86,7 +86,7 @@ async function requestJson(routePath) {
   return data;
 }
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp) ---------- */
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@1.2.0) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",
