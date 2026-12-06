@@ -4,16 +4,16 @@
   "updated_at": "2026-12-06",
   "source": "https://motion3d.dev/",
   "mcp_server": "npx -y motion3d-mcp",
-  "roadmap_milestone": "v2.1+ (41 Free MIT: 9 3D Works + 32 Video Skills + 2 Free Browser Tools — Road to 50+50)",
+  "roadmap_milestone": "v2.2 Wave-8 (46 Free MIT: 9 3D Works + 37 Video Skills + 2 Free Browser Tools — Road to 50+50)",
   "live_catalog_counts": {
     "works_total": 86,
     "works_free": 9,
-    "skills_total": 246,
-    "skills_free": 32,
-    "skills_pro": 214,
+    "skills_total": 296,
+    "skills_free": 37,
+    "skills_pro": 259,
     "tools_total": 2,
-    "all_total": 332,
-    "all_free": 41
+    "all_total": 382,
+    "all_free": 46
   },
   "pillars": [
     {
@@ -192,13 +192,13 @@
       "route": "/skills/",
       "url": "https://motion3d.dev/skills/",
       "item_type": "skill",
-      "total": 246,
+      "total": 296,
       "groups": [
         {
           "key": "commercial",
           "en": "Commercial & Launch",
           "zh": "商业营销组",
-          "total": 161,
+          "total": 195,
           "categories": [
             "launch-film",
             "ui-demo",
@@ -210,7 +210,7 @@
           "key": "editorial-craft",
           "en": "Editorial & Motion Craft",
           "zh": "内容与镜头组",
-          "total": 85,
+          "total": 101,
           "categories": [
             "explainer",
             "motion-craft",
@@ -226,7 +226,7 @@
           "route": "/skills/launch-film/",
           "url": "https://motion3d.dev/skills/launch-film/",
           "group": "commercial",
-          "total": 51
+          "total": 61
         },
         {
           "key": "ui-demo",
@@ -235,7 +235,7 @@
           "route": "/skills/ui-demo/",
           "url": "https://motion3d.dev/skills/ui-demo/",
           "group": "commercial",
-          "total": 49
+          "total": 61
         },
         {
           "key": "brand-ident",
@@ -244,7 +244,7 @@
           "route": "/skills/brand-ident/",
           "url": "https://motion3d.dev/skills/brand-ident/",
           "group": "commercial",
-          "total": 30
+          "total": 37
         },
         {
           "key": "social-short",
@@ -253,7 +253,7 @@
           "route": "/skills/social-short/",
           "url": "https://motion3d.dev/skills/social-short/",
           "group": "commercial",
-          "total": 31
+          "total": 36
         },
         {
           "key": "explainer",
@@ -262,7 +262,7 @@
           "route": "/skills/explainer/",
           "url": "https://motion3d.dev/skills/explainer/",
           "group": "editorial-craft",
-          "total": 37
+          "total": 46
         },
         {
           "key": "motion-craft",
@@ -271,7 +271,7 @@
           "route": "/skills/motion-craft/",
           "url": "https://motion3d.dev/skills/motion-craft/",
           "group": "editorial-craft",
-          "total": 30
+          "total": 37
         },
         {
           "key": "shot-pack",
@@ -480,7 +480,7 @@
       "zh": "产品发布片",
       "route": "/skills/launch-film/",
       "url": "https://motion3d.dev/skills/launch-film/",
-      "total": 51
+      "total": 61
     },
     {
       "key": "ui-demo",
@@ -489,7 +489,7 @@
       "zh": "产品界面演示",
       "route": "/skills/ui-demo/",
       "url": "https://motion3d.dev/skills/ui-demo/",
-      "total": 49
+      "total": 61
     },
     {
       "key": "brand-ident",
@@ -498,7 +498,7 @@
       "zh": "品牌片头",
       "route": "/skills/brand-ident/",
       "url": "https://motion3d.dev/skills/brand-ident/",
-      "total": 30
+      "total": 37
     },
     {
       "key": "social-short",
@@ -507,7 +507,7 @@
       "zh": "社媒短片",
       "route": "/skills/social-short/",
       "url": "https://motion3d.dev/skills/social-short/",
-      "total": 31
+      "total": 36
     },
     {
       "key": "explainer",
@@ -516,7 +516,7 @@
       "zh": "叙事解说",
       "route": "/skills/explainer/",
       "url": "https://motion3d.dev/skills/explainer/",
-      "total": 37
+      "total": 46
     },
     {
       "key": "motion-craft",
@@ -525,7 +525,7 @@
       "zh": "风格动效",
       "route": "/skills/motion-craft/",
       "url": "https://motion3d.dev/skills/motion-craft/",
-      "total": 30
+      "total": 37
     },
     {
       "key": "shot-pack",
@@ -936,6 +936,42 @@
       "bundled_skill": null
     },
     {
+      "slug": "additive-equation-explainer",
+      "name_en": "Additive Equation Visual Explainer",
+      "name_zh": "建筑草图格可视化加法公式解说片",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "explainer",
+      "category_en": "Explainer",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 14,
+      "fps": 30,
+      "palettes": [
+        "vellum-ochre-ink",
+        "porcelain-cobalt-terracotta",
+        "obsidian-brass-sage"
+      ],
+      "tags": [
+        "visual-equation",
+        "editorial-explainer",
+        "drafting-grid",
+        "compounding-diagram",
+        "swiss-minimal",
+        "procedural-illustration"
+      ],
+      "use_cases": [
+        "Methodology explainers, framework breakdowns, SaaS value formulas, and creator course teasers built around an A + B + C = Outcome narrative",
+        "Editorial daylight drafting-grid motion pieces that communicate structured thinking with warmth, tactile print craft, and zero visual clutter"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/additive-equation-explainer/cover.webp",
+      "page_url": "https://motion3d.dev/skills/additive-equation-explainer/",
+      "install_cmd": "install_motion3d_asset(slug='additive-equation-explainer', type='skill')",
+      "bundled_skill": null
+    },
+    {
       "slug": "closing-symbol-claim-ident",
       "name_en": "Closing Symbol & Claim Brand Ident",
       "name_zh": "凝核收敛与斜体主张品牌收官片头",
@@ -1006,6 +1042,42 @@
       "page_url": "https://motion3d.dev/skills/code-diff-devtool-launch/",
       "install_cmd": "install_motion3d_asset(slug='code-diff-devtool-launch', type='skill')",
       "bundled_skill": "code-diff-devtool-launch"
+    },
+    {
+      "slug": "color-dot-burst-craft",
+      "name_en": "Chromatic Dot Burst & Kinetic Swatch Matrix",
+      "name_zh": "单点迸发色卡矩阵与字体变形动效",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "intermediate",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "ultramarine-gallery",
+        "vermilion-atelier",
+        "botanical-emerald"
+      ],
+      "tags": [
+        "color-system",
+        "dot-burst",
+        "swatch-matrix",
+        "kinetic-typography",
+        "design-tokens",
+        "swiss-gallery"
+      ],
+      "use_cases": [
+        "12-second craft launch films for design systems, perceptual color engines, UI token tools, and brand identity studios",
+        "High-clarity light-mode feature reveals anchored by tactile spring physics, blueprint swatch grids, and kinetic serif morphs"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/color-dot-burst-craft/cover.webp",
+      "page_url": "https://motion3d.dev/skills/color-dot-burst-craft/",
+      "install_cmd": "install_motion3d_asset(slug='color-dot-burst-craft', type='skill')",
+      "bundled_skill": null
     },
     {
       "slug": "editorial-chalk-card-explainer",
@@ -1695,6 +1767,42 @@
       "bundled_skill": null
     },
     {
+      "slug": "tagline-frame-build-ident",
+      "name_en": "Tagline Frame-Build & Studio Composer Ident",
+      "name_zh": "矢量选框动能标语与画廊工作台片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "advanced",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "alabaster-cobalt",
+        "porcelain-vermilion",
+        "mineral-emerald"
+      ],
+      "tags": [
+        "brand-ident",
+        "kinetic-typography",
+        "bounding-box",
+        "gallery-showcase",
+        "studio-composer",
+        "editorial-minimal"
+      ],
+      "use_cases": [
+        "12-second hero brand idents for design studios, visual software, architectural tech, and creative toolmakers",
+        "High-key minimalist editorial openers uniting elastic vector-box typography with a tactile gallery-to-composer product reveal"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/tagline-frame-build-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/tagline-frame-build-ident/",
+      "install_cmd": "install_motion3d_asset(slug='tagline-frame-build-ident', type='skill')",
+      "bundled_skill": null
+    },
+    {
       "slug": "turbine-cutaway-exploded-view",
       "name_en": "3D Turbine Cutaway & Exploded Hardware",
       "name_zh": "3D 航空引擎剖视与轴向爆炸拆解大片",
@@ -1728,6 +1836,42 @@
       "cover_url": "https://motion3d.dev/media/skills/turbine-cutaway-exploded-view/cover.webp",
       "page_url": "https://motion3d.dev/skills/turbine-cutaway-exploded-view/",
       "install_cmd": "install_motion3d_asset(slug='turbine-cutaway-exploded-view', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "type-specimen-reveal-ident",
+      "name_en": "Type Specimen Reveal Brand Ident",
+      "name_zh": "瑞士活字标本与可变字重品牌片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "intermediate",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "swiss-porcelain-cobalt",
+        "editorial-ivory-vermilion",
+        "obsidian-studio-citrine"
+      ],
+      "tags": [
+        "type-specimen",
+        "brand-ident",
+        "variable-font",
+        "swiss-typography",
+        "kinetic-caret",
+        "foundry-reveal"
+      ],
+      "use_cases": [
+        "12-second precision brand idents for design systems, digital type foundries, developer tools, creative studios, and architectural SaaS brands",
+        "Website hero openers and launch films uniting restrained Swiss editorial typography with live interactive-style variable axis calibration"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/type-specimen-reveal-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/type-specimen-reveal-ident/",
+      "install_cmd": "install_motion3d_asset(slug='type-specimen-reveal-ident', type='skill')",
       "bundled_skill": null
     },
     {
@@ -1872,6 +2016,42 @@
       "cover_url": "https://motion3d.dev/media/skills/vertical-midnight-app-spotlight/cover.webp",
       "page_url": "https://motion3d.dev/skills/vertical-midnight-app-spotlight/",
       "install_cmd": "install_motion3d_asset(slug='vertical-midnight-app-spotlight', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "vertical-polygon-wipe-reel",
+      "name_en": "Vertical Polygon Wipe Editorial Reel",
+      "name_zh": "9:16 极简杂志多边形切幕对比短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "beginner",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "archival-vellum-terracotta",
+        "studio-chalk-cobalt",
+        "linen-sand-verdigris"
+      ],
+      "tags": [
+        "polygon-wipe",
+        "vertical-reel",
+        "editorial-typography",
+        "before-after",
+        "architectural-grid",
+        "social-short"
+      ],
+      "use_cases": [
+        "9:16 vertical social shorts (Reels, Shorts, TikTok) for design platforms, workflow tools, architecture studios, and lifestyle brands",
+        "High-contrast 12-second before-and-after transformation stories bridging cool overcast friction to sunlit curated clarity via polygon wipes"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/vertical-polygon-wipe-reel/cover.webp",
+      "page_url": "https://motion3d.dev/skills/vertical-polygon-wipe-reel/",
+      "install_cmd": "install_motion3d_asset(slug='vertical-polygon-wipe-reel', type='skill')",
       "bundled_skill": null
     },
     {
