@@ -1,0 +1,4 @@
+interface:
+  display_name: "threejs-60fps-craft（Three.js / WebGL2 60fps 工程与光影铁律）"
+  short_description: "Enforce production 60fps Three.js & WebGL2 hygiene: DPR<=2, hard rAF pause, zero GC allocs, ACES lighting, springs, offline bundles."
+  default_prompt: "Use $threejs-60fps-craft to build or audit this Three.js / WebGL2 scene so it hits 60fps with DPR<=2, hard visibilitychange rAF stop, zero per-frame allocations, ACESFilmic 85/15 studio lighting, and zero external CDN links."

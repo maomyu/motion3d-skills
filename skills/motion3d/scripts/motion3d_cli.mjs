@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Motion3D Zero-Dependency CLI (for DeepSeek Harness & Skills-first Agents)
- * Search all 382 live assets (86 3D works + 296 video skills, bilingual EN/ZH ranked search with synonyms) and
- * install all 46 permanently free MIT assets (9 3D works + 37 video skills, zero API key) or Pro assets
+ * Search all 394 live assets (91 3D works + 303 video skills, bilingual EN/ZH ranked search with synonyms) and
+ * install all 48 permanently free MIT assets (9 3D works + 39 video skills, zero API key) or Pro assets
  * (with MOTION3D_API_KEY) without requiring MCP.
  *
  * Usage:

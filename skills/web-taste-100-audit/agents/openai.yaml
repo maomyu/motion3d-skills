@@ -1,0 +1,4 @@
+interface:
+  display_name: "web-taste-100-audit（100 分去 AI 模板味与移动端截断审计）"
+  short_description: "Score any webpage on a 100-point Anti-AI-Slop & Mobile Overflow rubric and emit P0/P1/P2 line-level fixes."
+  default_prompt: "Use $web-taste-100-audit to score this webpage across all 10 dimensions (100 points), run the desktop 1440px and mobile 390px overflow/truncation checks, and output prioritized P0/P1/P2 line-level fix instructions."

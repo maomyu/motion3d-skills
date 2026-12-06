@@ -1,0 +1,4 @@
+interface:
+  display_name: "image-to-3d-hero（单图转 2.5D 深度视差 3D 首屏）"
+  short_description: "Turn any static product image, illustration, or logo into a 60fps offline WebGL2 2.5D parallax depth-map hero."
+  default_prompt: "Use $image-to-3d-hero to turn my static product image or logo into a standalone 60fps offline WebGL2 2.5D depth-parallax hero with cursor-tracked specular lighting and 3D perspective tilt."

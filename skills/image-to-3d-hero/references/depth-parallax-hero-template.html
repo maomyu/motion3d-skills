@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KESTREL-01 — Offline WebGL2 2.5D Parallax Depth Hero (Motion3D MIT)</title>
+  <style>
+    :root {
+      --bg: #07080c;
+      --surface: rgba(13, 15, 22, 0.84);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --ink: #f4f6fa;
+      --ink-muted: #9aa4b8;
+      --accent: #d8f86b;
+      --accent-fg: #07080c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .hero-shell {
+      position: relative;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 36px;
+      align-items: center;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 28px 48px;
+    }
+    @media (max-width: 960px) {
+      .hero-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px 16px 40px;
+      }
+    }
+    .copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 2;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .copy-col h1 {
+      font-size: clamp(34px, 4.6vw, 62px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      text-wrap: balance;
+    }
+    .copy-col p.lead {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 140ms ease, background 140ms ease;
+    }
+    .btn:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.09); }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-primary:hover { background: #e5ff8a; border-color: #e5ff8a; }
+
+    .controls-panel {
+      margin-top: 6px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+    @media (max-width: 520px) {
+      .ctrl-grid { grid-template-columns: 1fr; }
+    }
+    .ctrl-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    .ctrl-field label span.val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    .ctrl-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .recipe-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .recipe-pill {
+      appearance: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .recipe-pill.active, .recipe-pill:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .recipe-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* 2.5D Perspective Tilt Stage */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      perspective: 1200px;
+    }
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #050609;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.62);
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: crosshair;
+    }
+    .stage-frame.is-dragover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(216, 248, 107, 0.35), 0 28px 72px rgba(0, 0, 0, 0.62);
+    }
+    .stage-frame canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .stage-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .hud-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(7, 8, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: #d6dde9;
+    }
+    .drop-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hidden-input { display: none; }
+  </style>
+</head>
+<body>
+  <main class="hero-shell">
+    <section class="copy-col">
+      <span class="kicker">KESTREL-01 · WEBGL2 2.5D DEPTH HERO</span>
+      <h1>Flat artwork, live spatial depth.</h1>
+      <p class="lead">
+        Drop any static product render, illustration, or logo onto the stage. WebGL2 pairs an 8-step parallax depth shader with Sobel normal relief and cursor-tracked specular lighting at 60fps — 100% offline.
+      </p>
+
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="pickColorBtn">Load Image (Local)</button>
+        <button type="button" class="btn" id="pickDepthBtn">Load Depth Map</button>
+        <button type="button" class="btn" id="resetDemoBtn">Reset Demo</button>
+        <input type="file" id="colorFileInput" class="hidden-input" accept="image/png,image/jpeg,image/webp" />
+        <input type="file" id="depthFileInput" class="hidden-input" accept="image/png,image/jpeg,image/webp" />
+      </div>
+
+      <div class="controls-panel" aria-label="2.5D Depth Hero Controls">
+        <div class="ctrl-grid">
+          <div class="ctrl-field">
+            <label for="depthSlider">Parallax Depth <span class="val" id="depthVal">0.032</span></label>
+            <input type="range" id="depthSlider" min="0.000" max="0.055" step="0.001" value="0.032" />
+          </div>
+          <div class="ctrl-field">
+            <label for="tiltSlider">3D Stage Tilt <span class="val" id="tiltVal">4.5°</span></label>
+            <input type="range" id="tiltSlider" min="0" max="8" step="0.5" value="4.5" />
+          </div>
+          <div class="ctrl-field">
+            <label for="specSlider">Specular Sheen <span class="val" id="specVal">0.42</span></label>
+            <input type="range" id="specSlider" min="0.00" max="0.90" step="0.02" value="0.42" />
+          </div>
+          <div class="ctrl-field">
+            <label for="normalSlider">Surface Relief <span class="val" id="normalVal">2.2</span></label>
+            <input type="range" id="normalSlider" min="0.4" max="4.0" step="0.1" value="2.2" />
+          </div>
+        </div>
+        <div class="recipe-row" id="recipeRow" role="group" aria-label="Lighting Recipes">
+          <button type="button" class="recipe-pill active" data-recipe="obsidian-rim">Obsidian Rim</button>
+          <button type="button" class="recipe-pill" data-recipe="porcelain-day">Porcelain Daylight</button>
+          <button type="button" class="recipe-pill" data-recipe="amber-foundry">Amber Foundry</button>
+          <button type="button" class="recipe-pill" data-recipe="cobalt-studio">Cobalt Studio</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-col">
+      <div class="stage-frame" id="stageFrame" title="Move cursor for 2.5D parallax & lighting, or drop an image here">
+        <canvas id="heroCanvas"></canvas>
+        <div class="stage-hud">
+          <span class="hud-chip" id="statusChip">PROCEDURAL DEMO · 60 FPS</span>
+          <span class="hud-chip" id="depthModeChip">DEPTH: MATCHED PROCEDURAL</span>
+        </div>
+      </div>
+      <div class="drop-hint">
+        <span>Drag &amp; drop any local PNG / JPG / WebP onto the canvas (zero uploads).</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="showDepthToggle" />
+          <span>Inspect Depth Map</span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* User customization hook: supply data URIs or local relative paths to lock static production assets */
+      const HERO_CONFIG = {
+        colorSrc: null,
+        depthSrc: null,
+        depthStrength: 0.032,
+        tiltDeg: 4.5,
+        specStrength: 0.42,
+        normalScale: 2.2,
+        recipe: "obsidian-rim",
+        inspectDepth: false,
+      };
+
+      const RECIPES = {
+        "obsidian-rim":  { light: [0.918, 0.949, 1.000], rim: [1.000, 0.702, 0.420], ambient: 0.86, spec: 0.42, shininess: 38.0 },
+        "porcelain-day": { light: [1.000, 0.973, 0.933], rim: [0.541, 0.722, 1.000], ambient: 0.94, spec: 0.26, shininess: 26.0 },
+        "amber-foundry": { light: [1.000, 0.902, 0.761], rim: [1.000, 0.478, 0.239], ambient: 0.84, spec: 0.48, shininess: 44.0 },
+        "cobalt-studio": { light: [0.957, 0.969, 1.000], rim: [0.231, 0.510, 0.965], ambient: 0.88, spec: 0.46, shininess: 48.0 },
+      };
+
+      const VERT_SRC = `#version 300 es
+        precision highp float;
+        const vec2 POS[3] = vec2[3](
+          vec2(-1.0, -1.0),
+          vec2( 3.0, -1.0),
+          vec2(-1.0,  3.0)
+        );
+        out vec2 vUv;
+        void main() {
+          vec2 p = POS[gl_VertexID];
+          vUv = p * 0.5 + 0.5;
+          gl_Position = vec4(p, 0.0, 1.0);
+        }
+      `;
+
+      const FRAG_SRC = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        out vec4 outColor;
+
+        uniform sampler2D uColorMap;
+        uniform sampler2D uDepthMap;
+        uniform vec2 uTexel;
+        uniform vec2 uMouse;         // [-1, 1]
+        uniform float uDepthStrength;
+        uniform float uSpecStrength;
+        uniform float uNormalScale;
+        uniform float uShininess;
+        uniform float uAmbient;
+        uniform vec3 uLightColor;
+        uniform vec3 uRimColor;
+        uniform float uInspectDepth;
+
+        float sampleDepth(vec2 uv) {
+          return texture(uDepthMap, clamp(uv, 0.002, 0.998)).r;
+        }
+
+        // 8-step parallax occlusion refinement centered around depth = 0.5
+        vec2 parallaxUv(vec2 uv, vec2 shift) {
+          const int STEPS = 8;
+          float layerStep = 1.0 / float(STEPS);
+          vec2 uvStart = uv + shift * 0.5;
+          vec2 deltaUv = shift / float(STEPS);
+          vec2 curUv = uvStart;
+          float curLayer = 1.0;
+          float sampled = sampleDepth(curUv);
+          vec2 prevUv = curUv;
+          float prevLayer = curLayer;
+          float prevSampled = sampled;
+
+          for (int i = 0; i < STEPS; i++) {
+            if (sampled >= curLayer) break;
+            prevUv = curUv;
+            prevLayer = curLayer;
+            prevSampled = sampled;
+            curUv -= deltaUv;
+            curLayer -= layerStep;
+            sampled = sampleDepth(curUv);
+          }
+
+          float after = sampled - curLayer;
+          float before = prevSampled - prevLayer;
+          float denom = after - before;
+          float weight = abs(denom) > 0.0001 ? clamp(after / denom, 0.0, 1.0) : 0.0;
+          return mix(curUv, prevUv, weight);
+        }
+
+        void main() {
+          // Mild zoom margin prevents edge clamping distortion under max shift
+          float margin = 1.0 - abs(uDepthStrength) * 1.45;
+          vec2 baseUv = (vUv - 0.5) * margin + 0.5;
+
+          vec2 shift = vec2(uMouse.x, -uMouse.y) * uDepthStrength;
+          vec2 uv = parallaxUv(baseUv, shift);
+          uv = clamp(uv, 0.002, 0.998);
+
+          float dCenter = sampleDepth(uv);
+          if (uInspectDepth > 0.5) {
+            vec3 heat = mix(vec3(0.05, 0.08, 0.16), vec3(0.95, 0.98, 0.85), dCenter);
+            outColor = vec4(heat, 1.0);
+            return;
+          }
+
+          // 3x3 Sobel normal reconstruction from grayscale depth texture
+          vec2 t = uTexel * 2.2;
+          float tl = sampleDepth(uv + vec2(-t.x,  t.y));
+          float tc = sampleDepth(uv + vec2( 0.0,  t.y));
+          float tr = sampleDepth(uv + vec2( t.x,  t.y));
+          float ml = sampleDepth(uv + vec2(-t.x,  0.0));
+          float mr = sampleDepth(uv + vec2( t.x,  0.0));
+          float bl = sampleDepth(uv + vec2(-t.x, -t.y));
+          float bc = sampleDepth(uv + vec2( 0.0, -t.y));
+          float br = sampleDepth(uv + vec2( t.x, -t.y));
+
+          float dx = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
+          float dy = (tl + 2.0 * tc + tr) - (bl + 2.0 * bc + br);
+          vec3 N = normalize(vec3(-dx * uNormalScale, dy * uNormalScale, 1.0));
+
+          vec3 albedo = texture(uColorMap, uv).rgb;
+          vec3 fragPos = vec3((uv - 0.5) * 2.0, dCenter * 0.45);
+          vec3 lightPos = vec3(uMouse.x * 1.15, -uMouse.y * 1.05, 0.85);
+          vec3 L = normalize(lightPos - fragPos);
+          vec3 V = normalize(vec3(0.0, 0.0, 1.4) - fragPos);
+          vec3 H = normalize(L + V);
+
+          float ndotl = max(dot(N, L), 0.0);
+          float diffuse = uAmbient + (1.0 - uAmbient) * (0.45 + 0.55 * ndotl);
+
+          float spec = pow(max(dot(N, H), 0.0), uShininess) * uSpecStrength * (0.28 + 0.72 * dCenter);
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.6) * (0.35 + 0.65 * dCenter);
+          float rimMask = smoothstep(0.18, 0.85, length(vec2(dx, dy)) * 2.4 + fresnel * 0.5);
+
+          vec3 col = albedo * diffuse;
+          col += uLightColor * spec;
+          col += uRimColor * rimMask * (0.20 * uSpecStrength + 0.06);
+
+          // Subtle cursor spotlight falloff
+          float spot = exp(-dot(uv - (0.5 + vec2(uMouse.x, -uMouse.y) * 0.32), uv - (0.5 + vec2(uMouse.x, -uMouse.y) * 0.32)) * 2.4);
+          col += uLightColor * spot * 0.045 * dCenter;
+
+          // Filmic soft shoulder clamp
+          col = col / (1.0 + col * 0.16);
+          outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      /* Synthesize a crisp standalone studio product render + exact matched depth map */
+      function buildProceduralStudioHero(W = 1024, H = 640) {
+        const colorCanvas = document.createElement("canvas");
+        colorCanvas.width = W;
+        colorCanvas.height = H;
+        const c = colorCanvas.getContext("2d");
+
+        const depthCanvas = document.createElement("canvas");
+        depthCanvas.width = W;
+        depthCanvas.height = H;
+        const d = depthCanvas.getContext("2d");
+
+        // 1. Deep architectural backdrop
+        const bgGrad = c.createRadialGradient(W * 0.52, H * 0.44, 40, W * 0.5, H * 0.5, W * 0.66);
+        bgGrad.addColorStop(0, "#1c2438");
+        bgGrad.addColorStop(0.55, "#0d111b");
+        bgGrad.addColorStop(1, "#05070b");
+        c.fillStyle = bgGrad;
+        c.fillRect(0, 0, W, H);
+
+        d.fillStyle = "#101010";
+        d.fillRect(0, 0, W, H);
+
+        // Background radial telemetry rings (low depth: ~0.16)
+        c.save();
+        c.strokeStyle = "rgba(180, 206, 255, 0.11)";
+        c.lineWidth = 1.5;
+        for (let r = 130; r <= 360; r += 55) {
+          c.beginPath();
+          c.arc(W * 0.5, H * 0.5, r, 0, Math.PI * 2);
+          c.stroke();
+        }
+        // Subtle architectural crosshairs
+        c.strokeStyle = "rgba(216, 248, 107, 0.14)";
+        c.beginPath();
+        c.moveTo(W * 0.08, H * 0.5); c.lineTo(W * 0.92, H * 0.5);
+        c.moveTo(W * 0.5, H * 0.10); c.lineTo(W * 0.5, H * 0.90);
+        c.stroke();
+        c.restore();
+
+        // Mid-ground architectural slab / plinth (depth ~0.36)
+        const px = W * 0.20, py = H * 0.18, pw = W * 0.60, ph = H * 0.64;
+        const slabGrad = c.createLinearGradient(px, py, px + pw, py + ph);
+        slabGrad.addColorStop(0, "#232a3c");
+        slabGrad.addColorStop(0.5, "#141824");
+        slabGrad.addColorStop(1, "#0b0e16");
+        c.fillStyle = slabGrad;
+        c.beginPath();
+        c.roundRect(px, py, pw, ph, 28);
+        c.fill();
+        c.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        c.lineWidth = 2;
+        c.stroke();
+
+        d.save();
+        d.filter = "blur(8px)";
+        d.fillStyle = "#5c5c5c";
+        d.beginPath();
+        d.roundRect(px, py, pw, ph, 28);
+        d.fill();
+        d.restore();
+
+        // Floating matte telemetry wing cards (depth ~0.64)
+        const cards = [
+          { x: W * 0.11, y: H * 0.26, w: 190, h: 112, label: "OPTIC F/1.4", val: "60 FPS" },
+          { x: W * 0.70, y: H * 0.56, w: 196, h: 112, label: "DEPTH MAP", val: "8-TAP" },
+        ];
+        for (const card of cards) {
+          c.save();
+          c.fillStyle = "rgba(22, 27, 41, 0.92)";
+          c.strokeStyle = "rgba(216, 248, 107, 0.38)";
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.roundRect(card.x, card.y, card.w, card.h, 16);
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#94a3b8";
+          c.font = "600 13px ui-monospace, SFMono-Regular, Menlo, monospace";
+          c.fillText(card.label, card.x + 20, card.y + 38);
+          c.fillStyle = "#d8f86b";
+          c.font = "700 32px ui-monospace, SFMono-Regular, Menlo, monospace";
+          c.fillText(card.val, card.x + 20, card.y + 82);
+          c.restore();
+
+          d.save();
+          d.filter = "blur(6px)";
+          d.fillStyle = "#a6a6a6";
+          d.beginPath();
+          d.roundRect(card.x, card.y, card.w, card.h, 16);
+          d.fill();
+          d.restore();
+        }
+
+        // Hero optical precision module (depth 0.76 -> 1.0 dome!)
+        const cx = W * 0.5, cy = H * 0.5;
+        // Outer titanium knurled barrel
+        const outerGrad = c.createRadialGradient(cx - 50, cy - 55, 24, cx, cy, 178);
+        outerGrad.addColorStop(0, "#4a556e");
+        outerGrad.addColorStop(0.55, "#222938");
+        outerGrad.addColorStop(0.88, "#111520");
+        outerGrad.addColorStop(1, "#303a4f");
+        c.fillStyle = outerGrad;
+        c.beginPath();
+        c.arc(cx, cy, 174, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = "rgba(255, 255, 255, 0.28)";
+        c.lineWidth = 2.5;
+        c.stroke();
+
+        // Precision machined tick ring
+        c.save();
+        for (let i = 0; i < 48; i++) {
+          const ang = (i / 48) * Math.PI * 2;
+          const r0 = i % 4 === 0 ? 150 : 157;
+          const r1 = 166;
+          c.strokeStyle = i % 12 === 0 ? "#d8f86b" : "rgba(226, 232, 240, 0.34)";
+          c.lineWidth = i % 4 === 0 ? 2.2 : 1.2;
+          c.beginPath();
+          c.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+          c.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+          c.stroke();
+        }
+        c.restore();
+
+        // Inner recessed obsidian bezel
+        const bezelGrad = c.createRadialGradient(cx - 32, cy - 32, 10, cx, cy, 134);
+        bezelGrad.addColorStop(0, "#242e44");
+        bezelGrad.addColorStop(0.7, "#0d111a");
+        bezelGrad.addColorStop(1, "#1c2436");
+        c.fillStyle = bezelGrad;
+        c.beginPath();
+        c.arc(cx, cy, 132, 0, Math.PI * 2);
+        c.fill();
+
+        // Convex coated optical glass core
+        const lensGrad = c.createRadialGradient(cx - 34, cy - 36, 8, cx, cy, 102);
+        lensGrad.addColorStop(0, "#e2f6ff");
+        lensGrad.addColorStop(0.24, "#5fb5ff");
+        lensGrad.addColorStop(0.56, "#1f3c78");
+        lensGrad.addColorStop(0.84, "#0d152a");
+        lensGrad.addColorStop(1, "#38bdf8");
+        c.fillStyle = lensGrad;
+        c.beginPath();
+        c.arc(cx, cy, 98, 0, Math.PI * 2);
+        c.fill();
+
+        // Warm amber-lime anti-reflective coating arc
+        c.save();
+        c.strokeStyle = "rgba(255, 184, 108, 0.55)";
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(cx, cy, 74, -Math.PI * 0.78, -Math.PI * 0.22);
+        c.stroke();
+        c.fillStyle = "rgba(255, 255, 255, 0.85)";
+        c.beginPath();
+        c.ellipse(cx - 32, cy - 34, 24, 11, -0.55, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        // Model mark on bezel
+        c.fillStyle = "rgba(244, 246, 250, 0.76)";
+        c.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+        c.textAlign = "center";
+        c.fillText("KESTREL-01 · 35MM ASPHERICAL", cx, cy + 122);
+
+        // Matched feathered dome depth map for the lens module
+        d.save();
+        d.filter = "blur(7px)";
+        const dBarrel = d.createRadialGradient(cx, cy, 60, cx, cy, 178);
+        dBarrel.addColorStop(0, "#d8d8d8");
+        dBarrel.addColorStop(0.82, "#c2c2c2");
+        dBarrel.addColorStop(1, "#707070");
+        d.fillStyle = dBarrel;
+        d.beginPath();
+        d.arc(cx, cy, 174, 0, Math.PI * 2);
+        d.fill();
+
+        const dDome = d.createRadialGradient(cx, cy, 6, cx, cy, 104);
+        dDome.addColorStop(0, "#ffffff");
+        dDome.addColorStop(0.62, "#ececec");
+        dDome.addColorStop(1, "#b8b8b8");
+        d.fillStyle = dDome;
+        d.beginPath();
+        d.arc(cx, cy, 102, 0, Math.PI * 2);
+        d.fill();
+        d.restore();
+
+        return { colorCanvas, depthCanvas };
+      }
+
+      /* Synthesize a clean smooth depth map locally when user supplies only a color image */
+      function synthesizeDepthFromImage(imgSource) {
+        const W = 512;
+        const aspect = (imgSource.naturalWidth || imgSource.width || 16) / Math.max(1, imgSource.naturalHeight || imgSource.height || 10);
+        const H = Math.max(160, Math.round(W / aspect));
+        const srcC = document.createElement("canvas");
+        srcC.width = W; srcC.height = H;
+        const sctx = srcC.getContext("2d", { willReadFrequently: true });
+        sctx.drawImage(imgSource, 0, 0, W, H);
+        const px = sctx.getImageData(0, 0, W, H).data;
+
+        const outC = document.createElement("canvas");
+        outC.width = W; outC.height = H;
+        const octx = outC.getContext("2d");
+        const out = octx.createImageData(W, H);
+        const d = out.data;
+
+        for (let y = 0; y < H; y++) {
+          const ny = (y / H - 0.5) * 2.0;
+          for (let x = 0; x < W; x++) {
+            const nx = (x / W - 0.5) * 2.0;
+            const i = (y * W + x) * 4;
+            const lum = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
+            const alpha = px[i + 3] / 255;
+            const radial = Math.max(0, 1.0 - Math.sqrt(nx * nx * 0.72 + ny * ny * 0.85));
+            const depthVal = alpha < 0.15
+              ? 0.05
+              : Math.min(1, Math.max(0.08, radial * 0.58 + lum * 0.42)) * alpha;
+            const v = Math.round(depthVal * 255);
+            d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+          }
+        }
+        octx.putImageData(out, 0, 0);
+
+        // Feather depth map cleanly to prevent edge halo tearing
+        const blurC = document.createElement("canvas");
+        blurC.width = W; blurC.height = H;
+        const bctx = blurC.getContext("2d");
+        bctx.filter = "blur(6px)";
+        bctx.drawImage(outC, 0, 0);
+        return blurC;
+      }
+
+      const canvas = document.getElementById("heroCanvas");
+      const stageFrame = document.getElementById("stageFrame");
+      const statusChip = document.getElementById("statusChip");
+      const depthModeChip = document.getElementById("depthModeChip");
+
+      const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+      if (!gl) {
+        statusChip.textContent = "WEBGL2 UNAVAILABLE";
+        return;
+      }
+
+      function compileShader(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(sh) || "Shader compile error");
+        }
+        return sh;
+      }
+
+      const program = gl.createProgram();
+      const vs = compileShader(gl.VERTEX_SHADER, VERT_SRC);
+      const fs = compileShader(gl.FRAGMENT_SHADER, FRAG_SRC);
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(program) || "Program link error");
+      }
+
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      gl.useProgram(program);
+
+      const u = {
+        colorMap: gl.getUniformLocation(program, "uColorMap"),
+        depthMap: gl.getUniformLocation(program, "uDepthMap"),
+        texel: gl.getUniformLocation(program, "uTexel"),
+        mouse: gl.getUniformLocation(program, "uMouse"),
+        depthStrength: gl.getUniformLocation(program, "uDepthStrength"),
+        specStrength: gl.getUniformLocation(program, "uSpecStrength"),
+        normalScale: gl.getUniformLocation(program, "uNormalScale"),
+        shininess: gl.getUniformLocation(program, "uShininess"),
+        ambient: gl.getUniformLocation(program, "uAmbient"),
+        lightColor: gl.getUniformLocation(program, "uLightColor"),
+        rimColor: gl.getUniformLocation(program, "uRimColor"),
+        inspectDepth: gl.getUniformLocation(program, "uInspectDepth"),
+      };
+
+      function makeTexture(unit) {
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        return tex;
+      }
+
+      const colorTex = makeTexture(0);
+      const depthTex = makeTexture(1);
+      gl.uniform1i(u.colorMap, 0);
+      gl.uniform1i(u.depthMap, 1);
+
+      let depthWidth = 1024;
+      let depthHeight = 640;
+
+      function uploadTexture(tex, unit, source, isDepth) {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+        if (isDepth) {
+          depthWidth = source.naturalWidth || source.width || 512;
+          depthHeight = source.naturalHeight || source.height || 512;
+        }
+      }
+
+      function loadDemoArtwork() {
+        const demo = buildProceduralStudioHero(1024, 640);
+        uploadTexture(colorTex, 0, demo.colorCanvas, false);
+        uploadTexture(depthTex, 1, demo.depthCanvas, true);
+        statusChip.textContent = "PROCEDURAL DEMO · 60 FPS";
+        depthModeChip.textContent = "DEPTH: MATCHED PROCEDURAL";
+      }
+
+      function loadImageFromFile(file, isDepth) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            if (isDepth) {
+              uploadTexture(depthTex, 1, img, true);
+              depthModeChip.textContent = "DEPTH: CUSTOM MAP";
+            } else {
+              uploadTexture(colorTex, 0, img, false);
+              const synth = synthesizeDepthFromImage(img);
+              uploadTexture(depthTex, 1, synth, true);
+              statusChip.textContent = "CUSTOM IMAGE · 60 FPS";
+              depthModeChip.textContent = "DEPTH: AUTO-SYNTHESIZED";
+            }
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      loadDemoArtwork();
+
+      if (HERO_CONFIG.colorSrc) {
+        const img = new Image();
+        img.onload = () => {
+          uploadTexture(colorTex, 0, img, false);
+          if (!HERO_CONFIG.depthSrc) {
+            uploadTexture(depthTex, 1, synthesizeDepthFromImage(img), true);
+            depthModeChip.textContent = "DEPTH: AUTO-SYNTHESIZED";
+          }
+          statusChip.textContent = "CUSTOM IMAGE · 60 FPS";
+        };
+        img.src = HERO_CONFIG.colorSrc;
+      }
+      if (HERO_CONFIG.depthSrc) {
+        const img = new Image();
+        img.onload = () => {
+          uploadTexture(depthTex, 1, img, true);
+          depthModeChip.textContent = "DEPTH: CUSTOM MAP";
+        };
+        img.src = HERO_CONFIG.depthSrc;
+      }
+
+      /* Cached layout bounds + DPR <= 2 */
+      let stageRect = stageFrame.getBoundingClientRect();
+      function resize() {
+        stageRect = stageFrame.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(320, Math.floor(stageRect.width * dpr));
+        const h = Math.max(200, Math.floor(stageRect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      const ro = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
+      if (ro) ro.observe(stageFrame);
+      window.addEventListener("resize", resize, { passive: true });
+      resize();
+
+      /* Framerate-independent pointer & ambient hover motion */
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let targetX = 0.0, targetY = 0.0;
+      let curX = 0.0, curY = 0.0;
+      let pointerInside = false;
+
+      stageFrame.addEventListener("pointermove", (ev) => {
+        if (!stageRect.width || !stageRect.height) return;
+        pointerInside = true;
+        targetX = Math.max(-1, Math.min(1, ((ev.clientX - stageRect.left) / stageRect.width) * 2 - 1));
+        targetY = Math.max(-1, Math.min(1, ((ev.clientY - stageRect.top) / stageRect.height) * 2 - 1));
+      }, { passive: true });
+
+      stageFrame.addEventListener("pointerleave", () => {
+        pointerInside = false;
+      }, { passive: true });
+
+      /* Drag-and-drop local images directly onto stage */
+      stageFrame.addEventListener("dragover", (e) => { e.preventDefault(); stageFrame.classList.add("is-dragover"); });
+      stageFrame.addEventListener("dragleave", () => stageFrame.classList.remove("is-dragover"));
+      stageFrame.addEventListener("drop", (e) => {
+        e.preventDefault();
+        stageFrame.classList.remove("is-dragover");
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f && f.type && f.type.startsWith("image/")) loadImageFromFile(f, false);
+      });
+
+      /* Controls wiring */
+      const colorInput = document.getElementById("colorFileInput");
+      const depthInput = document.getElementById("depthFileInput");
+      document.getElementById("pickColorBtn").addEventListener("click", () => colorInput.click());
+      document.getElementById("pickDepthBtn").addEventListener("click", () => depthInput.click());
+      document.getElementById("resetDemoBtn").addEventListener("click", loadDemoArtwork);
+      colorInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) loadImageFromFile(e.target.files[0], false);
+        colorInput.value = "";
+      });
+      depthInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) loadImageFromFile(e.target.files[0], true);
+        depthInput.value = "";
+      });
+
+      const depthSlider = document.getElementById("depthSlider");
+      const tiltSlider = document.getElementById("tiltSlider");
+      const specSlider = document.getElementById("specSlider");
+      const normalSlider = document.getElementById("normalSlider");
+      depthSlider.addEventListener("input", () => {
+        HERO_CONFIG.depthStrength = Number(depthSlider.value);
+        document.getElementById("depthVal").textContent = HERO_CONFIG.depthStrength.toFixed(3);
+      });
+      tiltSlider.addEventListener("input", () => {
+        HERO_CONFIG.tiltDeg = Number(tiltSlider.value);
+        document.getElementById("tiltVal").textContent = `${HERO_CONFIG.tiltDeg.toFixed(1)}°`;
+      });
+      specSlider.addEventListener("input", () => {
+        HERO_CONFIG.specStrength = Number(specSlider.value);
+        document.getElementById("specVal").textContent = HERO_CONFIG.specStrength.toFixed(2);
+      });
+      normalSlider.addEventListener("input", () => {
+        HERO_CONFIG.normalScale = Number(normalSlider.value);
+        document.getElementById("normalVal").textContent = HERO_CONFIG.normalScale.toFixed(1);
+      });
+      document.getElementById("showDepthToggle").addEventListener("change", (e) => {
+        HERO_CONFIG.inspectDepth = Boolean(e.target.checked);
+      });
+
+      document.querySelectorAll("[data-recipe]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.recipe;
+          const r = RECIPES[id];
+          if (!r) return;
+          HERO_CONFIG.recipe = id;
+          HERO_CONFIG.specStrength = r.spec;
+          specSlider.value = String(r.spec);
+          document.getElementById("specVal").textContent = r.spec.toFixed(2);
+          document.querySelectorAll("[data-recipe]").forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      /* Strict PERF_RULES rAF loop with hard cancelAnimationFrame pause */
+      let rafId = 0;
+      let paused = false;
+      let lastNow = performance.now();
+      let elapsed = 0;
+      let lastTiltStr = "";
+
+      function renderFrame(now) {
+        rafId = 0;
+        if (paused || document.hidden) return;
+
+        const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
+        lastNow = now;
+        elapsed += dt;
+
+        if (!pointerInside) {
+          if (reducedMotion) {
+            targetX = 0.0;
+            targetY = 0.0;
+          } else {
+            targetX = Math.sin(elapsed * 0.72) * 0.42;
+            targetY = Math.cos(elapsed * 0.56) * 0.28;
+          }
+        }
+
+        const alpha = 1 - Math.exp(-8.5 * dt);
+        curX += (targetX - curX) * alpha;
+        curY += (targetY - curY) * alpha;
+
+        const tiltAmt = reducedMotion ? 0 : HERO_CONFIG.tiltDeg;
+        const rotY = (curX * tiltAmt).toFixed(2);
+        const rotX = (-curY * tiltAmt).toFixed(2);
+        const tiltStr = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        if (tiltStr !== lastTiltStr) {
+          stageFrame.style.transform = tiltStr;
+          lastTiltStr = tiltStr;
+        }
+
+        const rec = RECIPES[HERO_CONFIG.recipe] || RECIPES["obsidian-rim"];
+        gl.useProgram(program);
+        gl.bindVertexArray(vao);
+        gl.uniform2f(u.texel, 1 / Math.max(1, depthWidth), 1 / Math.max(1, depthHeight));
+        gl.uniform2f(u.mouse, reducedMotion ? 0 : curX, reducedMotion ? 0 : curY);
+        gl.uniform1f(u.depthStrength, reducedMotion ? 0 : HERO_CONFIG.depthStrength);
+        gl.uniform1f(u.specStrength, HERO_CONFIG.specStrength);
+        gl.uniform1f(u.normalScale, HERO_CONFIG.normalScale);
+        gl.uniform1f(u.shininess, rec.shininess);
+        gl.uniform1f(u.ambient, rec.ambient);
+        gl.uniform3f(u.lightColor, rec.light[0], rec.light[1], rec.light[2]);
+        gl.uniform3f(u.rimColor, rec.rim[0], rec.rim[1], rec.rim[2]);
+        gl.uniform1f(u.inspectDepth, HERO_CONFIG.inspectDepth ? 1.0 : 0.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function startLoop() {
+        if (rafId || paused || document.hidden) return;
+        lastNow = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      }
+
+      function stopLoop() {
+        if (!rafId) return;
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopLoop();
+        else startLoop();
+      });
+
+      window.addEventListener("kino:pause", (ev) => {
+        paused = Boolean(ev && ev.detail && ev.detail.paused !== undefined ? ev.detail.paused : true);
+        if (paused) stopLoop();
+        else startLoop();
+      });
+
+      canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); stopLoop(); });
+      canvas.addEventListener("webglcontextrestored", () => { loadDemoArtwork(); startLoop(); });
+
+      startLoop();
+    })();
+  </script>
+</body>
+</html>

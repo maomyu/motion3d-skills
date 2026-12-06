@@ -1,0 +1,4 @@
+interface:
+  display_name: "extract-design-md（网页/截图设计规范提取 DESIGN.md）"
+  short_description: "Analyze any URL, HTML/CSS codebase, or screenshot and emit a strict reusable DESIGN.md token specification."
+  default_prompt: "Use $extract-design-md to inspect this reference URL, codebase, or screenshot and produce a strict DESIGN.md with exact hex palette, WCAG contrast ratios, type scale, radii, spacing rhythm, above-the-fold ratio, and motion tokens."
