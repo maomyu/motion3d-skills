@@ -11,12 +11,15 @@
  *   node scripts/motion3d_cli.mjs detail stratum-echo
  *   node scripts/motion3d_cli.mjs install stratum-echo --dir ./my-hero
  *   node scripts/motion3d_cli.mjs install acoustic-waveform-reveal --dir ./my-video
+ *   node scripts/motion3d_cli.mjs preview ./my-hero [--port 4173] [--no-open]
  */
 
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
+import { spawn } from "node:child_process";
 
 const BASE_URL = (process.env.MOTION3D_BASE_URL || process.env.MOTION3D_API_URL || "https://motion3d.dev").replace(/\/+$/, "");
 const API_KEY = (process.env.MOTION3D_API_KEY || "").trim();
@@ -52,7 +55,7 @@ async function fetchSafe(initialUrl, extraHeaders = {}) {
     }
     currentUrl = parsed.toString();
     const headers = {
-      "User-Agent": "motion3d-skills-cli/2.1.0 (+https://motion3d.dev)",
+      "User-Agent": "motion3d-skills-cli/2.2.0 (+https://motion3d.dev)",
       "X-Motion3D-Client": "skills-cli",
       Accept: "application/json",
       ...extraHeaders,
@@ -86,7 +89,7 @@ async function requestJson(routePath) {
   return data;
 }
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@1.2.0) ---------- */
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@1.3.0) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",
@@ -563,7 +566,7 @@ async function cmdInstall(slug, flags) {
             : `python3 scripts/render_video.py references/starter-template.html --config brand.json --qa-sheet out/qa_${slug}.png`,
         ]
       : [
-          `Serve locally at 60fps: npx serve "${extracted.rootDir}"`,
+          `Preview locally at 60fps (do NOT double-click index.html): node "${process.argv[1]}" preview "${extracted.rootDir}"  (or: npx serve "${extracted.rootDir}")`,
           `Read PROMPT-EN.txt / GUIDE-ZH.md inside ${extracted.rootDir} to customize branding & copy.`,
         ];
 
@@ -589,6 +592,119 @@ async function cmdInstall(slug, flags) {
   );
 }
 
+const PREVIEW_MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".htm": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".glsl": "text/plain; charset=utf-8",
+  ".vert": "text/plain; charset=utf-8",
+  ".frag": "text/plain; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".ttf": "font/ttf",
+  ".wasm": "application/wasm",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
+};
+
+function openInBrowser(url) {
+  try {
+    if (process.platform === "darwin") {
+      spawn("open", [url], { stdio: "ignore", detached: true }).unref();
+    } else if (process.platform === "win32") {
+      spawn("cmd", ["/c", "start", "", url], { stdio: "ignore", detached: true }).unref();
+    } else {
+      spawn("xdg-open", [url], { stdio: "ignore", detached: true }).unref();
+    }
+  } catch {
+    // non-fatal if headless
+  }
+}
+
+async function cmdPreview(dirArg, flags) {
+  const rawDir = expandHome(dirArg || ".");
+  const rootDir = path.resolve(process.cwd(), rawDir);
+  if (!fs.existsSync(rootDir) || !fs.statSync(rootDir).isDirectory()) {
+    throw new Error(`Preview directory not found: ${rootDir}`);
+  }
+  const preferredPort = flags.port !== undefined ? Number(flags.port) : 4173;
+  if (!Number.isInteger(preferredPort) || preferredPort < 0 || preferredPort > 65535) {
+    throw new Error(`Invalid port: ${flags.port}`);
+  }
+
+  const server = http.createServer((req, res) => {
+    try {
+      const reqUrl = new URL(req.url || "/", "http://127.0.0.1");
+      const decoded = decodeURIComponent(reqUrl.pathname);
+      let rel = decoded.replace(/^\/+/, "");
+      if (!rel || decoded.endsWith("/")) rel = path.join(rel, "index.html");
+      let abs = path.resolve(rootDir, rel);
+      if (abs !== rootDir && !abs.startsWith(rootDir + path.sep)) {
+        res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Forbidden");
+        return;
+      }
+      if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) {
+        abs = path.join(abs, "index.html");
+      }
+      if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        res.end("Not Found");
+        return;
+      }
+      const ext = path.extname(abs).toLowerCase();
+      res.writeHead(200, {
+        "Content-Type": PREVIEW_MIME[ext] || "application/octet-stream",
+        "Cache-Control": "no-store",
+      });
+      fs.createReadStream(abs).pipe(res);
+    } catch {
+      res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Bad Request");
+    }
+  });
+
+  await new Promise((resolve, reject) => {
+    const tryListen = (port, retriesLeft) => {
+      server.once("error", (err) => {
+        if (err.code === "EADDRINUSE" && retriesLeft > 0 && port > 0) {
+          tryListen(port + 1, retriesLeft - 1);
+        } else {
+          reject(err);
+        }
+      });
+      server.listen(port, "127.0.0.1", () => resolve());
+    };
+    tryListen(preferredPort, 15);
+  });
+
+  const addr = server.address();
+  const actualPort = typeof addr === "object" && addr ? addr.port : preferredPort;
+  const url = `http://127.0.0.1:${actualPort}/`;
+  console.log(`Motion3D local preview serving: ${rootDir}`);
+  console.log(`Open in browser: ${url}  (Press Ctrl+C to stop)`);
+  if (!flags["no-open"] && process.stdout.isTTY) {
+    openInBrowser(url);
+  }
+  await new Promise((resolve) => {
+    const shutdown = () => server.close(() => resolve());
+    process.once("SIGINT", shutdown);
+    process.once("SIGTERM", shutdown);
+  });
+}
+
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { pos, flags } = parseFlags(rest);
@@ -597,13 +713,15 @@ async function main() {
       "Motion3D Zero-Dependency CLI\n" +
         "  search  [--type work|skill] [--pillar ...] [--category ...] [--industry ...] [--capability ...] [--theme ...] [--aspect 16:9|9:16] [--free] [--query \"...\"] [--limit 10]\n" +
         "  detail  <slug> [--type auto|work|skill]\n" +
-        "  install <slug> [--type auto|work|skill] [--dir ./out] [--overwrite]"
+        "  install <slug> [--type auto|work|skill] [--dir ./out] [--overwrite]\n" +
+        "  preview [dir]  [--port 4173] [--no-open]   (Zero-dependency local HTTP server for 3D HTML works)"
     );
     return;
   }
   if (cmd === "search") await cmdSearch(flags);
   else if (cmd === "detail") await cmdDetail(pos[0], flags);
   else if (cmd === "install") await cmdInstall(pos[0], flags);
+  else if (cmd === "preview") await cmdPreview(pos[0] || flags.dir || ".", flags);
   else throw new Error(`Unknown command: ${cmd}`);
 }
 

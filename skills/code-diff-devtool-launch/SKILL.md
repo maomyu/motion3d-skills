@@ -141,7 +141,7 @@ node scripts/render_video.mjs \
   --out out/launch_1080p.mp4
 ```
 
-*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — all flags are identical. You can also open `references/starter-template.html` directly in any browser to scrub the timeline live before rendering.)*
+*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — all flags are identical. Local MP4 exports are **silent visual masters by default** so you can add music or voiceover cleanly in post; use Section 5's cue sheet if mixing custom audio. You can also open `references/starter-template.html` directly in any browser to scrub the timeline live.)*
 
 ---
 
