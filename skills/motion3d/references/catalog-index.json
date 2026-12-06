@@ -1,19 +1,19 @@
 {
   "schema_version": "2.0.0",
   "taxonomy_version": "2.0.0",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "source": "https://motion3d.dev/",
   "mcp_server": "npx -y motion3d-mcp",
-  "roadmap_milestone": "v2.1 Wave-7 (40 Free MIT: 9 3D Works + 31 Video Skills + 2 Free Browser Tools — Road to 50+50)",
+  "roadmap_milestone": "v2.1+ (41 Free MIT: 9 3D Works + 32 Video Skills + 2 Free Browser Tools — Road to 50+50)",
   "live_catalog_counts": {
     "works_total": 86,
     "works_free": 9,
-    "skills_total": 245,
-    "skills_free": 31,
+    "skills_total": 246,
+    "skills_free": 32,
     "skills_pro": 214,
     "tools_total": 2,
-    "all_total": 331,
-    "all_free": 40
+    "all_total": 332,
+    "all_free": 41
   },
   "pillars": [
     {
@@ -192,7 +192,7 @@
       "route": "/skills/",
       "url": "https://motion3d.dev/skills/",
       "item_type": "skill",
-      "total": 245,
+      "total": 246,
       "groups": [
         {
           "key": "commercial",
@@ -210,7 +210,7 @@
           "key": "editorial-craft",
           "en": "Editorial & Motion Craft",
           "zh": "内容与镜头组",
-          "total": 84,
+          "total": 85,
           "categories": [
             "explainer",
             "motion-craft",
@@ -271,7 +271,7 @@
           "route": "/skills/motion-craft/",
           "url": "https://motion3d.dev/skills/motion-craft/",
           "group": "editorial-craft",
-          "total": 29
+          "total": 30
         },
         {
           "key": "shot-pack",
@@ -525,7 +525,7 @@
       "zh": "风格动效",
       "route": "/skills/motion-craft/",
       "url": "https://motion3d.dev/skills/motion-craft/",
-      "total": 29
+      "total": 30
     },
     {
       "key": "shot-pack",
@@ -900,78 +900,6 @@
   ],
   "free_skills": [
     {
-      "slug": "editorial-offset-poster-ident",
-      "name_en": "Editorial Offset Poster Brand Ident",
-      "name_zh": "双版专色套印海报动态片头",
-      "pillar": "video-skills",
-      "skill_group": "commercial",
-      "skill_group_en": "Commercial & Launch",
-      "category": "brand-ident",
-      "category_en": "Brand Ident",
-      "difficulty": "advanced",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 14,
-      "fps": 30,
-      "palettes": [
-        "fluo-rose-cobalt",
-        "vermilion-teal-press",
-        "marigold-indigo-litho"
-      ],
-      "tags": [
-        "offset-print",
-        "risograph",
-        "editorial-poster",
-        "kinetic-typography",
-        "brand-ident",
-        "halftone-duotone"
-      ],
-      "use_cases": [
-        "14-second brand idents and poster trailers for design biennales, independent publishers, type foundries, and creative studios",
-        "Tactile light-mode lithographic hero films featuring true multiply overprint ink mixing, angled halftone dots, and live registration telemetry"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/editorial-offset-poster-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/editorial-offset-poster-ident/",
-      "install_cmd": "install_motion3d_asset(slug='editorial-offset-poster-ident', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "searchlight-cinema-studio-ident",
-      "name_en": "Searchlight Cinema Studio Ident",
-      "name_zh": "银幕探照灯体积光与经典影业片头",
-      "pillar": "video-skills",
-      "skill_group": "commercial",
-      "skill_group_en": "Commercial & Launch",
-      "category": "brand-ident",
-      "category_en": "Brand Ident",
-      "difficulty": "beginner",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 12,
-      "fps": 30,
-      "palettes": [
-        "silver-screen-obsidian",
-        "gilded-noir-champagne",
-        "midnight-cobalt-chrome"
-      ],
-      "tags": [
-        "cinema-ident",
-        "volumetric-searchlight",
-        "silver-serif",
-        "film-studio",
-        "anamorphic-flare",
-        "brand-ident"
-      ],
-      "use_cases": [
-        "Prestige 12-second studio bumpers for film houses, production companies, documentaries, and creator channels",
-        "Timeless monochrome and champagne-lit title cards for luxury, architecture, and cultural institutions"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/searchlight-cinema-studio-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/searchlight-cinema-studio-ident/",
-      "install_cmd": "install_motion3d_asset(slug='searchlight-cinema-studio-ident', type='skill')",
-      "bundled_skill": null
-    },
-    {
       "slug": "acoustic-waveform-reveal",
       "name_en": "Acoustic Waveform Reveal",
       "name_zh": "声波脉冲品牌片头",
@@ -1005,6 +933,42 @@
       "cover_url": "https://motion3d.dev/media/skills/acoustic-waveform-reveal/cover.webp",
       "page_url": "https://motion3d.dev/skills/acoustic-waveform-reveal/",
       "install_cmd": "install_motion3d_asset(slug='acoustic-waveform-reveal', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "closing-symbol-claim-ident",
+      "name_en": "Closing Symbol & Claim Brand Ident",
+      "name_zh": "凝核收敛与斜体主张品牌收官片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "porcelain-cobalt-ident",
+        "alabaster-vermilion-press",
+        "mineral-emerald-atelier"
+      ],
+      "tags": [
+        "brand-ident",
+        "logo-reveal",
+        "orbital-convergence",
+        "kinetic-typography",
+        "optical-focus-pull",
+        "minimal-porcelain"
+      ],
+      "use_cases": [
+        "12-second closing brand idents and keynote stingers for design systems, creative tooling suites, and unified platforms",
+        "Visualizing multi-capability convergence into a single cohesive emblem and brand claim with serene gallery minimalism"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/closing-symbol-claim-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/closing-symbol-claim-ident/",
+      "install_cmd": "install_motion3d_asset(slug='closing-symbol-claim-ident', type='skill')",
       "bundled_skill": null
     },
     {
@@ -1080,6 +1044,150 @@
       "bundled_skill": null
     },
     {
+      "slug": "editorial-offset-poster-ident",
+      "name_en": "Editorial Offset Poster Brand Ident",
+      "name_zh": "双版专色套印海报动态片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "advanced",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 14,
+      "fps": 30,
+      "palettes": [
+        "fluo-rose-cobalt",
+        "vermilion-teal-press",
+        "marigold-indigo-litho"
+      ],
+      "tags": [
+        "offset-print",
+        "risograph",
+        "editorial-poster",
+        "kinetic-typography",
+        "brand-ident",
+        "halftone-duotone"
+      ],
+      "use_cases": [
+        "14-second brand idents and poster trailers for design biennales, independent publishers, type foundries, and creative studios",
+        "Tactile light-mode lithographic hero films featuring true multiply overprint ink mixing, angled halftone dots, and live registration telemetry"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/editorial-offset-poster-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/editorial-offset-poster-ident/",
+      "install_cmd": "install_motion3d_asset(slug='editorial-offset-poster-ident', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "explainer-chapter-opener-pack",
+      "name_en": "Explainer Chapter Opener Atomic Pack",
+      "name_zh": "解说章节片头与步骤卡·原子镜头大师包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 18,
+      "fps": 30,
+      "palettes": [
+        "terracotta-folio",
+        "marigold-press",
+        "slate-monograph"
+      ],
+      "tags": [
+        "chapter-opener",
+        "title-card",
+        "step-tracker",
+        "kinetic-type",
+        "explainer-overlay",
+        "shot-pack"
+      ],
+      "use_cases": [
+        "Video essay and podcast chapter dividers with consistent editorial craft",
+        "Course lesson step trackers and methodology milestone cards"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/explainer-chapter-opener-pack/cover.webp",
+      "page_url": "https://motion3d.dev/skills/explainer-chapter-opener-pack/",
+      "install_cmd": "install_motion3d_asset(slug='explainer-chapter-opener-pack', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "explainer-kinetic-cards-pack",
+      "name_en": "Explainer Kinetic Cards & Checklist Shot Pack",
+      "name_zh": "解说动态卡片与清单·原子镜头包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 20,
+      "fps": 30,
+      "palettes": [
+        "marigold-studio",
+        "coral-canvas",
+        "mint-atelier"
+      ],
+      "tags": [
+        "shot-pack",
+        "kinetic-cards",
+        "checklist",
+        "folder-grid",
+        "explainer-overlay",
+        "ui-cards"
+      ],
+      "use_cases": [
+        "Step-by-step checklists and key-takeaway cards for creator explainers",
+        "Productivity folder matrices and card-driven feature overviews"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/explainer-kinetic-cards-pack/cover.webp",
+      "page_url": "https://motion3d.dev/skills/explainer-kinetic-cards-pack/",
+      "install_cmd": "install_motion3d_asset(slug='explainer-kinetic-cards-pack', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "explainer-seam-transition-pack",
+      "name_en": "Explainer Seam Transition Atomic Pack",
+      "name_zh": "几何切缝与桥接转场·原子镜头大师包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 14,
+      "fps": 30,
+      "palettes": [
+        "vermilion-seam",
+        "citron-draft",
+        "nocturne-blade"
+      ],
+      "tags": [
+        "seam-transition",
+        "polygon-wipe",
+        "tile-dissolve",
+        "bridge-stinger",
+        "explainer-overlay",
+        "shot-pack"
+      ],
+      "use_cases": [
+        "Clean geometric transitions linking A-roll footage and graphic slates",
+        "Before/After contrast pivots bridged by bold editorial typographic stingers"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/explainer-seam-transition-pack/cover.webp",
+      "page_url": "https://motion3d.dev/skills/explainer-seam-transition-pack/",
+      "install_cmd": "install_motion3d_asset(slug='explainer-seam-transition-pack', type='skill')",
+      "bundled_skill": null
+    },
+    {
       "slug": "halftone-dots-kinetic-loop",
       "name_en": "Halftone Dots Kinetic Print Loop",
       "name_zh": "瑞士平版网点与机械字轮无缝动效循环",
@@ -1152,6 +1260,80 @@
       "bundled_skill": null
     },
     {
+      "slug": "horizon-arc-3d-morph-reel",
+      "name_en": "Horizon-Arc 3D Morph Reel",
+      "name_zh": "弧穹跨时空 3D 编年短片",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "intermediate",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 20,
+      "fps": 30,
+      "palettes": [
+        "obsidian-silk-gold",
+        "celadon-porcelain-mist",
+        "ivory-atelier-bronze"
+      ],
+      "tags": [
+        "naked-eye-3d",
+        "horizon-arc",
+        "chronicle-morph",
+        "imax-spill",
+        "micro-relief",
+        "curved-typography",
+        "seamless-loop",
+        "free-mit"
+      ],
+      "use_cases": [
+        "Century-spanning fashion, heritage craft, and architectural evolution chronicles locked onto a unified 51.5% horizon-arc 3D dome",
+        "Luxury brand milestone films and seamless-loop 16:9 naked-eye 3D reels with IMAX foreground spill and custom image/depth alignment"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/horizon-arc-3d-morph-reel/cover.webp",
+      "page_url": "https://motion3d.dev/skills/horizon-arc-3d-morph-reel/",
+      "install_cmd": "install_motion3d_asset(slug='horizon-arc-3d-morph-reel', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "ink-crumble-dissolve-craft",
+      "name_en": "Ink Crumble & Optical Scan Dissolve Craft",
+      "name_zh": "墨尘崩解与光学扫描动效工艺",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "motion-craft",
+      "category_en": "Motion Craft",
+      "difficulty": "advanced",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "alabaster-cobalt-ink",
+        "vellum-vermilion-press",
+        "mineral-emerald-proof"
+      ],
+      "tags": [
+        "ink-crumble",
+        "particle-dissolve",
+        "optical-scan",
+        "kinetic-typography",
+        "editorial-motion",
+        "light-minimal"
+      ],
+      "use_cases": [
+        "High-authority light-mode kinetic brand manifestos and motion craft reels for studios, creative tools, and digital products",
+        "Product narrative sequences pairing condensed italic editorial type, causal vertical scan-beam lock-in, and physical dry-ink particle erosion"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/ink-crumble-dissolve-craft/cover.webp",
+      "page_url": "https://motion3d.dev/skills/ink-crumble-dissolve-craft/",
+      "install_cmd": "install_motion3d_asset(slug='ink-crumble-dissolve-craft', type='skill')",
+      "bundled_skill": null
+    },
+    {
       "slug": "kinetic-stretch-type-ident",
       "name_en": "Kinetic Stretch Variable Type Ident",
       "name_zh": "动态拉伸可变字体品牌片头",
@@ -1185,6 +1367,78 @@
       "cover_url": "https://motion3d.dev/media/skills/kinetic-stretch-type-ident/cover.webp",
       "page_url": "https://motion3d.dev/skills/kinetic-stretch-type-ident/",
       "install_cmd": "install_motion3d_asset(slug='kinetic-stretch-type-ident', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "kinetic-word-build-ident",
+      "name_en": "Kinetic Word-Build Capability Ident",
+      "name_zh": "弹性字阵构建与品牌能力片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "intermediate",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "gallery-cobalt-press",
+        "warm-vellum-vermilion",
+        "mineral-mint-emerald"
+      ],
+      "tags": [
+        "kinetic-typography",
+        "word-build",
+        "brand-ident",
+        "swiss-minimal",
+        "elastic-reflow",
+        "capability-reveal"
+      ],
+      "use_cases": [
+        "12-second capability launch idents for AI publishing engines, workflow tools, plugins, and modular SaaS connectors",
+        "Single-sentence elastic typography showcases cycling through four action verbs with dual-tone optical washes and morphing capability micro-plates"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/kinetic-word-build-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/kinetic-word-build-ident/",
+      "install_cmd": "install_motion3d_asset(slug='kinetic-word-build-ident', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "launch-prompt-command-pack",
+      "name_en": "Launch Prompt & Command Shot Pack",
+      "name_zh": "商业发布·指令交互与工作台原子镜头包",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "shot-pack",
+      "category_en": "Shot Pack",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 18,
+      "fps": 30,
+      "palettes": [
+        "royal-canvas",
+        "teal-command",
+        "crimson-desk"
+      ],
+      "tags": [
+        "shot-pack",
+        "prompt-command",
+        "ai-workspace",
+        "dashboard-motion",
+        "ink-particles",
+        "interactive-ui"
+      ],
+      "use_cases": [
+        "Prompt-to-insight product films for AI assistants and analytics suites",
+        "Pain-to-workspace narrative transitions from scattered records to live dashboards"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/launch-prompt-command-pack/cover.webp",
+      "page_url": "https://motion3d.dev/skills/launch-prompt-command-pack/",
+      "install_cmd": "install_motion3d_asset(slug='launch-prompt-command-pack', type='skill')",
       "bundled_skill": null
     },
     {
@@ -1333,6 +1587,42 @@
       "bundled_skill": null
     },
     {
+      "slug": "roi-metric-board-explainer",
+      "name_en": "ROI Metric Board & Attribution Explainer",
+      "name_zh": "营收归因指标看板与渠道转化解说片",
+      "pillar": "video-skills",
+      "skill_group": "editorial-craft",
+      "skill_group_en": "Editorial & Motion Craft",
+      "category": "explainer",
+      "category_en": "Explainer",
+      "difficulty": "intermediate",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 14,
+      "fps": 30,
+      "palettes": [
+        "porcelain-cobalt-ledger",
+        "alabaster-emerald-vault",
+        "parchment-vermilion-press"
+      ],
+      "tags": [
+        "roi-dashboard",
+        "revenue-attribution",
+        "saas-explainer",
+        "kpi-board",
+        "kinetic-typography",
+        "light-studio-ui"
+      ],
+      "use_cases": [
+        "Homepage hero explainers for B2B SaaS, revenue attribution suites, marketing analytics, CRM, and monetization platforms",
+        "Crisp light-mode product launch films demonstrating measurable commercial ROI through live metric boards and channel card stacks"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/roi-metric-board-explainer/cover.webp",
+      "page_url": "https://motion3d.dev/skills/roi-metric-board-explainer/",
+      "install_cmd": "install_motion3d_asset(slug='roi-metric-board-explainer', type='skill')",
+      "bundled_skill": null
+    },
+    {
       "slug": "satellite-trilateration-explainer",
       "name_en": "Satellite Atomic Clock & Trilateration Explainer",
       "name_zh": "轨道卫星原子钟与三边定位科普解说",
@@ -1366,6 +1656,42 @@
       "cover_url": "https://motion3d.dev/media/skills/satellite-trilateration-explainer/cover.webp",
       "page_url": "https://motion3d.dev/skills/satellite-trilateration-explainer/",
       "install_cmd": "install_motion3d_asset(slug='satellite-trilateration-explainer', type='skill')",
+      "bundled_skill": null
+    },
+    {
+      "slug": "searchlight-cinema-studio-ident",
+      "name_en": "Searchlight Cinema Studio Ident",
+      "name_zh": "银幕探照灯体积光与经典影业片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "beginner",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "silver-screen-obsidian",
+        "gilded-noir-champagne",
+        "midnight-cobalt-chrome"
+      ],
+      "tags": [
+        "cinema-ident",
+        "volumetric-searchlight",
+        "silver-serif",
+        "film-studio",
+        "anamorphic-flare",
+        "brand-ident"
+      ],
+      "use_cases": [
+        "Prestige 12-second studio bumpers for film houses, production companies, documentaries, and creator channels",
+        "Timeless monochrome and champagne-lit title cards for luxury, architecture, and cultural institutions"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/searchlight-cinema-studio-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/searchlight-cinema-studio-ident/",
+      "install_cmd": "install_motion3d_asset(slug='searchlight-cinema-studio-ident', type='skill')",
       "bundled_skill": null
     },
     {
@@ -1549,6 +1875,42 @@
       "bundled_skill": null
     },
     {
+      "slug": "vertical-quote-underline-reel",
+      "name_en": "Vertical Editorial Quote & Marker Underline Reel",
+      "name_zh": "竖屏方格手稿荧光划线金句短片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "social-short",
+      "category_en": "Social Short",
+      "difficulty": "beginner",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 12,
+      "fps": 30,
+      "palettes": [
+        "archival-paper-ochre",
+        "newsprint-vermilion",
+        "vellum-cobalt"
+      ],
+      "tags": [
+        "vertical-reel",
+        "kinetic-typography",
+        "editorial-quote",
+        "marker-underline",
+        "halftone-print",
+        "grid-paper"
+      ],
+      "use_cases": [
+        "9:16 vertical three-plate manifesto reels for independent publications, founders, design essays, and editorial creators",
+        "High-save silent-autoplay editorial motion combining millimeter drafting sheets, skip-ink marker highlights, and 3D variable-radius halftone architectural proof plates"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/vertical-quote-underline-reel/cover.webp",
+      "page_url": "https://motion3d.dev/skills/vertical-quote-underline-reel/",
+      "install_cmd": "install_motion3d_asset(slug='vertical-quote-underline-reel', type='skill')",
+      "bundled_skill": null
+    },
+    {
       "slug": "vertical-stat-manifesto-reel",
       "name_en": "Vertical Dark-Gold Stat Manifesto Reel",
       "name_zh": "竖屏暗金数据钩子与宣言短片",
@@ -1690,330 +2052,6 @@
       "cover_url": "https://motion3d.dev/media/skills/voxel-terrain-galaxy-reel/cover.webp",
       "page_url": "https://motion3d.dev/skills/voxel-terrain-galaxy-reel/",
       "install_cmd": "install_motion3d_asset(slug='voxel-terrain-galaxy-reel', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "explainer-chapter-opener-pack",
-      "name_en": "Explainer Chapter Opener Atomic Pack",
-      "name_zh": "解说章节片头与步骤卡·原子镜头大师包",
-      "pillar": "video-skills",
-      "skill_group": "editorial-craft",
-      "skill_group_en": "Editorial & Motion Craft",
-      "category": "shot-pack",
-      "category_en": "Shot Pack",
-      "difficulty": "beginner",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 18,
-      "fps": 30,
-      "palettes": [
-        "terracotta-folio",
-        "marigold-press",
-        "slate-monograph"
-      ],
-      "tags": [
-        "chapter-opener",
-        "title-card",
-        "step-tracker",
-        "kinetic-type",
-        "explainer-overlay",
-        "shot-pack"
-      ],
-      "use_cases": [
-        "Video essay and podcast chapter dividers with consistent editorial craft",
-        "Course lesson step trackers and methodology milestone cards"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/explainer-chapter-opener-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/explainer-chapter-opener-pack/",
-      "install_cmd": "install_motion3d_asset(slug='explainer-chapter-opener-pack', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "explainer-kinetic-cards-pack",
-      "name_en": "Explainer Kinetic Cards & Checklist Shot Pack",
-      "name_zh": "解说动态卡片与清单·原子镜头包",
-      "pillar": "video-skills",
-      "skill_group": "editorial-craft",
-      "skill_group_en": "Editorial & Motion Craft",
-      "category": "shot-pack",
-      "category_en": "Shot Pack",
-      "difficulty": "beginner",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 20,
-      "fps": 30,
-      "palettes": [
-        "marigold-studio",
-        "coral-canvas",
-        "mint-atelier"
-      ],
-      "tags": [
-        "shot-pack",
-        "kinetic-cards",
-        "checklist",
-        "folder-grid",
-        "explainer-overlay",
-        "ui-cards"
-      ],
-      "use_cases": [
-        "Step-by-step checklists and key-takeaway cards for creator explainers",
-        "Productivity folder matrices and card-driven feature overviews"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/explainer-kinetic-cards-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/explainer-kinetic-cards-pack/",
-      "install_cmd": "install_motion3d_asset(slug='explainer-kinetic-cards-pack', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "explainer-seam-transition-pack",
-      "name_en": "Explainer Seam Transition Atomic Pack",
-      "name_zh": "几何切缝与桥接转场·原子镜头大师包",
-      "pillar": "video-skills",
-      "skill_group": "editorial-craft",
-      "skill_group_en": "Editorial & Motion Craft",
-      "category": "shot-pack",
-      "category_en": "Shot Pack",
-      "difficulty": "beginner",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 14,
-      "fps": 30,
-      "palettes": [
-        "vermilion-seam",
-        "citron-draft",
-        "nocturne-blade"
-      ],
-      "tags": [
-        "seam-transition",
-        "polygon-wipe",
-        "tile-dissolve",
-        "bridge-stinger",
-        "explainer-overlay",
-        "shot-pack"
-      ],
-      "use_cases": [
-        "Clean geometric transitions linking A-roll footage and graphic slates",
-        "Before/After contrast pivots bridged by bold editorial typographic stingers"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/explainer-seam-transition-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/explainer-seam-transition-pack/",
-      "install_cmd": "install_motion3d_asset(slug='explainer-seam-transition-pack', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "launch-prompt-command-pack",
-      "name_en": "Launch Prompt & Command Shot Pack",
-      "name_zh": "商业发布·指令交互与工作台原子镜头包",
-      "pillar": "video-skills",
-      "skill_group": "editorial-craft",
-      "skill_group_en": "Editorial & Motion Craft",
-      "category": "shot-pack",
-      "category_en": "Shot Pack",
-      "difficulty": "beginner",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 18,
-      "fps": 30,
-      "palettes": [
-        "royal-canvas",
-        "teal-command",
-        "crimson-desk"
-      ],
-      "tags": [
-        "shot-pack",
-        "prompt-command",
-        "ai-workspace",
-        "dashboard-motion",
-        "ink-particles",
-        "interactive-ui"
-      ],
-      "use_cases": [
-        "Prompt-to-insight product films for AI assistants and analytics suites",
-        "Pain-to-workspace narrative transitions from scattered records to live dashboards"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/launch-prompt-command-pack/cover.webp",
-      "page_url": "https://motion3d.dev/skills/launch-prompt-command-pack/",
-      "install_cmd": "install_motion3d_asset(slug='launch-prompt-command-pack', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "closing-symbol-claim-ident",
-      "name_en": "Closing Symbol & Claim Brand Ident",
-      "name_zh": "凝核收敛与斜体主张品牌收官片头",
-      "pillar": "video-skills",
-      "skill_group": "commercial",
-      "skill_group_en": "Commercial & Launch",
-      "category": "brand-ident",
-      "category_en": "Brand Ident",
-      "difficulty": "beginner",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 12,
-      "fps": 30,
-      "palettes": [
-        "porcelain-cobalt-ident",
-        "alabaster-vermilion-press",
-        "mineral-emerald-atelier"
-      ],
-      "tags": [
-        "brand-ident",
-        "logo-reveal",
-        "orbital-convergence",
-        "kinetic-typography",
-        "optical-focus-pull",
-        "minimal-porcelain"
-      ],
-      "use_cases": [
-        "12-second closing brand idents and keynote stingers for design systems, creative tooling suites, and unified platforms",
-        "Visualizing multi-capability convergence into a single cohesive emblem and brand claim with serene gallery minimalism"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/closing-symbol-claim-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/closing-symbol-claim-ident/",
-      "install_cmd": "install_motion3d_asset(slug='closing-symbol-claim-ident', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "ink-crumble-dissolve-craft",
-      "name_en": "Ink Crumble & Optical Scan Dissolve Craft",
-      "name_zh": "墨尘崩解与光学扫描动效工艺",
-      "pillar": "video-skills",
-      "skill_group": "editorial-craft",
-      "skill_group_en": "Editorial & Motion Craft",
-      "category": "motion-craft",
-      "category_en": "Motion Craft",
-      "difficulty": "advanced",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 12,
-      "fps": 30,
-      "palettes": [
-        "alabaster-cobalt-ink",
-        "vellum-vermilion-press",
-        "mineral-emerald-proof"
-      ],
-      "tags": [
-        "ink-crumble",
-        "particle-dissolve",
-        "optical-scan",
-        "kinetic-typography",
-        "editorial-motion",
-        "light-minimal"
-      ],
-      "use_cases": [
-        "High-authority light-mode kinetic brand manifestos and motion craft reels for studios, creative tools, and digital products",
-        "Product narrative sequences pairing condensed italic editorial type, causal vertical scan-beam lock-in, and physical dry-ink particle erosion"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/ink-crumble-dissolve-craft/cover.webp",
-      "page_url": "https://motion3d.dev/skills/ink-crumble-dissolve-craft/",
-      "install_cmd": "install_motion3d_asset(slug='ink-crumble-dissolve-craft', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "kinetic-word-build-ident",
-      "name_en": "Kinetic Word-Build Capability Ident",
-      "name_zh": "弹性字阵构建与品牌能力片头",
-      "pillar": "video-skills",
-      "skill_group": "commercial",
-      "skill_group_en": "Commercial & Launch",
-      "category": "brand-ident",
-      "category_en": "Brand Ident",
-      "difficulty": "intermediate",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 12,
-      "fps": 30,
-      "palettes": [
-        "gallery-cobalt-press",
-        "warm-vellum-vermilion",
-        "mineral-mint-emerald"
-      ],
-      "tags": [
-        "kinetic-typography",
-        "word-build",
-        "brand-ident",
-        "swiss-minimal",
-        "elastic-reflow",
-        "capability-reveal"
-      ],
-      "use_cases": [
-        "12-second capability launch idents for AI publishing engines, workflow tools, plugins, and modular SaaS connectors",
-        "Single-sentence elastic typography showcases cycling through four action verbs with dual-tone optical washes and morphing capability micro-plates"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/kinetic-word-build-ident/cover.webp",
-      "page_url": "https://motion3d.dev/skills/kinetic-word-build-ident/",
-      "install_cmd": "install_motion3d_asset(slug='kinetic-word-build-ident', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "roi-metric-board-explainer",
-      "name_en": "ROI Metric Board & Attribution Explainer",
-      "name_zh": "营收归因指标看板与渠道转化解说片",
-      "pillar": "video-skills",
-      "skill_group": "editorial-craft",
-      "skill_group_en": "Editorial & Motion Craft",
-      "category": "explainer",
-      "category_en": "Explainer",
-      "difficulty": "intermediate",
-      "aspect_ratio": "16:9",
-      "resolution": "1920x1080",
-      "duration_s": 14,
-      "fps": 30,
-      "palettes": [
-        "porcelain-cobalt-ledger",
-        "alabaster-emerald-vault",
-        "parchment-vermilion-press"
-      ],
-      "tags": [
-        "roi-dashboard",
-        "revenue-attribution",
-        "saas-explainer",
-        "kpi-board",
-        "kinetic-typography",
-        "light-studio-ui"
-      ],
-      "use_cases": [
-        "Homepage hero explainers for B2B SaaS, revenue attribution suites, marketing analytics, CRM, and monetization platforms",
-        "Crisp light-mode product launch films demonstrating measurable commercial ROI through live metric boards and channel card stacks"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/roi-metric-board-explainer/cover.webp",
-      "page_url": "https://motion3d.dev/skills/roi-metric-board-explainer/",
-      "install_cmd": "install_motion3d_asset(slug='roi-metric-board-explainer', type='skill')",
-      "bundled_skill": null
-    },
-    {
-      "slug": "vertical-quote-underline-reel",
-      "name_en": "Vertical Editorial Quote & Marker Underline Reel",
-      "name_zh": "竖屏方格手稿荧光划线金句短片",
-      "pillar": "video-skills",
-      "skill_group": "commercial",
-      "skill_group_en": "Commercial & Launch",
-      "category": "social-short",
-      "category_en": "Social Short",
-      "difficulty": "beginner",
-      "aspect_ratio": "9:16",
-      "resolution": "1080x1920",
-      "duration_s": 12,
-      "fps": 30,
-      "palettes": [
-        "archival-paper-ochre",
-        "newsprint-vermilion",
-        "vellum-cobalt"
-      ],
-      "tags": [
-        "vertical-reel",
-        "kinetic-typography",
-        "editorial-quote",
-        "marker-underline",
-        "halftone-print",
-        "grid-paper"
-      ],
-      "use_cases": [
-        "9:16 vertical three-plate manifesto reels for independent publications, founders, design essays, and editorial creators",
-        "High-save silent-autoplay editorial motion combining millimeter drafting sheets, skip-ink marker highlights, and 3D variable-radius halftone architectural proof plates"
-      ],
-      "cover_url": "https://motion3d.dev/media/skills/vertical-quote-underline-reel/cover.webp",
-      "page_url": "https://motion3d.dev/skills/vertical-quote-underline-reel/",
-      "install_cmd": "install_motion3d_asset(slug='vertical-quote-underline-reel', type='skill')",
       "bundled_skill": null
     }
   ]
