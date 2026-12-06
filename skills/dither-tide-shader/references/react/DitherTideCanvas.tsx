@@ -303,6 +303,14 @@ export function DitherTideCanvas({
     };
 
     const initProgram = () => {
+      if (vao) {
+        gl.deleteVertexArray(vao);
+        vao = null;
+      }
+      if (program) {
+        gl.deleteProgram(program);
+        program = null;
+      }
       const vert = compileShader(gl.VERTEX_SHADER, VERTEX_SHADER);
       const frag = compileShader(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
       const prog = gl.createProgram();
@@ -529,8 +537,18 @@ export function DitherTideCanvas({
         ...style,
       }}
     >
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'radial-gradient(120% 90% at 18% 15%, #3D2AFE 0%, transparent 55%), radial-gradient(100% 80% at 82% 78%, #FD5920 0%, transparent 52%), #0C0C0D',
+        }}
+      />
       <canvas
         ref={canvasRef}
+        role="img"
         aria-label="Dither Tide — 4-color ordered dither fluid WebGL2 shader"
         style={{
           position: 'absolute',

@@ -252,6 +252,23 @@ async function createCdpSession({ chromePath, fileUrl, initJs, consoleErrors }) 
   let nextId = 1;
   const pending = new Map();
   const eventListeners = new Map();
+  let wsClosed = false;
+
+  const rejectAllPending = (reason) => {
+    if (wsClosed) return;
+    wsClosed = true;
+    const err = reason instanceof Error ? reason : new Error(String(reason || "CDP connection closed"));
+    for (const { reject } of pending.values()) {
+      try {
+        reject(err);
+      } catch {}
+    }
+    pending.clear();
+  };
+
+  ws.addEventListener("close", () => rejectAllPending("CDP WebSocket closed"));
+  ws.addEventListener("error", (e) => rejectAllPending(`CDP WebSocket error: ${e?.message || "closed"}`));
+  proc.once("exit", (code) => rejectAllPending(`Chrome exited (code ${code})`));
 
   ws.addEventListener("message", (evt) => {
     const msg = JSON.parse(typeof evt.data === "string" ? evt.data : evt.data.toString());
@@ -277,11 +294,20 @@ async function createCdpSession({ chromePath, fileUrl, initJs, consoleErrors }) 
 
   const send = (method, params = {}, sessionId = undefined) =>
     new Promise((resolve, reject) => {
+      if (wsClosed || ws.readyState !== 1) {
+        reject(new Error(`CDP WebSocket is not open (cannot send ${method})`));
+        return;
+      }
       const id = nextId++;
       pending.set(id, { resolve, reject });
       const payload = { id, method, params };
       if (sessionId) payload.sessionId = sessionId;
-      ws.send(JSON.stringify(payload));
+      try {
+        ws.send(JSON.stringify(payload));
+      } catch (err) {
+        pending.delete(id);
+        reject(err);
+      }
     });
 
   const waitEvent = (method, timeoutMs = 30000) =>
@@ -342,7 +368,11 @@ async function createCdpSession({ chromePath, fileUrl, initJs, consoleErrors }) 
   }
 
   async function capturePng() {
-    const { data } = await send("Page.captureScreenshot", { format: "png", fromSurface: true }, sessionId);
+    const { data } = await send(
+      "Page.captureScreenshot",
+      { format: "png", fromSurface: true, optimizeForSpeed: true },
+      sessionId
+    );
     return Buffer.from(data, "base64");
   }
 
@@ -350,7 +380,7 @@ async function createCdpSession({ chromePath, fileUrl, initJs, consoleErrors }) 
     const exitPromise =
       proc.exitCode === null
         ? new Promise((resolve) => {
-            const timer = setTimeout(resolve, 2500);
+            const timer = setTimeout(resolve, 2000);
             proc.once("exit", () => {
               clearTimeout(timer);
               resolve();
@@ -358,8 +388,12 @@ async function createCdpSession({ chromePath, fileUrl, initJs, consoleErrors }) 
           })
         : Promise.resolve();
     try {
-      await send("Browser.close");
+      await Promise.race([
+        send("Browser.close").catch(() => {}),
+        new Promise((resolve) => setTimeout(resolve, 600)),
+      ]);
     } catch {}
+    rejectAllPending("CDP session closing");
     try {
       ws.close();
     } catch {}
@@ -367,6 +401,9 @@ async function createCdpSession({ chromePath, fileUrl, initJs, consoleErrors }) 
       if (proc.exitCode === null) proc.kill("SIGTERM");
     } catch {}
     await exitPromise;
+    try {
+      if (proc.exitCode === null) proc.kill("SIGKILL");
+    } catch {}
     try {
       fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     } catch {}

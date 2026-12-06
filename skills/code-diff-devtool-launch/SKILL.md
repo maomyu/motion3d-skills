@@ -154,3 +154,4 @@ Inspect `out/qa_code_diff.png` before delivering the final MP4:
 - [ ] **Scannable Unified Diff**: Added (`+`) and removed (`-`) lines are legible at `>= 19px` with aligned monospace line numbers and restrained contrast.
 - [ ] **Locked Proof-Card Anchor**: Cards 01, 02, and 03 share the exact same center coordinate with zero vertical/horizontal drift.
 - [ ] **Zero Console Errors or Neon Clutter**: Clean studio surface, no glowing neon borders, no truncated text, zero console errors in headless render mode.
+- [ ] **Safe Customization Discipline (Important for Text-Only Agents)**: Prefer customizing via `--config brand.json` before rewriting `starter-template.html` from scratch; if you add extra DOM lines or QA labels, keep `>= 12px` spacing from primary buttons and never stamp badges over HUD corners. Generate `--qa-sheet` first (~3–5s) before exporting full 1080p MP4.

@@ -144,3 +144,4 @@ Inspect `out/qa_vertical_velocity.png` before publishing:
 - [ ] **Zero Crop During Macro Push-In**: At `1.38x` zoom in Shot 2, the typed handle and primary button stay cleanly readable inside the frame.
 - [ ] **Exact Nav Axis Alignment**: Once Shot 4 settles, all 5 labels share an exact left vertical edge with balanced pill padding.
 - [ ] **Deterministic Clean Output**: Interactive scrubber UI is hidden automatically in headless mode, zero console errors, pixel-identical re-renders.
+- [ ] **Safe Customization Discipline (Important for Text-Only Agents)**: Prefer customizing via `--config app-config.json` before rewriting `starter-template.html` from scratch; if you add extra DOM lines or QA labels, keep `>= 12px` spacing from primary buttons and never stamp badges over HUD corners. Generate `--qa-sheet` first (~3–5s) before exporting full 360-frame 1080×1920 MP4.
