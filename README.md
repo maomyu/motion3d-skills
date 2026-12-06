@@ -2,19 +2,37 @@
 
 # Motion3D Skills (`motion3d-skills`)
 
-**Self-contained MIT Agent Skills (`< 400 KB`) for Three.js / WebGL2 3D websites and deterministic HTML-to-MP4 launch videos—plus a Taxonomy v2 router to 46 free MIT assets, 2 free browser 3D tools & all 382 live studio blueprints via [`motion3d-mcp@1.2.0`](https://github.com/maomyu/motion3d-mcp).**
+**Self-contained MIT Agent Skills (`< 500 KB`) for Three.js / WebGL2 3D websites and deterministic HTML-to-MP4 launch videos (`window.__KINO_RENDER__.seek(t)` + FFmpeg)—with zero-install Remote MCP (`https://mcp.motion3d.dev/mcp`), `CLAUDE.md` / `AGENTS.md`, instant `npm run dev` local preview, and live access to 46 free MIT assets, 2 free browser 3D tools & all 382 studio blueprints via [`motion3d-mcp@1.3.0`](https://github.com/maomyu/motion3d-mcp).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+[![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0ea5e9.svg)](https://mcp.motion3d.dev/)
 [![Offline Ready](https://img.shields.io/badge/Offline_Starters-4_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo)
 [![Free Commercial Assets](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.free_total&suffix=%20Live&label=Free%20MIT%20Assets&color=16a34a)](#free-3d--webgl-starter-pack-9-mit-works)
 [![Live MCP Catalog](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.all_total&suffix=%20Assets&label=Live%20MCP%20Catalog&color=7c3aed)](https://motion3d.dev/)
 [![Road to 50+50](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.free_total&suffix=%2F100%20Unlocked&label=Road%20to%2050%2B50&color=ea580c)](#road-to-5050-community-unlock-tracker)
 
-Built for **Claude Code · Cursor · OpenAI Codex · Antigravity · OpenClaw · Windsurf · Cline**
+Built for **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · OpenClaw · Windsurf · Cline**
 
-[3D Websites](https://motion3d.dev/templates/) · [Sections](https://motion3d.dev/sections/) · [Components](https://motion3d.dev/components/) · [Shaders & 3D](https://motion3d.dev/scenes-shaders/) · [Video Skills](https://motion3d.dev/skills/) · [Browser Tools](https://motion3d.dev/tools/) · [Official MCP](https://github.com/maomyu/motion3d-mcp) · [中文速览](#中文速览)
+[Watch 1080p 60fps Film (With Sound)](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [Remote MCP](https://mcp.motion3d.dev/) · [3D Websites](https://motion3d.dev/templates/) · [Shaders & 3D](https://motion3d.dev/scenes-shaders/) · [Video Skills](https://motion3d.dev/skills/) · [Browser Tools](https://motion3d.dev/tools/) · [中文速览](#中文速览)
 
 </div>
+
+---
+
+## Watch the 20s 1080p 60fps Launch Film (With Sound) — Judge Before Installing
+
+Rendered 100% deterministically with Motion3D's frame-exact HTML + FFmpeg pipeline (`1920×1080 @ 60fps`, studio music + frame-locked tactile foley SFX, `-14.2 LUFS` broadcast loudness):
+
+<p align="center">
+  <a href="https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4">
+    <img src="assets/launch-film-poster.jpg" width="840" alt="Motion3D Skills 20-second 1080p 60fps Launch Film with Sound — Click to watch or download MP4" />
+  </a><br />
+  <sub>
+    ▶ <a href="https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4"><b>Download / Watch Full 20s 1080p 60fps MP4 with Audio (13 MB · GitHub Release v2.1.0)</b></a> ·
+    Includes <a href="CLAUDE.md"><code>CLAUDE.md</code></a> &amp; <a href="AGENTS.md"><code>AGENTS.md</code></a> ·
+    Zero-dependency <a href="#instant-local-preview-zero-npm-install"><code>npm run dev</code></a> starter gallery
+  </sub>
+</p>
 
 ---
 
@@ -55,19 +73,34 @@ Built for **Claude Code · Cursor · OpenAI Codex · Antigravity · OpenClaw · 
 
 ---
 
-## 2-Command Quickstart
+## Quickstart (3 Ways to Connect)
 
 ```bash
-# 1. Install all 4 self-contained skills (Taxonomy v2 Router + 2 Video Skills + 1 WebGL2 Shader)
+# Option A — Install all 4 self-contained MIT skills into Claude Code / Cursor / Codex
 npx skills add maomyu/motion3d-skills
 
-# Or install any single self-contained skill directly (100% offline-ready):
+# Or install any single skill offline:
 npx skills add maomyu/motion3d-skills --skill code-diff-devtool-launch
 npx skills add maomyu/motion3d-skills --skill vertical-velocity-sting
 npx skills add maomyu/motion3d-skills --skill dither-tide-shader
 
-# 2. (Optional) Connect official Motion3D MCP Server (motion3d-mcp@1.2.0) — zero API key for all 46 free MIT assets
+# Option B — Zero-install Remote Streamable HTTP MCP (ChatGPT, Claude Code, Cursor, Codex)
+# No Node package or API key required for all 46 permanently free MIT assets:
+claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
+
+# Option C — Local stdio MCP (auto-extracts ZIPs straight into your project folder)
 claude mcp add motion3d -- npx -y motion3d-mcp
+```
+
+### Instant Local Preview (Zero `npm install`)
+
+Inspect all bundled WebGL2 & deterministic HTML-to-MP4 starters locally in under 1 second (Node 18+, zero dependencies):
+
+```bash
+git clone https://github.com/maomyu/motion3d-skills.git
+cd motion3d-skills
+npm run dev
+# Opens http://127.0.0.1:3000 -> /dither-tide/ · /code-diff-launch/ · /vertical-velocity/
 ```
 
 **Zero-MCP Alternative for All 9 Free 3D/WebGL Blocks (Shadcn CLI — React/Next.js + Static):**
@@ -77,6 +110,36 @@ claude mcp add motion3d -- npx -y motion3d-mcp
 # plus standalone static source in public/motion3d/<slug>/ (native WebGL2 <canvas> for dither-tide)
 npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
 ```
+
+---
+
+## Deterministic `seek(t)` HTML-to-MP4 Render Engine (After Effects Alternative)
+
+Unlike flaky real-time browser screen recorders that drop frames on busy CPUs, every Motion3D Video Skill implements a pure deterministic clock contract on `window.__KINO_RENDER__.seek(t)`:
+
+```js
+window.__KINO_RENDER__ = {
+  width: 1920,
+  height: 1080,
+  fps: 60,
+  duration: 20.0,
+  seek(t) { /* pure frame-exact draw for timestamp t in seconds */ }
+};
+```
+
+- **Zero-Python Node 22+ Renderer (`scripts/render_video.mjs`)**: Connects directly to your local Chrome/Chromium/Edge via native WebSocket Chrome DevTools Protocol (CDP) and pipes lossless PNG frames straight into FFmpeg — **zero `npm install`, zero Python, `$0/render`**. (A Python Playwright fallback `scripts/render_video.py` is also bundled in every video skill.)
+- **3-Second Visual QA Contact Sheet**: Inspect a 3×2 storyboard sheet before exporting full 1080p MP4:
+  ```bash
+  node skills/code-diff-devtool-launch/scripts/render_video.mjs \
+    skills/code-diff-devtool-launch/references/starter-template.html \
+    --config brand.json --qa-sheet out/qa.png
+  ```
+- **Reproducible 1080p MP4 Export**: Commit your `brand.json`, HTML template, fonts, and audio to Git for frame-reproducible product launches:
+  ```bash
+  node skills/code-diff-devtool-launch/scripts/render_video.mjs \
+    skills/code-diff-devtool-launch/references/starter-template.html \
+    --config brand.json --out out/launch-1080p.mp4
+  ```
 
 *(Using Cursor, Codex, DeepSeek Cherry Studio, Windsurf, Antigravity, or Cline? Grab the 5-line config at [motion3d.dev/mcp](https://motion3d.dev/mcp/).)*
 
@@ -202,22 +265,25 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
 
 ---
 
-## License
+## License & Commercial Client Handoff
 
-- **This Repository & All 40 Free Starter Assets**: **[MIT License](LICENSE)** — free for personal and commercial client projects, no attribution wall, no trial expiration.
-- **Full Pro Catalog (86 3D Works & 296 Visual Video Skills)**: Governed by the [Motion3D Commercial License](https://motion3d.dev/licensing/).
+| Tier | License | Edit & Self-Host | Paid Client Repo Handoff | Resell Raw Templates |
+|---|---|---|---|---|
+| **This Repo & All 46 Free Starter Assets** (9 3D/WebGL + 37 Video Skills) | **[MIT License](LICENSE)** | Yes (unlimited) | Yes (zero attribution) | Permitted under MIT notices |
+| **Full Pro Catalog** (86 3D Works & 296 Video Skills) | **[Motion3D Commercial License](https://motion3d.dev/licensing/)** | Yes (unlimited) | Yes (finished client sites & MP4s, zero attribution) | No (cannot redistribute raw ZIPs / prompt packs) |
 
 ---
 
 ## 中文速览
 
-**`motion3d-skills`** 是 [Motion3D](https://motion3d.dev/zh/) 开源的轻量级 AI Agent 技能包（`< 400 KB`），已全面升级至 **Taxonomy v2（5 + 1 支柱架构）**，适配 **Claude Code、Cursor、Codex、Antigravity、OpenClaw** 等主流编程智能体：
+**`motion3d-skills`** 是 [Motion3D](https://motion3d.dev/zh/) 开源的轻量级 AI Agent 技能包（`< 500 KB`），内置 [`CLAUDE.md`](CLAUDE.md)、[`AGENTS.md`](AGENTS.md)、免依赖本地预览（`git clone && npm run dev`）及 20 秒 1080p 60fps 带配乐成品示范片，全面适配 **Claude Code、Cursor、ChatGPT、Codex、Antigravity、OpenClaw**：
 
-- **4 套完全独立离线可跑的 MIT 技能**：支持整包安装或 `--skill <名称>` 单装，两套视频起步 Skill（`code-diff-devtool-launch`、`vertical-velocity-sting`）均内置完整 `starter-template.html` 与 `render_video.py`，`dither-tide-shader` 内置完整 8 文件 WebGL2 源码，零跨目录断链。
-- **5 + 1 清晰支柱与正交检索**：覆盖 **3D 整站（26）** · **首屏与区块（27）** · **交互组件（15）** · **场景与着色器（18）** · **视频 Skills（296：商业营销 161 + 内容与镜头 84）** · **在线 3D 工具（2 款免费免登录浏览器工具）**，配套 8 个纯业务行业、6 项正交能力与 3 级标准化难度（`beginner` / `intermediate` / `advanced`）。
-- **两行命令完成部署**：
+- **零安装远程 MCP（推荐）**：直接接入 **`https://mcp.motion3d.dev/mcp`**（Streamable HTTP，ChatGPT / Claude Code / Cursor 均可免安装直连，46 套 MIT 免费资产零 Key 可用）；本地自动解压仍支持 `claude mcp add motion3d -- npx -y motion3d-mcp`（`motion3d-mcp@1.3.0`）。
+- **确定性 `seek(t)` 帧级视频渲染**：内置零 Python 依赖的 `render_video.mjs`（Node 22+ 原生 Chrome CDP + FFmpeg）与 Python Playwright 备选脚本，支持 `--qa-sheet` 3 秒预览分镜图后零成本本地渲染 1080p MP4。
+- **5 + 1 清晰支柱与正交检索**：覆盖 **3D 整站（26）** · **首屏与区块（27）** · **交互组件（15）** · **场景与着色器（18）** · **视频 Skills（296：商业营销 195 + 内容与镜头 101）** · **在线 3D 工具（2 款免费免登录浏览器工具）**。
+- **一行安装或本地运行**：
   ```bash
   npx skills add maomyu/motion3d-skills
-  claude mcp add motion3d -- npx -y motion3d-mcp
+  claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
   ```
-- **免费优先 + 全库 382 套实时检索**：先匹配本地 **46 套永久免费 MIT 商用资产**（9 套 3D/WebGL 源码 + 31 套 HTML-to-MP4 视频技能，技能免费率 12.50%，零 Key 匿名安装），需要更复杂整站或定制发布片时自动经 `motion3d-mcp@1.2.0` 按 `pillar` / `category` / `industry` / `capability` / `skill_group` 精准检索全库 382 套实时作品。
+- **免费优先 + 全库 382 套实时检索**：本地直接提供 **46 套永久免费 MIT 商用资产**（9 套 3D/WebGL 源码 + 37 套 HTML-to-MP4 视频技能，免费率 12.50%，支持付费客户项目交付且免署名），需要更多整站或定制发布片时经 Remote MCP / `motion3d-mcp@1.3.0` 实时检索全库 382 套作品。
