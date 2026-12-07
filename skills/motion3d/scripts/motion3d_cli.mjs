@@ -55,7 +55,7 @@ async function fetchSafe(initialUrl, extraHeaders = {}) {
     }
     currentUrl = parsed.toString();
     const headers = {
-      "User-Agent": "motion3d-skills-cli/2.2.0 (+https://motion3d.dev)",
+      "User-Agent": "motion3d-skills-cli/2.3.0 (+https://motion3d.dev)",
       "X-Motion3D-Client": "skills-cli",
       Accept: "application/json",
       ...extraHeaders,
@@ -89,7 +89,7 @@ async function requestJson(routePath) {
   return data;
 }
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@1.3.0) ---------- */
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@1.3.1) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",

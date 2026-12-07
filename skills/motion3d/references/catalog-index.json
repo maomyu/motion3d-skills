@@ -1,10 +1,10 @@
 {
   "schema_version": "2.0.0",
   "taxonomy_version": "2.0.0",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "source": "https://motion3d.dev/",
   "mcp_server": "npx -y motion3d-mcp",
-  "roadmap_milestone": "v2.3 Stage 2 (48 Free MIT: 9 3D Works + 39 Video Skills + 4 Free MIT Design Skills + 3 Free Browser Tools — Road to 50+50)",
+  "roadmap_milestone": "v2.3 Stage 2 (49 Free MIT: 9 3D Works + 40 Video Skills + 4 Free MIT Design Skills + 3 Free Browser Tools — Road to 50+50)",
   "live_catalog_counts": {
     "works_total": 91,
     "works_free": 9,

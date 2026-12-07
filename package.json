@@ -1,6 +1,6 @@
 {
   "name": "motion3d-skills",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
   "description": "Self-contained MIT Agent Skills for Three.js/WebGL2 3D websites and deterministic HTML-to-MP4 launch videos (Playwright/CDP seek(t) + FFmpeg) with zero-install local preview.",

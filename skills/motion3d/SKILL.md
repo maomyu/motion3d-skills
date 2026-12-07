@@ -1,6 +1,6 @@
 ---
 name: motion3d
-description: "Master router for Motion3D Taxonomy v2: dispatches 49 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 4 MIT design/3D craft skills & 3 free browser 3D tools, and queries all 395 live assets via motion3d-mcp@1.3.0. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
+description: "Master router for Motion3D Taxonomy v2: dispatches 49 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 4 MIT design/3D craft skills & 3 free browser 3D tools, and queries all 395 live assets via motion3d-mcp@1.3.1. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
 license: MIT
 metadata:
   author: Motion3D
@@ -13,8 +13,8 @@ metadata:
 # Motion3D — Master 3D Web & Visual Video Router (Taxonomy v2)
 
 > **Self-Contained Router (`49` Free MIT Assets + `4` Free MIT Design Skills + `3` Free Browser Tools · `395` Live Catalog via MCP)**
-> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **49 permanently free MIT commercial assets** (`9` 3D works + `40` Visual Video Skills, `13.16%` free ratio on video skills), **4 free MIT Design & 3D Craft Skills** (`extract-design-md`, `threejs-60fps-craft`, `web-taste-100-audit`, `image-to-3d-hero`), and **3 zero-login browser 3D tools**, then querying all **395 verified live assets** (`91` 3D works + `304` Video Skills) via `motion3d-mcp@1.3.0`.
-> *中文触发提示：3D 网站模板 / 3D 首屏 / 交互组件 / WebGL2 着色器、HTML-to-MP4 产品发布片、MIT 设计工艺 Skills 与在线 3D 工具总调度（优先匹配 49 套永久免费 MIT 资产 + 4 套设计 Skills，按需经 `motion3d-mcp@1.3.0` 检索 395 套全库）。*
+> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **49 permanently free MIT commercial assets** (`9` 3D works + `40` Visual Video Skills, `13.16%` free ratio on video skills), **4 free MIT Design & 3D Craft Skills** (`extract-design-md`, `threejs-60fps-craft`, `web-taste-100-audit`, `image-to-3d-hero`), and **3 zero-login browser 3D tools**, then querying all **395 verified live assets** (`91` 3D works + `304` Video Skills) via `motion3d-mcp@1.3.1`.
+> *中文触发提示：3D 网站模板 / 3D 首屏 / 交互组件 / WebGL2 着色器、HTML-to-MP4 产品发布片、MIT 设计工艺 Skills 与在线 3D 工具总调度（优先匹配 49 套永久免费 MIT 资产 + 4 套设计 Skills，按需经 `motion3d-mcp@1.3.1` 检索 395 套全库）。*
 
 ---
 
@@ -101,7 +101,7 @@ Seven self-contained MIT skills ship alongside this router in `maomyu/motion3d-s
 If the user's request matches one of these seven, invoke or follow that sibling skill immediately—zero network calls or MCP setup required.
 
 ### Path 3B — Install Any of the 49 Free Assets via Anonymous MCP or Zero-MCP CLI (Zero API Key)
-For all **9 Free 3D Works** and **40 Free Video Skills**, both `motion3d-mcp@1.3.0` and the bundled zero-dependency CLI work **100% anonymously with zero API key**:
+For all **9 Free 3D Works** and **40 Free Video Skills**, both `motion3d-mcp@1.3.1` and the bundled zero-dependency CLI work **100% anonymously with zero API key**:
 1. **If `motion3d-mcp` is connected (Claude Code / Cursor / Codex / Antigravity / Cline)**:
    Call `install_motion3d_asset(slug="<slug>", type="work" | "skill", overwrite=true)` (or pass a custom `target_dir`).
    - Video Skills unpack cleanly into `.agents/skills/<slug>/` with `SKILL.md`, `references/shot-grammar.md`, `references/design-tokens.json`, `references/starter-template.html`, `scripts/render_video.py` (+ `render_video.mjs` on newly synced bundles), and MIT `LICENSE`.
@@ -145,7 +145,7 @@ When the 49 free assets do not satisfy the user's specific format, industry, or 
 - a standalone 3D world or live-controller GLSL shader (`pillar="scenes-shaders"`),
 - a specialized commercial launch trailer or editorial motion explainer from the 304 live Video Skills catalog (`pillar="video-skills"`),
 
-query the live Motion3D catalog dynamically via `motion3d-mcp@1.3.0` using **Taxonomy v2 parameters**:
+query the live Motion3D catalog dynamically via `motion3d-mcp@1.3.1` using **Taxonomy v2 parameters**:
 
 1. **Search Live Catalog**:
    - **Track A (3D Works — 91 live)**:

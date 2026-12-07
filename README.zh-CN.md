@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0ea5e9.svg)](https://mcp.motion3d.dev/)
 [![Free MIT Assets](https://img.shields.io/badge/Free_MIT-49_套永久免费-16a34a)](#免费与付费透明清单全库-395-套实时资产)
-[![Live Catalog](https://img.shields.io/badge/Live_Catalog-394_套实时资产-7c3aed)](https://motion3d.dev/zh/)
+[![Live Catalog](https://img.shields.io/badge/Live_Catalog-395_套实时资产-7c3aed)](https://motion3d.dev/zh/)
 
 [观看 20 秒 1080p 60fps 示范片（带配乐）](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [中文官网](https://motion3d.dev/zh/) · [49 套免费画廊](https://motion3d.dev/zh/free/) · [304 套视频技能](https://motion3d.dev/zh/skills/) · [4 套免费设计 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [3 款免费在线 3D 工具](https://motion3d.dev/zh/tools/)
 
@@ -152,7 +152,7 @@ node skills/code-diff-devtool-launch/scripts/render_video.mjs skills/code-diff-d
 | **视频技能** (`video-skills`) | **40 套免费** *(13.16%)* | **304** | **商业营销 203**（发布片 61 / UI 演示 61 / 品牌片头 38 / 竖屏短视频 43）<br>**内容与镜头 101**（科普解说 46 / 动效艺术 37 / 镜头包 18） | [视频技能库](https://motion3d.dev/zh/skills/) |
 | **在线工具 & MIT 设计 Skills** (`assets-tools`) | **3 款工具 + 4 套设计 Skills 全免费** | **7** | WebGL 首屏 / 3D 展台 / VFX 序列帧生成器 + `extract-design-md` / `threejs-60fps-craft` / `web-taste-100-audit` / `image-to-3d-hero` | [在线工具](https://motion3d.dev/zh/tools/) · [设计 Skills](https://motion3d.dev/zh/assets/agent-skills/) |
 
-**总计**：**49 套永久免费 MIT 商用资产**（9 套 3D 网页 + 40 套视频技能）+ **4 套免费 MIT 设计/3D 工艺 Skills** + **3 款免费在线 3D 工具**，实时目录共 **395 套资产**（基于 [`motion3d-mcp@1.3.0`](https://github.com/maomyu/motion3d-mcp)）。
+**总计**：**49 套永久免费 MIT 商用资产**（9 套 3D 网页 + 40 套视频技能）+ **4 套免费 MIT 设计/3D 工艺 Skills** + **3 款免费在线 3D 工具**，实时目录共 **395 套资产**（基于 [`motion3d-mcp@1.3.1`](https://github.com/maomyu/motion3d-mcp)）。
 
 ---
 

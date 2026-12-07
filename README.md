@@ -205,13 +205,13 @@ Transparent breakdown so you always know what is free with zero login vs what re
 | **Video Skills** (`video-skills`) | **40** *(13.16%)* | **304** | **`commercial` (203)**: `launch-film` (61), `ui-demo` (61), `brand-ident` (38), `social-short` (43)<br>**`editorial-craft` (101)**: `explainer` (46), `motion-craft` (37), `shot-pack` (18) | [motion3d.dev/skills](https://motion3d.dev/skills/) |
 | **Browser Tools & MIT Design Skills** (`assets-tools`) | **3 Tools + 4 Skills** *(100% Free)* | **7** | [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook Generator](https://motion3d.dev/tools/vfx-flipbook-generator/) + 4 Free MIT Design & 3D Craft Skills | [motion3d.dev/tools](https://motion3d.dev/tools/) · [Agent Skills](https://motion3d.dev/assets/agent-skills/) |
 
-**Totals:** **49 permanently free MIT commercial assets** (`9` 3D web works + `40` Video Skills) + **4 free MIT design & 3D craft skills** + **3 free browser 3D tools** out of **395 verified live assets** (`91` 3D works + `304` Video Skills) powered by [`motion3d-mcp@1.3.0`](https://github.com/maomyu/motion3d-mcp).
+**Totals:** **49 permanently free MIT commercial assets** (`9` 3D web works + `40` Video Skills) + **4 free MIT design & 3D craft skills** + **3 free browser 3D tools** out of **395 verified live assets** (`91` 3D works + `304` Video Skills) powered by [`motion3d-mcp@1.3.1`](https://github.com/maomyu/motion3d-mcp).
 
 ---
 
 ## Free 3D & WebGL Starter Pack (9 MIT Works)
 
-All **9 permanently free 3D/WebGL works** run live at 60fps in your browser and install anonymously via **Shadcn CLI**, **`motion3d-mcp@1.3.0`**, or **`motion3d_cli.mjs`**:
+All **9 permanently free 3D/WebGL works** run live at 60fps in your browser and install anonymously via **Shadcn CLI**, **`motion3d-mcp@1.3.1`**, or **`motion3d_cli.mjs`**:
 
 | Preview | Asset & Stack | Pillar / Subcategory | Live Demo & 1-Line Install |
 |---|---|---|---|
@@ -314,7 +314,7 @@ window.__KINO_RENDER__ = {
 
 `scripts/render_video.mjs` drives headless Chrome/Chromium/Edge directly via built-in Chrome DevTools Protocol (CDP) using native Node 22+ WebSockets (`optimizeForSpeed: true` lossless PNG capture + safe `Browser.close` timeout guard) and pipes frames straight into FFmpeg.
 
-### Orthogonal Facets & `motion3d-mcp@1.3.0` Search Parameters
+### Orthogonal Facets & `motion3d-mcp@1.3.1` Search Parameters
 - **8 Business Industries (`industry`)**: `ai-tech` (17) · `saas-fintech` (9) · `ecommerce-dtc` (6) · `luxury-fashion` (9) · `studio-portfolio` (13) · `architecture-travel` (13) · `automotive-hardware` (10) · `culture-food-media` (14).
 - **6 Capabilities (`capability`)**: `3d-object` (51) · `scroll-choreography` (26) · `cursor-physics` (74) · `configurator-cart` (13) · `live-controller` (18) · `audio-reactive` (23).
 - **3-Tier Difficulty (`difficulty`)**: `beginner` · `intermediate` · `advanced`.
@@ -334,8 +334,8 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
        ▼
 [Step 2] Match local catalog-index.json (49 Free MIT + 4 Design Skills + 3 Free Tools)
        ├──► Match in 7 Bundled Skills?   ──► Run immediately 100% offline
-       ├──► Match in 49 Free MIT Assets? ──► Anonymous motion3d-mcp@1.3.0 / motion3d_cli.mjs / Shadcn CLI
-       └──► Need deeper Pro catalog?     ──► Query all 395 live assets via motion3d-mcp@1.3.0
+       ├──► Match in 49 Free MIT Assets? ──► Anonymous motion3d-mcp@1.3.1 / motion3d_cli.mjs / Shadcn CLI
+       └──► Need deeper Pro catalog?     ──► Query all 395 live assets via motion3d-mcp@1.3.1
 ```
 </details>
 
