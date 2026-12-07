@@ -8,12 +8,12 @@
   "live_catalog_counts": {
     "works_total": 91,
     "works_free": 9,
-    "skills_total": 303,
+    "skills_total": 304,
     "skills_free": 39,
-    "skills_pro": 264,
+    "skills_pro": 265,
     "tools_total": 3,
     "agent_skills_total": 4,
-    "all_total": 394,
+    "all_total": 395,
     "all_free": 48
   },
   "pillars": [
@@ -193,13 +193,13 @@
       "route": "/skills/",
       "url": "https://motion3d.dev/skills/",
       "item_type": "skill",
-      "total": 303,
+      "total": 304,
       "groups": [
         {
           "key": "commercial",
           "en": "Commercial & Launch",
           "zh": "商业营销组",
-          "total": 195,
+          "total": 203,
           "categories": [
             "launch-film",
             "ui-demo",
@@ -245,7 +245,7 @@
           "route": "/skills/brand-ident/",
           "url": "https://motion3d.dev/skills/brand-ident/",
           "group": "commercial",
-          "total": 37
+          "total": 38
         },
         {
           "key": "social-short",
@@ -473,7 +473,7 @@
     }
   ],
   "skill_groups": {
-    "commercial": 202,
+    "commercial": 203,
     "editorial-craft": 101
   },
   "skill_categories": [

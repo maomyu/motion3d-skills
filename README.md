@@ -9,13 +9,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0ea5e9.svg)](https://mcp.motion3d.dev/)
 [![Offline Ready](https://img.shields.io/badge/Offline_Skills-8_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo)
-[![Free Commercial Assets](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.free_total&suffix=%20Live&label=Free%20MIT%20Assets&color=16a34a)](#whats-free-mit-vs-full-catalog-394-live-assets)
+[![Free Commercial Assets](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.free_total&suffix=%20Live&label=Free%20MIT%20Assets&color=16a34a)](#whats-free-mit-vs-full-catalog-395-live-assets)
 [![Live MCP Catalog](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.all_total&suffix=%20Assets&label=Live%20MCP%20Catalog&color=7c3aed)](https://motion3d.dev/)
 [![Road to 50+50](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmotion3d.dev%2Fstats.json&query=%24.free_total&suffix=%2F100%20Unlocked&label=Road%20to%2050%2B50&color=ea580c)](#road-to-5050-community-unlock-tracker)
 
 Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · DeepSeek (Cherry Studio / Harness) · Trae · Windsurf · Cline**
 
-[Watch 20s 1080p 60fps Film](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [简体中文新手指南](README.zh-CN.md) · [Free MIT Gallery](https://motion3d.dev/free/) · [303 Video Skills](https://motion3d.dev/skills/) · [4 MIT Design Skills](https://motion3d.dev/assets/agent-skills/) · [3 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP Setup](https://motion3d.dev/mcp/)
+[Watch 20s 1080p 60fps Film](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [简体中文新手指南](README.zh-CN.md) · [Free MIT Gallery](https://motion3d.dev/free/) · [304 Video Skills](https://motion3d.dev/skills/) · [4 MIT Design Skills](https://motion3d.dev/assets/agent-skills/) · [3 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP Setup](https://motion3d.dev/mcp/)
 
 </div>
 
@@ -66,7 +66,7 @@ Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · 
         <img src="https://motion3d.dev/media/stratum-echo/cover.webp" width="220" alt="Stratum Echo — Free Three.js Bathymetric 3D Hero" />
       </a><br />
       <b>motion3d (Router)</b><br />
-      <sub>48 Free MIT + 4 Craft Skills + 394 Live</sub>
+      <sub>48 Free MIT + 4 Craft Skills + 395 Live</sub>
     </td>
   </tr>
 </table>
@@ -108,7 +108,7 @@ Using **Cursor, Cherry Studio (DeepSeek), Trae, Windsurf, or Antigravity**? Open
 ```
 
 <details>
-<summary>🔓 Have a Motion3D Pro / Lifetime account and want to unlock all 394 assets? Click to add your API key</summary>
+<summary>🔓 Have a Motion3D Pro / Lifetime account and want to unlock all 395 assets? Click to add your API key</summary>
 
 1. Sign in at [motion3d.dev](https://motion3d.dev) → Account avatar → **API Token (MCP / CLI)** → **Generate API Token**.
 2. Add `"env": { "MOTION3D_API_KEY": "m3d_your_token_here" }` inside the `"motion3d"` block above, or run:
@@ -192,7 +192,7 @@ npx shadcn@latest add https://motion3d.dev/r/dither-tide.json
 
 ---
 
-## What's Free (MIT) vs Full Catalog (394 Live Assets)
+## What's Free (MIT) vs Full Catalog (395 Live Assets)
 
 Transparent breakdown so you always know what is free with zero login vs what requires a Pro token:
 
@@ -202,10 +202,10 @@ Transparent breakdown so you always know what is free with zero login vs what re
 | **Sections** (`sections`) | **1** | **29** | `hero-section` (16) · `scroll-section` (4) · `product-stage` (7) · `interactive-footer` (2) | [motion3d.dev/sections](https://motion3d.dev/sections/) |
 | **Components** (`components`) | **3** | **15** | `3d-ui` (4) · `micro-interaction` (3) · `navigation-layout` (2) · `data-hud` (6) | [motion3d.dev/components](https://motion3d.dev/components/) |
 | **Shaders & 3D** (`scenes-shaders`) | **5** | **20** | `3d-scene` (7) · `webgl-shader` (8) · `ambient-background` (5) | [motion3d.dev/scenes-shaders](https://motion3d.dev/scenes-shaders/) |
-| **Video Skills** (`video-skills`) | **39** *(12.87%)* | **303** | **`commercial` (202)**: `launch-film` (61), `ui-demo` (61), `brand-ident` (37), `social-short` (43)<br>**`editorial-craft` (101)**: `explainer` (46), `motion-craft` (37), `shot-pack` (18) | [motion3d.dev/skills](https://motion3d.dev/skills/) |
+| **Video Skills** (`video-skills`) | **39** *(12.83%)* | **304** | **`commercial` (203)**: `launch-film` (61), `ui-demo` (61), `brand-ident` (38), `social-short` (43)<br>**`editorial-craft` (101)**: `explainer` (46), `motion-craft` (37), `shot-pack` (18) | [motion3d.dev/skills](https://motion3d.dev/skills/) |
 | **Browser Tools & MIT Design Skills** (`assets-tools`) | **3 Tools + 4 Skills** *(100% Free)* | **7** | [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook Generator](https://motion3d.dev/tools/vfx-flipbook-generator/) + 4 Free MIT Design & 3D Craft Skills | [motion3d.dev/tools](https://motion3d.dev/tools/) · [Agent Skills](https://motion3d.dev/assets/agent-skills/) |
 
-**Totals:** **48 permanently free MIT commercial assets** (`9` 3D web works + `39` Video Skills) + **4 free MIT design & 3D craft skills** + **3 free browser 3D tools** out of **394 verified live assets** (`91` 3D works + `303` Video Skills) powered by [`motion3d-mcp@1.3.0`](https://github.com/maomyu/motion3d-mcp).
+**Totals:** **48 permanently free MIT commercial assets** (`9` 3D web works + `39` Video Skills) + **4 free MIT design & 3D craft skills** + **3 free browser 3D tools** out of **395 verified live assets** (`91` 3D works + `304` Video Skills) powered by [`motion3d-mcp@1.3.0`](https://github.com/maomyu/motion3d-mcp).
 
 ---
 
@@ -284,7 +284,7 @@ Every skill directory is **100% self-contained** (including its own MIT `LICENSE
 
 | Skill Directory | Role | Format / Placement | Offline Ready? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill** + 48-asset index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + zero-MCP CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes all `5+1` Pillars across 48 Free MIT + 4 Design Skills + 3 Browser Tools + 394 live assets | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router Skill** + 48-asset index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + zero-MCP CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes all `5+1` Pillars across 48 Free MIT + 4 Design Skills + 3 Browser Tools + 395 live assets | Yes |
 | [`skills/code-diff-devtool-launch`](skills/code-diff-devtool-launch/SKILL.md) | **Starter #1** — Developer-tool & CLI launch film | `video-skills` / `commercial` / `ui-demo` · `16:9` · `20s` | Yes |
 | [`skills/vertical-velocity-sting`](skills/vertical-velocity-sting/SKILL.md) | **Starter #2** — Vertical UI motion sting for Reels/Shorts/TikTok | `video-skills` / `commercial` / `social-short` · `9:16` · `12s` | Yes |
 | [`skills/dither-tide-shader`](skills/dither-tide-shader/SKILL.md) | **Starter #3** — 4-color 4×4 Bayer ordered-dither fluid shader | `scenes-shaders` / `webgl-shader` · `WebGL2` · `60fps` · React (`DitherTideCanvas.tsx`) + Vanilla | Yes |
@@ -334,7 +334,7 @@ User Prompt ("Build a 3D shader hero" / "Render a 9:16 launch sting")
 [Step 2] Match local catalog-index.json (48 Free MIT + 4 Design Skills + 3 Free Tools)
        ├──► Match in 7 Bundled Skills?   ──► Run immediately 100% offline
        ├──► Match in 48 Free MIT Assets? ──► Anonymous motion3d-mcp@1.3.0 / motion3d_cli.mjs / Shadcn CLI
-       └──► Need deeper Pro catalog?     ──► Query all 394 live assets via motion3d-mcp@1.3.0
+       └──► Need deeper Pro catalog?     ──► Query all 395 live assets via motion3d-mcp@1.3.0
 ```
 </details>
 
@@ -346,12 +346,12 @@ Every GitHub Star unlocks more permanently free MIT commercial 3D works and Visu
 
 ```text
 Progress: [██████████░░░░░░░░░░] 48 / 100 Free MIT Assets Unlocked (48%)
-          └─ Live Now: 9 Free 3D Works + 39 Free Video Skills (12.2% of 394 verified assets · 12.87% of 303 skills) + 4 MIT Design Skills + 3 Free Browser Tools
+          └─ Live Now: 9 Free 3D Works + 39 Free Video Skills (12.2% of 395 verified assets · 12.83% of 304 skills) + 4 MIT Design Skills + 3 Free Browser Tools
 ```
 
 | Milestone | Target | Free 3D Works | Free Video Skills | Total Free (MIT) | Status |
 |---|---|---:|---:|---:|---|
-| **Stage 2 (Live Now)** | Current Baseline (`91 + 303 = 394` live + `3` tools + `4` craft skills) | **9** | **39** | **48** | **Live** |
+| **Stage 2 (Live Now)** | Current Baseline (`91 + 304 = 395` live + `3` tools + `4` craft skills) | **9** | **39** | **48** | **Live** |
 | **Milestone 1** | `300 ★` & `120 + 320` catalog | **15** | **39** | **54** | Upcoming |
 | **Milestone 2** | `1,000 ★` & `200 + 320` catalog | **25** | **45** | **70** | Planned |
 | **Milestone 3** | `2,500 ★` & `350 + 350` catalog | **50** | **50** | **100** | Goal |
@@ -365,4 +365,4 @@ Vote on which works and skills unlock next in the [Road to 50+50 Unlock Vote](ht
 | Tier | License | Edit & Self-Host | Paid Client Repo Handoff | Resell Raw Templates |
 |---|---|---|---|---|
 | **This Repo & All 48 Free Starter Assets + 4 Craft Skills** (9 3D/WebGL + 39 Video Skills + 4 Design Skills) | **[MIT License](LICENSE)** | Yes (unlimited) | Yes (zero attribution) | Permitted under MIT notices |
-| **Full Pro Catalog** (91 3D Works & 303 Video Skills) | **[Motion3D Commercial License](https://motion3d.dev/licensing/)** | Yes (unlimited) | Yes (finished client sites & MP4s, zero attribution) | No (cannot redistribute raw ZIPs / prompt packs) |
+| **Full Pro Catalog** (91 3D Works & 304 Video Skills) | **[Motion3D Commercial License](https://motion3d.dev/licensing/)** | Yes (unlimited) | Yes (finished client sites & MP4s, zero attribution) | No (cannot redistribute raw ZIPs / prompt packs) |

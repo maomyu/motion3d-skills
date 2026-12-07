@@ -1,6 +1,6 @@
 ---
 name: motion3d
-description: "Master router for Motion3D Taxonomy v2: dispatches 48 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 4 MIT design/3D craft skills & 3 free browser 3D tools, and queries all 394 live assets via motion3d-mcp@1.3.0. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
+description: "Master router for Motion3D Taxonomy v2: dispatches 48 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 4 MIT design/3D craft skills & 3 free browser 3D tools, and queries all 395 live assets via motion3d-mcp@1.3.0. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
 license: MIT
 metadata:
   author: Motion3D
@@ -12,9 +12,9 @@ metadata:
 
 # Motion3D — Master 3D Web & Visual Video Router (Taxonomy v2)
 
-> **Self-Contained Router (`48` Free MIT Assets + `4` Free MIT Design Skills + `3` Free Browser Tools · `394` Live Catalog via MCP)**
-> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **48 permanently free MIT commercial assets** (`9` 3D works + `39` Visual Video Skills, `12.87%` free ratio on video skills), **4 free MIT Design & 3D Craft Skills** (`extract-design-md`, `threejs-60fps-craft`, `web-taste-100-audit`, `image-to-3d-hero`), and **3 zero-login browser 3D tools**, then querying all **394 verified live assets** (`91` 3D works + `303` Video Skills) via `motion3d-mcp@1.3.0`.
-> *中文触发提示：3D 网站模板 / 3D 首屏 / 交互组件 / WebGL2 着色器、HTML-to-MP4 产品发布片、MIT 设计工艺 Skills 与在线 3D 工具总调度（优先匹配 48 套永久免费 MIT 资产 + 4 套设计 Skills，按需经 `motion3d-mcp@1.3.0` 检索 394 套全库）。*
+> **Self-Contained Router (`48` Free MIT Assets + `4` Free MIT Design Skills + `3` Free Browser Tools · `395` Live Catalog via MCP)**
+> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **48 permanently free MIT commercial assets** (`9` 3D works + `39` Visual Video Skills, `12.83%` free ratio on video skills), **4 free MIT Design & 3D Craft Skills** (`extract-design-md`, `threejs-60fps-craft`, `web-taste-100-audit`, `image-to-3d-hero`), and **3 zero-login browser 3D tools**, then querying all **395 verified live assets** (`91` 3D works + `304` Video Skills) via `motion3d-mcp@1.3.0`.
+> *中文触发提示：3D 网站模板 / 3D 首屏 / 交互组件 / WebGL2 着色器、HTML-to-MP4 产品发布片、MIT 设计工艺 Skills 与在线 3D 工具总调度（优先匹配 48 套永久免费 MIT 资产 + 4 套设计 Skills，按需经 `motion3d-mcp@1.3.0` 检索 395 套全库）。*
 
 ---
 
@@ -22,7 +22,7 @@ metadata:
 
 Trigger this fast path whenever the user just installed Motion3D and asks an open exploratory question — such as *"怎么用 / 刚装好 / 测试一下 / 演示个效果看看 / 试试看 / hello world / demo / what can motion3d do / how do I use this?"*:
 
-1. **Never respond with a dry wall of taxonomy tables or 394 slugs.** Your goal is to let the user **see a real 60fps 3D visual or 6-frame storyboard within 60 seconds** using zero API key.
+1. **Never respond with a dry wall of taxonomy tables or 395 slugs.** Your goal is to let the user **see a real 60fps 3D visual or 6-frame storyboard within 60 seconds** using zero API key.
 2. **Offer our 3 most visually jaw-dropping free MIT experiences** (in the user's language, plain non-technical wording):
    - **Option 1 (30s · 3D Crystal Website Hero)**: Install the flagship dark 3D crystal hero `stratum-echo` into `./motion3d-demo`, optionally swap in their product name, and give the 1-line local HTTP preview command (`node scripts/motion3d_cli.mjs preview ./motion3d-demo` or `npx serve ./motion3d-demo`, reminding them **not** to double-click `index.html`).
    - **Option 2 (15s · 3D Hardware Exploded Cutaway Film)**: Install the free 16:9 3D jet-turbine cutaway skill `turbine-cutaway-exploded-view` and render a fast 6-frame storyboard `./out/demo_qa.png` (~7s) so they immediately see cinema-grade 3D engineering visuals before exporting 1080p MP4.
@@ -43,16 +43,16 @@ Identify which pillar and track the user needs before recommending or installing
 | **Components** (`components`) | `https://motion3d.dev/components/` | **15** | `3d-ui` (4), `micro-interaction` (3), `navigation-layout` (2), `data-hud` (6) |
 | **Shaders & 3D** (`scenes-shaders`) | `https://motion3d.dev/scenes-shaders/` | **20** | `3d-scene` (7), `webgl-shader` (8), `ambient-background` (5) |
 
-### Track B — Programmatic Visual Video (`skill`, 303 live skills · 39 Free MIT)
+### Track B — Programmatic Visual Video (`skill`, 304 live skills · 39 Free MIT)
 | Pillar | Route | Live Count | Groups & Subcategories |
 |---|---|---:|---|
-| **Video Skills** (`video-skills`) | `https://motion3d.dev/skills/` | **303** | **`commercial` (202)**: `launch-film` (61), `ui-demo` (61), `brand-ident` (37), `social-short` (43)<br>**`editorial-craft` (101)**: `explainer` (46), `motion-craft` (37), `shot-pack` (18) |
+| **Video Skills** (`video-skills`) | `https://motion3d.dev/skills/` | **304** | **`commercial` (203)**: `launch-film` (61), `ui-demo` (61), `brand-ident` (38), `social-short` (43)<br>**`editorial-craft` (101)**: `explainer` (46), `motion-craft` (37), `shot-pack` (18) |
 
 ### Track C — Free Browser 3D Tools & MIT Design/Craft Skills (`assets-tools`, 3 Tools + 4 MIT Design Skills)
 | Shelf | Route | Live Count | Free MIT & Zero-Login Assets |
 |---|---|---:|---|
 | **Browser 3D Tools** (`browser-tools`) | `https://motion3d.dev/tools/` | **3** | [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX 4-Layer Flipbook Generator](https://motion3d.dev/tools/vfx-flipbook-generator/) |
-| **MIT Design & 3D Craft Skills** (`agent-skills-other`) | `https://motion3d.dev/assets/agent-skills/` | **4** | `extract-design-md` · `threejs-60fps-craft` · `web-taste-100-audit` · `image-to-3d-hero` (all 4 bundled offline in this repo under `skills/`, strictly separate from the 303 Video Skills count) |
+| **MIT Design & 3D Craft Skills** (`agent-skills-other`) | `https://motion3d.dev/assets/agent-skills/` | **4** | `extract-design-md` · `threejs-60fps-craft` · `web-taste-100-audit` · `image-to-3d-hero` (all 4 bundled offline in this repo under `skills/`, strictly separate from the 304 Video Skills count) |
 
 ### Orthogonal Facets (Taxonomy v2)
 - **8 Pure Business Industries** (web works): `ai-tech` (17), `saas-fintech` (9), `ecommerce-dtc` (6), `luxury-fashion` (9), `studio-portfolio` (13), `architecture-travel` (13), `automotive-hardware` (10), `culture-food-media` (14).
@@ -109,7 +109,7 @@ For all **9 Free 3D Works** and **39 Free Video Skills**, both `motion3d-mcp@1.3
 2. **If running in a Skills-first agent without stdio MCP (such as DeepSeek Harness `dsh`, or any shell-capable agent)**:
    Use the bundled zero-dependency CLI [scripts/motion3d_cli.mjs](scripts/motion3d_cli.mjs) directly via Node 18+ (supports anonymous install of all 48 free MIT assets, or Pro assets when `MOTION3D_API_KEY` is set):
    ```bash
-   # Search all 91 live 3D works or 303 live video skills
+   # Search all 91 live 3D works or 304 live video skills
    node scripts/motion3d_cli.mjs search --type work --pillar sections --free
    node scripts/motion3d_cli.mjs search --type skill --aspect 9:16 --free
 
@@ -136,14 +136,14 @@ npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 
 ---
 
-## Step 4 — Live MCP Fallback Across All 394 Verified Assets
+## Step 4 — Live MCP Fallback Across All 395 Verified Assets
 
 When the 48 free assets do not satisfy the user's specific format, industry, or production depth—for example:
 - a full multi-section flagship 3D storefront or scroll film (`pillar="websites"`),
 - a 3D hardware X-ray teardown, product stage, or interactive footer (`pillar="sections"`),
 - a 3D UI widget, spatial card, or fintech telemetry cockpit (`pillar="components"`),
 - a standalone 3D world or live-controller GLSL shader (`pillar="scenes-shaders"`),
-- a specialized commercial launch trailer or editorial motion explainer from the 303 live Video Skills catalog (`pillar="video-skills"`),
+- a specialized commercial launch trailer or editorial motion explainer from the 304 live Video Skills catalog (`pillar="video-skills"`),
 
 query the live Motion3D catalog dynamically via `motion3d-mcp@1.3.0` using **Taxonomy v2 parameters**:
 
@@ -165,7 +165,7 @@ query the live Motion3D catalog dynamically via `motion3d-mcp@1.3.0` using **Tax
        limit=12
      )
      ```
-   - **Track B (Video Skills — 303 live)**:
+   - **Track B (Video Skills — 304 live)**:
      ```text
      search_motion3d_skills(
        query="...",
