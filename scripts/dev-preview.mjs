@@ -426,7 +426,7 @@ function buildIndexHtml(envInfo) {
     <iframe class="hero-bg" src="/dither-tide/" title="Live Dither Tide WebGL2 Backdrop" loading="eager"></iframe>
     <div class="hero-scrim">
       <div class="hero-bar">
-        <span class="brand-pill"><span class="pulse-dot"></span><span data-i18n="pill">Motion3D 本地新手体验馆 · 48 套免费 MIT + 4 套设计 Skills 零 API Key</span></span>
+        <span class="brand-pill"><span class="pulse-dot"></span><span data-i18n="pill">Motion3D 本地新手体验馆 · 49 套免费 MIT + 4 套设计 Skills 零 API Key</span></span>
         <button class="lang-btn" id="langToggle" type="button">Switch to English</button>
       </div>
       <h1 data-i18n="title">Motion3D 已跑通！先看全场最震撼的 3 套免费效果</h1>
@@ -549,7 +549,7 @@ function buildIndexHtml(envInfo) {
   </section>
 
   <div class="sec-title">
-    <h2 data-i18n="sec2Title">下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁全部 48 套免费 MIT）</h2>
+    <h2 data-i18n="sec2Title">下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁全部 49 套免费 MIT）</h2>
     <span data-i18n="sec2Sub">接完后直接输入 /motion3d:quickstart_demo 或粘贴上面复制的任意提示词</span>
   </div>
 
@@ -586,7 +586,7 @@ function buildIndexHtml(envInfo) {
   const ENV = ${envJson};
   const COPY = {
     zh: {
-      pill: "Motion3D 本地新手体验馆 · 48 套免费 MIT + 4 套设计 Skills 零 API Key",
+      pill: "Motion3D 本地新手体验馆 · 49 套免费 MIT + 4 套设计 Skills 零 API Key",
       title: "Motion3D 已跑通！先看全场最震撼的 3 套免费效果",
       lead: "顶部流动的背景是内置 60fps WebGL2 着色器实时渲染出来的。下面先挑了全库最出片的 3 套永久免费 MIT 王牌（3D 水晶官网首屏 + 3D 硬件爆炸图大片 + 3D 体素星系视觉片），复制 1 句话发给你的 AI 就能在 60 秒内改出你自己的版本。",
       secTopTitle: "精选 Top 3 最具视觉冲击力的免费 MIT 王牌（免登录 · 一句话装到你项目）",
@@ -622,7 +622,7 @@ function buildIndexHtml(envInfo) {
       openScrub: "拖动时间轴 ↗",
       copyShort: "复制提示词",
       copied: "已复制 ✓",
-      sec2Title: "下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁全部 48 套免费 MIT）",
+      sec2Title: "下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁全部 49 套免费 MIT）",
       sec2Sub: "接完后直接输入 /motion3d:quickstart_demo 或粘贴上面复制的任意提示词",
       mcpCardTitle: "Cursor / Cherry Studio (DeepSeek) / Trae / Antigravity",
       mcpCardDesc: "打开软件「设置 → MCP → 添加 / 导入 JSON」，原样粘贴下面 7 行即可（不需要 API Key）：",
@@ -640,7 +640,7 @@ function buildIndexHtml(envInfo) {
       envFfmpegWarn: "未装 FFmpeg（点此复制安装命令：" + ENV.ffmpegInstall + "）",
     },
     en: {
-      pill: "Motion3D Local Welcome Studio · 48 Free MIT + 4 Design Skills · Zero Key",
+      pill: "Motion3D Local Welcome Studio · 49 Free MIT + 4 Design Skills · Zero Key",
       title: "Motion3D is live! Start with our 3 most jaw-dropping free MIT effects",
       lead: "The moving fluid backdrop above is rendered live at 60fps by our built-in WebGL2 shader. Below are our 3 most eye-catching free MIT highlights (3D Crystal Hero + 3D Hardware Exploded Cutaway + 3D Voxel Galaxy) — copy any 1-sentence prompt into your AI to customize it in 60 seconds.",
       secTopTitle: "Top 3 Most Eye-Catching Free MIT Showcases (Zero Key · 1-Prompt Install)",
@@ -676,7 +676,7 @@ function buildIndexHtml(envInfo) {
       openScrub: "Scrub Timeline ↗",
       copyShort: "Copy Prompt",
       copied: "Copied ✓",
-      sec2Title: "Next Step: Connect Your AI Tool (Zero Login · Zero API Key for All 48 Free MIT)",
+      sec2Title: "Next Step: Connect Your AI Tool (Zero Login · Zero API Key for All 49 Free MIT)",
       sec2Sub: "After connecting, run /motion3d:quickstart_demo or paste any prompt above",
       mcpCardTitle: "Cursor / Cherry Studio / Trae / Antigravity",
       mcpCardDesc: "Open Settings → MCP → Add / Import JSON and paste these 7 lines as-is (no API key needed):",

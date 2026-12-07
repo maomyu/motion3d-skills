@@ -17,7 +17,7 @@ npm run dev
 # Check local Chrome + FFmpeg video render environment (zero Python required on Node 22+)
 npm run check:render
 
-# Connect Remote Streamable HTTP MCP (zero install, zero API key for all 48 free MIT assets)
+# Connect Remote Streamable HTTP MCP (zero install, zero API key for all 49 free MIT assets)
 claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 
 # Or connect local auto-extract stdio MCP
@@ -26,7 +26,7 @@ claude mcp add motion3d -- npx -y motion3d-mcp
 
 ## Repository Map
 
-- `skills/motion3d/` — Master Taxonomy v2 router (`5+1` pillars, 48 free MIT assets, 4 free MIT design/3D craft skills, 3 browser tools, 395 live catalog assets via MCP or zero-MCP CLI).
+- `skills/motion3d/` — Master Taxonomy v2 router (`5+1` pillars, 49 free MIT assets, 4 free MIT design/3D craft skills, 3 browser tools, 395 live catalog assets via MCP or zero-MCP CLI).
 - `skills/dither-tide-shader/` — Complete 8-file 60fps WebGL2 4×4 Bayer ordered-dither fluid shader (`references/demo/`) + native React `<DitherTideCanvas />` (`references/react/DitherTideCanvas.tsx`).
 - `skills/code-diff-devtool-launch/` — 16:9 20s developer-tool & CLI launch video skill (`references/starter-template.html`, `references/shot-grammar.md`, `scripts/render_video.mjs`, `scripts/render_video.py`).
 - `skills/vertical-velocity-sting/` — 9:16 12s vertical SaaS UI motion sting (`references/starter-template.html`, `scripts/render_video.mjs`, `scripts/render_video.py`).
@@ -56,5 +56,5 @@ When editing or rendering any Video Skill:
 
 ## License & Commercial Client Handoff
 
-- **Everything inside this repository (all 8 bundled skills + all 48 free catalog assets)**: **MIT License** — modify, self-host, deliver in paid client repositories, and ship commercially with zero attribution required.
+- **Everything inside this repository (all 8 bundled skills + all 49 free catalog assets)**: **MIT License** — modify, self-host, deliver in paid client repositories, and ship commercially with zero attribution required.
 - **Full Pro catalog (395 live assets at https://motion3d.dev)**: Motion3D Commercial License permits unlimited modification and delivery in finished commercial client websites/videos without attribution; reselling raw template packages or redistributing prompt packs is prohibited.

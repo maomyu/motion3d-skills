@@ -5,7 +5,7 @@ This repository ships MIT-licensed, offline-ready **3D/WebGL2 web blueprints** a
 ## Connection & Discovery
 
 - **Remote Streamable HTTP MCP (recommended, zero install)**: `https://mcp.motion3d.dev/mcp`
-  - Anonymous access searches all **395 live assets** (91 3D web blueprints + 304 Video Skills) and retrieves signed download links + CLI commands for all **48 permanently free MIT assets** (+ 4 free MIT design & 3D craft skills).
+  - Anonymous access searches all **395 live assets** (91 3D web blueprints + 304 Video Skills) and retrieves signed download links + CLI commands for all **49 permanently free MIT assets** (+ 4 free MIT design & 3D craft skills).
   - Optional Pro header: `Authorization: Bearer m3d_...`
 - **Local Stdio MCP (auto-extracts ZIPs to disk)**: `npx -y motion3d-mcp`
 - **Zero-MCP Shadcn CLI (for all 9 free 3D/WebGL blocks)**: `npx shadcn@latest add https://motion3d.dev/r/<slug>.json`

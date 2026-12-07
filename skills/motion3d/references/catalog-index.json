@@ -9,12 +9,12 @@
     "works_total": 91,
     "works_free": 9,
     "skills_total": 304,
-    "skills_free": 39,
-    "skills_pro": 265,
+    "skills_free": 40,
+    "skills_pro": 264,
     "tools_total": 3,
     "agent_skills_total": 4,
     "all_total": 395,
-    "all_free": 48
+    "all_free": 49
   },
   "pillars": [
     {
@@ -910,6 +910,46 @@
     }
   ],
   "free_skills": [
+    {
+      "slug": "kinetic-orb-showreel-ident",
+      "name_en": "Kinetic Orb 7-Chapter Showreel Ident",
+      "name_zh": "红球动势七章视觉作品集片头",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "brand-ident",
+      "category_en": "Brand Ident",
+      "difficulty": "advanced",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 15,
+      "fps": 30,
+      "palettes": [
+        "swiss-vermilion",
+        "cobalt-porcelain",
+        "emerald-obsidian"
+      ],
+      "tags": [
+        "showreel",
+        "brand-ident",
+        "webgl2",
+        "3d-typography",
+        "fluid-shader",
+        "particles",
+        "volumetric-light",
+        "swiss-editorial",
+        "free-mit"
+      ],
+      "use_cases": [
+        "16:9 studio showreel openers for creative directors, design engineers, and agencies",
+        "15-second multi-discipline manifesto idents for developer tools and creative tech launches",
+        "High-impact pure-code WebGL2 + GLSL motion design showcases for X, YouTube, and conferences"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/kinetic-orb-showreel-ident/cover.webp",
+      "page_url": "https://motion3d.dev/skills/kinetic-orb-showreel-ident/",
+      "install_cmd": "install_motion3d_asset(slug='kinetic-orb-showreel-ident', type='skill')",
+      "bundled_skill": null
+    },
     {
       "slug": "acoustic-waveform-reveal",
       "name_en": "Acoustic Waveform Reveal",

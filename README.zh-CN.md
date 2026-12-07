@@ -4,14 +4,14 @@
 
 # Motion3D Skills（`motion3d-skills`）
 
-**不会写 3D 代码、不会用 AE 剪视频也没关系——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文就能免费调用 48 套 MIT 可商用 3D 网页与 1080p 产品视频模板 + 4 套 MIT 设计与 3D 工艺 Skills，本地零费用运行与出片。**
+**不会写 3D 代码、不会用 AE 剪视频也没关系——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文就能免费调用 49 套 MIT 可商用 3D 网页与 1080p 产品视频模板 + 4 套 MIT 设计与 3D 工艺 Skills，本地零费用运行与出片。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0ea5e9.svg)](https://mcp.motion3d.dev/)
-[![Free MIT Assets](https://img.shields.io/badge/Free_MIT-48_套永久免费-16a34a)](#免费与付费透明清单全库-395-套实时资产)
+[![Free MIT Assets](https://img.shields.io/badge/Free_MIT-49_套永久免费-16a34a)](#免费与付费透明清单全库-395-套实时资产)
 [![Live Catalog](https://img.shields.io/badge/Live_Catalog-394_套实时资产-7c3aed)](https://motion3d.dev/zh/)
 
-[观看 20 秒 1080p 60fps 示范片（带配乐）](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [中文官网](https://motion3d.dev/zh/) · [48 套免费画廊](https://motion3d.dev/zh/free/) · [304 套视频技能](https://motion3d.dev/zh/skills/) · [4 套免费设计 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [3 款免费在线 3D 工具](https://motion3d.dev/zh/tools/)
+[观看 20 秒 1080p 60fps 示范片（带配乐）](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [中文官网](https://motion3d.dev/zh/) · [49 套免费画廊](https://motion3d.dev/zh/free/) · [304 套视频技能](https://motion3d.dev/zh/skills/) · [4 套免费设计 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [3 款免费在线 3D 工具](https://motion3d.dev/zh/tools/)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 1. **60fps 互动 3D 官网首屏与流体背景**：直接落地到纯 HTML、React 或 Next.js，离线运行不依赖外网 CDN。
 2. **1080p 横屏发布片 & 9:16 抖音/小红书短视频**：让 AI 改文案和配色，3 秒先出 6 格预览图确认构图，满意后本地直出高清 MP4（0 元渲染费，免 Python）。
-3. **48 套永久免费 MIT 商用模板 + 4 套免费 MIT 设计/3D 工艺 Skills + 3 款免费在线 3D 工具**：免注册、免登录、无需 API Key，支持商业项目和外包交付且免署名。
+3. **49 套永久免费 MIT 商用模板 + 4 套免费 MIT 设计/3D 工艺 Skills + 3 款免费在线 3D 工具**：免注册、免登录、无需 API Key，支持商业项目和外包交付且免署名。
 
 ---
 
@@ -39,7 +39,7 @@
 # 方式 A：安装 8 套开箱离线技能（总路由 + 3 套起步模板 + 4 套设计/3D 工艺 Skills）
 npx skills add maomyu/motion3d-skills
 
-# 方式 B：Claude Code 一行接入本地 MCP（可直接检索全库 395 套并自动解压 48 套免费 MIT 到本地）
+# 方式 B：Claude Code 一行接入本地 MCP（可直接检索全库 395 套并自动解压 49 套免费 MIT 到本地）
 claude mcp add motion3d -- npx -y motion3d-mcp
 
 # 方式 C：远程 HTTP MCP（适合 ChatGPT 网页版或免安装在线查库）
@@ -149,10 +149,10 @@ node skills/code-diff-devtool-launch/scripts/render_video.mjs skills/code-diff-d
 | **首屏与区块** (`sections`) | **1 套免费** | **29** | AI 暗黑 3D 首屏（`stratum-echo` 等）、产品展台、滚屏章节 | [首屏与区块](https://motion3d.dev/zh/sections/) |
 | **交互组件** (`components`) | **3 套免费** | **15** | 3D 胶囊开关、调光百叶、金融数据看板 | [交互组件](https://motion3d.dev/zh/components/) |
 | **着色器与背景** (`scenes-shaders`) | **5 套免费** | **20** | 3D 场景与 Next.js / React 60fps 流体背景（`dither-tide` 等 5 款免费） | [场景与着色器](https://motion3d.dev/zh/scenes-shaders/) |
-| **视频技能** (`video-skills`) | **39 套免费** *(12.83%)* | **304** | **商业营销 203**（发布片 61 / UI 演示 61 / 品牌片头 38 / 竖屏短视频 43）<br>**内容与镜头 101**（科普解说 46 / 动效艺术 37 / 镜头包 18） | [视频技能库](https://motion3d.dev/zh/skills/) |
+| **视频技能** (`video-skills`) | **40 套免费** *(13.16%)* | **304** | **商业营销 203**（发布片 61 / UI 演示 61 / 品牌片头 38 / 竖屏短视频 43）<br>**内容与镜头 101**（科普解说 46 / 动效艺术 37 / 镜头包 18） | [视频技能库](https://motion3d.dev/zh/skills/) |
 | **在线工具 & MIT 设计 Skills** (`assets-tools`) | **3 款工具 + 4 套设计 Skills 全免费** | **7** | WebGL 首屏 / 3D 展台 / VFX 序列帧生成器 + `extract-design-md` / `threejs-60fps-craft` / `web-taste-100-audit` / `image-to-3d-hero` | [在线工具](https://motion3d.dev/zh/tools/) · [设计 Skills](https://motion3d.dev/zh/assets/agent-skills/) |
 
-**总计**：**48 套永久免费 MIT 商用资产**（9 套 3D 网页 + 39 套视频技能）+ **4 套免费 MIT 设计/3D 工艺 Skills** + **3 款免费在线 3D 工具**，实时目录共 **395 套资产**（基于 [`motion3d-mcp@1.3.0`](https://github.com/maomyu/motion3d-mcp)）。
+**总计**：**49 套永久免费 MIT 商用资产**（9 套 3D 网页 + 40 套视频技能）+ **4 套免费 MIT 设计/3D 工艺 Skills** + **3 款免费在线 3D 工具**，实时目录共 **395 套资产**（基于 [`motion3d-mcp@1.3.0`](https://github.com/maomyu/motion3d-mcp)）。
 
 ---
 
@@ -165,7 +165,7 @@ node skills/code-diff-devtool-launch/scripts/render_video.mjs skills/code-diff-d
 3. **导出视频时提示缺 `FFmpeg` 或 `WebSocket`？**
    先跑 `npm run doctor` 自检。免 Python 渲染视频需要 **Node.js 22+**、本机 **Chrome/Edge** 和 **FFmpeg**（Mac 执行 `brew install ffmpeg`，Windows PowerShell 执行 `winget install Gyan.FFmpeg`）。
 4. **为什么有些模板提示需要 `MOTION3D_API_KEY`？**
-   你选中的属于 Pro 库模板（例如全部 27 套多区块 3D 整站均为 Pro）。只要在对话里加上“**只选免费 MIT 模板**”，即可免登录使用全部 48 套免费资产、4 套免费设计 Skills 与 3 款免费在线工具。
+   你选中的属于 Pro 库模板（例如全部 27 套多区块 3D 整站均为 Pro）。只要在对话里加上“**只选免费 MIT 模板**”，即可免登录使用全部 49 套免费资产、4 套免费设计 Skills 与 3 款免费在线工具。
 
 ---
 
