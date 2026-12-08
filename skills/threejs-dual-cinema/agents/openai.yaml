@@ -1,0 +1,4 @@
+interface:
+  display_name: "threejs-dual-cinema（单代码双交付：4K 60fps 预告片 + 交互 3D 首屏）"
+  short_description: "One deterministic Three.js/WebGL2/WebGPU codebase that renders 4K/1080p 60fps MP4 trailers (max_diff === 0) AND unlocks via Take Control into a 60fps interactive 3D hero."
+  default_prompt: "Use $threejs-dual-cinema to build a single deterministic 3D scene implementing window.__KINO_RENDER__.seek(t) (max_diff === 0) with volumetric light shafts, DoF rack focus, beat-synced camera cuts, crisp HTML typography, and a seamless Take Control unlock for 60fps interactive hero browsing — plus render a 4K/1080p 60fps MP4."

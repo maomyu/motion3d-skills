@@ -1,0 +1,27 @@
+THIRD-PARTY SOFTWARE NOTICES AND ATTRIBUTION
+==============================================
+
+Motion3D `neural-cloth-physics` Skill (`skills/neural-cloth-physics/`)
+Copyright (c) 2026 Motion3D (https://motion3d.dev) — Licensed under MIT License.
+
+This skill documents and integrates architectural patterns inspired by:
+
+1. NeDO (Neural Deformable Objects — Compact FP16 WebGPU WGSL Iterative Potential Solver)
+   License: Apache License, Version 2.0 (the "License")
+   You may obtain a copy of the License at:
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Attribution Scope:
+   - Compact ~26 KB FP16 packed neural potential weight storage layout and iterative
+     WebGPU WGSL `@compute` deformation potential solver architecture referenced in
+     `SKILL.md` and `references/cloth-dual-solver.js` (`NeDOWebGPUSolver`).
+   - Motion3D's clean-room zero-dependency `XPBDClothSolver` (24x24 Extended Position
+     Based Dynamics fallback), `createDualClothSolver()` dual-stack router, and offline
+     WebGL2 preview (`references/cloth-preview.html`) are original Motion3D code
+     released under the MIT License.
+
+   Notice:
+   Unless required by applicable law or agreed to in writing, software distributed
+   under the Apache License 2.0 is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES
+   OR CONDITIONS OF ANY KIND, either express or implied. See the Apache License 2.0
+   for the specific language governing permissions and limitations under the License.

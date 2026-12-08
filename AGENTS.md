@@ -1,20 +1,19 @@
 # AGENTS.md — Instructions for Coding Agents (Cursor, Codex, Antigravity, OpenClaw, Cline)
 
-This repository ships MIT-licensed, offline-ready **3D/WebGL2 web blueprints** and **deterministic HTML-to-MP4 Video Agent Skills** from Motion3D (`https://motion3d.dev`).
+This repository ships **Motion3D Skills v3.0**: **12 self-contained MIT Agent Skills** covering **Three.js WebGPU + TSL**, **Dual-Output 4K 60fps Cinema + Interactive Heroes**, **AI GLB (`40MB → ~1MB`) Compression**, **Neural Cloth Physics (NeDO WGSL + WebGL2 XPBD)**, **WebGL2 60fps Craft**, and **deterministic HTML-to-MP4 Video Skills** from Motion3D (`https://motion3d.dev`).
 
 ## Connection & Discovery
 
 - **Remote Streamable HTTP MCP (recommended, zero install)**: `https://mcp.motion3d.dev/mcp`
-  - Anonymous access searches all **395 live assets** (91 3D web blueprints + 304 Video Skills) and retrieves signed download links + CLI commands for all **49 permanently free MIT assets** (+ 4 free MIT design & 3D craft skills).
+  - Anonymous access searches all **`417+` live assets** (`108` 3D web blueprints + `309` Visual Video Skills) and retrieves free downloads for **20 free `@motion3d` Shadcn blocks** (`12` free works + `8` free TSL blocks), **8 MIT craft/pipeline skills**, **9 free browser 3D tools**, and `41+` free Video Skills.
   - Optional Pro header: `Authorization: Bearer m3d_...`
-- **Local Stdio MCP (auto-extracts ZIPs to disk)**: `npx -y motion3d-mcp`
-- **Zero-MCP Shadcn CLI (for all 9 free 3D/WebGL blocks)**: `npx shadcn@latest add https://motion3d.dev/r/<slug>.json`
+- **Local Stdio MCP (`motion3d-mcp@2.0.0`, auto-extracts ZIPs to disk)**: `npx -y motion3d-mcp`
+- **Zero-MCP Shadcn CLI (all 20 free `@motion3d` blocks)**: `npx shadcn@latest add https://motion3d.dev/r/<slug>.json`
 
 ## Working Inside This Repo
 
-0. **First-Run Onboarding**: When a new user asks *"how does this work / test it / 刚装好怎么用"*, skip jargon and offer our 3 most visually impressive free MIT demos (`stratum-echo` 3D crystal hero, `turbine-cutaway-exploded-view` 3D exploded hardware film, `voxel-terrain-galaxy-reel` 3D voxel galaxy reel) — or run one right away so they see real output within 60 seconds.
-1. Run `npm run dev` to preview bundled starters locally over HTTP (WebGL2 ES modules and GLSL shaders require HTTP, not `file://`).
-2. Follow the exact `SKILL.md` in the target skill folder (`skills/<name>/SKILL.md`) before modifying starter files.
-3. For Video Skills, preserve the `window.__KINO_RENDER__ = { width, height, fps, duration, seek(t) }` contract so `scripts/render_video.mjs` (Node 22+ Chrome CDP + FFmpeg) and `scripts/render_video.py` (Playwright + FFmpeg) remain 100% deterministic.
-4. Always run a `--qa-sheet` check before rendering a full 1080p MP4.
-5. Respect licensing boundaries: all code in this repo is **MIT** (free for commercial client handoff); full Pro blueprints follow `https://motion3d.dev/licensing/`.
+0. **First-Run Onboarding**: When a new user asks *"how does this work / test it / 刚装好怎么用"*, skip jargon and offer visual demos (`stratum-echo`, `threejs-dual-cinema`, `neural-cloth-physics`, or `turbine-cutaway-exploded-view`) so they see 60fps output within 60 seconds.
+1. Run `npm run dev` to preview all bundled starters over local HTTP (ES modules and WebGL2/WebGPU shaders require HTTP, never `file://`). Run `npm run verify` to validate all 12 skills and zero-CDN compliance.
+2. Follow `skills/threejs-60fps-craft/SKILL.md` (v3.0) on every 3D edit: `DPR <= 2`, hard `cancelAnimationFrame` / `setAnimationLoop(null)` on `document.hidden` & `kino:pause`, `<= 220 KB gz` WebGPU/TSL initial bundle (never eager `three.webgpu.nodes.js` `458.6 KB gz`), `await renderer.init()`, and mandatory WebGL2 fallback for Compute shaders.
+3. For Video Skills and Dual Cinema, preserve `window.__KINO_RENDER__ = { width, height, fps, duration, seek(t) }` with `max_diff === 0` and verify with `--qa-sheet` before full 1080p/4K MP4 export.
+4. Respect licensing boundaries: all code in this repo is **MIT** (with Apache-2.0 NOTICE in `skills/neural-cloth-physics/references/THIRD_PARTY_NOTICE.txt`); full Pro blueprints follow `https://motion3d.dev/licensing/`.

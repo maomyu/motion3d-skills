@@ -1,4 +1,4 @@
-# 28-Point Three.js & WebGL2 Production Performance Checklist
+# 34-Point Three.js, WebGL2 & WebGPU/TSL Production Performance Checklist
 
 Use this checklist before shipping any interactive 3D webpage, hero section, or browser tool.
 
@@ -10,14 +10,14 @@ Use this checklist before shipping any interactive 3D webpage, hero section, or 
 |---|---|---|
 | Mobile LCP | `<= 2.5s` | Lighthouse Mobile (throttled 4G) |
 | Real Interaction INP | `<= 200ms` | Chrome DevTools Performance trace during pointer drag, click, toggle |
-| Initial JS Bundle (gzip) | `<= 200KB` | Minified local ESM vendor + scene entry |
+| Initial JS Bundle (gzip) | `<= 200KB` (WebGL2) / `<= 220KB` (WebGPU/TSL) | Minified tree-shaken local ESM or Poster-First dynamic `import("three/webgpu")` |
 | Hidden-Tab rAF Calls | `0 / sec` | DevTools Performance recording while tab hidden or `kino:pause` dispatched |
 | Steady-State Heap Growth | `<= 0.5 MB / min` | 60-second Heap Snapshot delta |
 | Console / Network Errors | `0` | Headless Playwright audit at `1440×900` and `390×844` |
 
 ---
 
-## 2. Full 28-Item Audit Matrix
+## 2. Full 34-Item Audit Matrix
 
 ### A. Loading & Asset Pipeline (7 Items)
 - **A1. High-Precision Texture & Cover Encoding:** Encode photographic/alpha master PNGs with lossless alpha and sharp chroma, never downscaling resolution:
@@ -60,6 +60,14 @@ Use this checklist before shipping any interactive 3D webpage, hero section, or 
 - **E1. Compression:** Verify gzip/brotli transfer on bundled `.js`, `.css`, `.json`, and `.svg`.
 - **E2. Reduced Motion Support:** Honor `window.matchMedia("(prefers-reduced-motion: reduce)")` by freezing or slowing continuous camera/particle motion to `<= 0.15×`.
 - **E3. Dual-Viewport Proof:** Confirm zero overflow and crisp framing at `1440×900` and `390×844` before release.
+
+### F. WebGPU + TSL Dual-Stack Gates (6 Items — v3.0)
+- **F1. No Eager `three.webgpu.nodes.js` (`458.6 KB gz`) on Mobile:** Compare measured payloads (`three.module.js` `126.4 KB gz` vs `three.webgpu.js` `258.5 KB gz` vs un-treeshaken `three.webgpu.nodes.js` `458.6 KB gz`). Enforce named Vite/Rollup tree-shaking or Poster-First dynamic `import("three/webgpu")` so initial JS stays `<= 220 KB gz`.
+- **F2. Awaited `renderer.init()` Guard:** Never invoke `renderer.render()` or `renderer.setAnimationLoop()` prior to `await renderer.init()`. Always check an `isDisposed` flag right after `await renderer.init()` to dispose leaked devices on rapid SPA navigation / React StrictMode unmount.
+- **F3. Dual-Stack Hard Pause:** Pause via BOTH `renderer.setAnimationLoop(null)` and `cancelAnimationFrame(rafId)` on `document.hidden === true` and `kino:pause`.
+- **F4. Compute Shader WebGL2 Fallback:** Surface TSL nodes auto-compile to GLSL on WebGL2, but WGSL Compute passes (`renderer.compute()`, `storage()`) MUST branch on `Boolean(renderer.backend?.isWebGPUBackend)` and provide a working WebGL2 / CPU-XPBD / `InstancedMesh` fallback.
+- **F5. Device Loss Handling:** Attach `renderer.backend?.device?.lost?.then(...)` recovery or graceful poster fallback alongside WebGL2 `webglcontextlost`.
+- **F6. Forced-WebGL2 Smoke Test:** Verify every WebGPU/TSL scene once with `new WebGPURenderer({ forceWebGL: true })` to confirm 100% parity on non-WebGPU browsers.
 
 ---
 

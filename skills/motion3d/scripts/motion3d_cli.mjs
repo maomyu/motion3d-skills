@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
  * Motion3D Zero-Dependency CLI (for DeepSeek Harness & Skills-first Agents)
- * Search all 395 live assets (91 3D works + 304 video skills, bilingual EN/ZH ranked search with synonyms) and
- * install all 49 permanently free MIT assets (9 3D works + 40 video skills, zero API key) or Pro assets
- * (with MOTION3D_API_KEY) without requiring MCP.
+ * Search all 417+ live assets (108 3D works + 309 video skills, bilingual EN/ZH ranked search with synonyms) and
+ * install all free MIT assets (zero API key) or Pro assets (with MOTION3D_API_KEY) without requiring MCP.
  *
  * Usage:
  *   node scripts/motion3d_cli.mjs search --type work --free --query "暗黑风3D首屏"
@@ -55,7 +54,7 @@ async function fetchSafe(initialUrl, extraHeaders = {}) {
     }
     currentUrl = parsed.toString();
     const headers = {
-      "User-Agent": "motion3d-skills-cli/2.3.0 (+https://motion3d.dev)",
+      "User-Agent": "motion3d-skills-cli/3.0.0 (+https://motion3d.dev)",
       "X-Motion3D-Client": "skills-cli",
       Accept: "application/json",
       ...extraHeaders,
@@ -89,7 +88,7 @@ async function requestJson(routePath) {
   return data;
 }
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@1.3.1) ---------- */
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.0.0) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",

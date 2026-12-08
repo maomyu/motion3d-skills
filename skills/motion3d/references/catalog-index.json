@@ -1,20 +1,22 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "3.0.0",
   "taxonomy_version": "2.0.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "source": "https://motion3d.dev/",
-  "mcp_server": "npx -y motion3d-mcp",
-  "roadmap_milestone": "v2.3 Stage 2 (49 Free MIT: 9 3D Works + 40 Video Skills + 4 Free MIT Design Skills + 3 Free Browser Tools — Road to 50+50)",
+  "mcp_server": "npx -y motion3d-mcp@2.0.0",
+  "roadmap_milestone": "v3.0 Next-Gen WebGPU + TSL + Neural Cloth Physics + Dual-Output 4K Cinema (8 MIT Craft/Pipeline Skills + 20 Free @motion3d Shadcn Blocks + 9 Free Browser 3D Tools + 417+ Live Catalog)",
   "live_catalog_counts": {
-    "works_total": 91,
-    "works_free": 9,
-    "skills_total": 304,
-    "skills_free": 40,
-    "skills_pro": 264,
-    "tools_total": 3,
-    "agent_skills_total": 4,
-    "all_total": 395,
-    "all_free": 49
+    "works_total": 108,
+    "works_free": 12,
+    "tsl_blocks_free": 8,
+    "shadcn_blocks_total": 20,
+    "skills_total": 309,
+    "skills_free": 41,
+    "skills_pro": 268,
+    "tools_total": 9,
+    "agent_skills_total": 8,
+    "all_total": 417,
+    "all_free": 53
   },
   "pillars": [
     {
@@ -2385,17 +2387,19 @@
     },
     {
       "slug": "threejs-60fps-craft",
-      "name_en": "Three.js 60fps Craft",
-      "name_zh": "Three.js 60fps 性能与影棚光影铁律",
+      "name_en": "Three.js 60fps Craft (v3.0 WebGL2 + WebGPU/TSL)",
+      "name_zh": "Three.js WebGL2 / WebGPU + TSL 60fps 性能铁律 v3.0",
       "pillar": "assets-tools",
       "category": "agent-skills-other",
       "difficulty": "intermediate",
       "license": "MIT",
-      "tagline_en": "Production WebGL2 & Three.js guardrails: DPR <= 2, hard rAF pause, zero GC allocs, ACES 85/15 lighting & springs.",
-      "tagline_zh": "编码实战验证的 Three.js / WebGL2 铁律：DPR<=2、后台彻底停泵、零 GC 预分配、ACES 85/15 打光与弹簧阻尼。",
+      "tagline_en": "Dual-stack WebGL2 & WebGPU/TSL guardrails: DPR <= 2, hard pause, zero GC, ACES 85/15, <= 220KB gz WebGPU budget, await init(), Compute fallback.",
+      "tagline_zh": "WebGL2 + WebGPU/TSL 双栈性能铁律：DPR<=2、彻底停泵、零 GC、ACES 85/15、WebGPU <=220KB gz 预算、await init() 与 Compute 降级。",
       "tags": [
         "threejs",
         "webgl2",
+        "webgpu",
+        "tsl",
         "60fps",
         "performance",
         "lighting",
@@ -2450,6 +2454,98 @@
       "zip_url": "https://motion3d.dev/_pkg/free/skill-image-to-3d-hero.zip",
       "install_cmd": "npx skills add https://github.com/maomyu/motion3d-skills --skill image-to-3d-hero",
       "bundled_skill": "skills/image-to-3d-hero/SKILL.md"
+    },
+    {
+      "slug": "threejs-dual-cinema",
+      "name_en": "Three.js Dual Cinema (4K 60fps MP4 + Interactive Hero)",
+      "name_zh": "单代码双交付：4K 60fps 预告片 + 交互 3D 首屏",
+      "pillar": "assets-tools",
+      "category": "agent-skills-other",
+      "difficulty": "intermediate",
+      "license": "MIT",
+      "tagline_en": "One deterministic Three.js/WebGPU/WebGL2 scene (max_diff === 0) delivering both 4K 60fps Playwright+FFmpeg trailers and a live Take Control 3D hero.",
+      "tagline_zh": "一套确定性 3D 代码（max_diff === 0），同时产出零成本 4K 60fps 电影预告片与点击 Take Control 即可自由旋转的 60fps 3D 首屏。",
+      "tags": [
+        "dual-cinema",
+        "deterministic-video",
+        "4k-60fps",
+        "threejs",
+        "webgpu",
+        "interactive-hero"
+      ],
+      "page_url": "https://motion3d.dev/assets/agent-skills/#skill-threejs-dual-cinema",
+      "zip_url": "https://motion3d.dev/_pkg/free/skill-threejs-dual-cinema.zip",
+      "install_cmd": "npx skills add https://github.com/maomyu/motion3d-skills --skill threejs-dual-cinema",
+      "bundled_skill": "skills/threejs-dual-cinema/SKILL.md"
+    },
+    {
+      "slug": "webgpu-tsl-blocks",
+      "name_en": "WebGPU + TSL Shader Blocks (Three.js r187+)",
+      "name_zh": "WebGPU + TSL 节点着色器实战库（Three.js r187+）",
+      "pillar": "assets-tools",
+      "category": "agent-skills-other",
+      "difficulty": "intermediate",
+      "license": "MIT",
+      "tagline_en": "Production WebGPURenderer + three/tsl shader guide: Liquid Glass, Fast GTAO, Selective HDR Bloom, Curl Compute Particles, Holo Foil & Noise Dissolve.",
+      "tagline_zh": "Three.js r187+ WebGPURenderer 与 TSL 实战指南：液态玻璃、Fast GTAO、选择性泛光、Curl Compute 粒子、全息薄膜与噪声溶解。",
+      "tags": [
+        "webgpu",
+        "tsl",
+        "threejs-r187",
+        "liquid-glass",
+        "gtao",
+        "bloom"
+      ],
+      "page_url": "https://motion3d.dev/assets/agent-skills/#skill-webgpu-tsl-blocks",
+      "zip_url": "https://motion3d.dev/_pkg/free/skill-webgpu-tsl-blocks.zip",
+      "install_cmd": "npx skills add https://github.com/maomyu/motion3d-skills --skill webgpu-tsl-blocks",
+      "bundled_skill": "skills/webgpu-tsl-blocks/SKILL.md"
+    },
+    {
+      "slug": "ai-glb-to-webgpu",
+      "name_en": "AI GLB to WebGPU (~1MB Mobile Hero Pipeline)",
+      "name_zh": "AI 生成 3D 模型 40MB→1MB 压缩与影棚首屏流水线",
+      "pillar": "assets-tools",
+      "category": "agent-skills-other",
+      "difficulty": "beginner",
+      "license": "MIT",
+      "tagline_en": "Compress 15-40MB Tripo/Meshy/Hunyuan3D/Rodin GLBs to ~1MB via Meshopt + 1024px WebP/KTX2 with A-D mobile budget, grounding & 5 studio light tents.",
+      "tagline_zh": "把 Tripo / Meshy / Hunyuan3D / Rodin 生成的 15–40MB 模型压缩至约 1MB（Meshopt + 1024px WebP/KTX2），含 A–D 预算分级与 5 套影棚灯箱。",
+      "tags": [
+        "ai-3d",
+        "glb-compression",
+        "meshopt",
+        "webp",
+        "ktx2",
+        "webgpu"
+      ],
+      "page_url": "https://motion3d.dev/assets/agent-skills/#skill-ai-glb-to-webgpu",
+      "zip_url": "https://motion3d.dev/_pkg/free/skill-ai-glb-to-webgpu.zip",
+      "install_cmd": "npx skills add https://github.com/maomyu/motion3d-skills --skill ai-glb-to-webgpu",
+      "bundled_skill": "skills/ai-glb-to-webgpu/SKILL.md"
+    },
+    {
+      "slug": "neural-cloth-physics",
+      "name_en": "Neural Cloth Physics (NeDO WebGPU + WebGL2 XPBD)",
+      "name_zh": "WebGPU 神经布料 NeDO + WebGL2 XPBD 双引擎物理",
+      "pillar": "assets-tools",
+      "category": "agent-skills-other",
+      "difficulty": "advanced",
+      "license": "MIT",
+      "tagline_en": "60fps silk, couture & soft-body cloth combining Apache-2.0 NeDO (~26KB FP16 WGSL Compute) patterns with zero-dep 24x24 WebGL2 XPBD fallback.",
+      "tagline_zh": "60fps 丝绸/高定/充气软体物理首屏：融合 Apache-2.0 NeDO（~26KB FP16 WGSL Compute）模式与零依赖 24×24 WebGL2 XPBD 降级引擎。",
+      "tags": [
+        "neural-cloth",
+        "nedo",
+        "xpbd",
+        "webgpu-compute",
+        "wgsl",
+        "soft-body"
+      ],
+      "page_url": "https://motion3d.dev/assets/agent-skills/#skill-neural-cloth-physics",
+      "zip_url": "https://motion3d.dev/_pkg/free/skill-neural-cloth-physics.zip",
+      "install_cmd": "npx skills add https://github.com/maomyu/motion3d-skills --skill neural-cloth-physics",
+      "bundled_skill": "skills/neural-cloth-physics/SKILL.md"
     }
   ]
 }

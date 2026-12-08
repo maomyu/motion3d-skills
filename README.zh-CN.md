@@ -2,52 +2,52 @@
 
 [English](README.md) · **简体中文**
 
-# Motion3D Skills（`motion3d-skills`）
+# Motion3D Skills v3.0（`motion3d-skills`）
 
-**不会写 3D 代码、不会用 AE 剪视频也没关系——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文就能免费调用 49 套 MIT 可商用 3D 网页与 1080p 产品视频模板 + 4 套 MIT 设计与 3D 工艺 Skills，本地零费用运行与出片。**
+**面向 AI 编程助手的新一代 WebGPU + TSL + 神经布料物理 + 3DGS 空间门户 + 双端 4K 60fps 预告片开源技能库——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文即可落地 60fps 3D 首屏、把 40MB AI 模型压成 1MB、零费用直出 4K/1080p MP4（零外链 CDN、无需 API Key）。**
 
+[![Version](https://img.shields.io/badge/Version-3.0.0-0ea5e9.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
-[![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0ea5e9.svg)](https://mcp.motion3d.dev/)
-[![Free MIT Assets](https://img.shields.io/badge/Free_MIT-49_套永久免费-16a34a)](#免费与付费透明清单全库-395-套实时资产)
-[![Live Catalog](https://img.shields.io/badge/Live_Catalog-395_套实时资产-7c3aed)](https://motion3d.dev/zh/)
+[![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0284c7.svg)](https://mcp.motion3d.dev/)
+[![Offline Skills](https://img.shields.io/badge/离线_MIT_技能-12_套开箱即用-2563eb.svg)](#仓库内置-12-套离线-mit-技能清单)
+[![Shadcn Blocks](https://img.shields.io/badge/免费_Shadcn_区块-20_个_%40motion3d-16a34a.svg)](#20-个永久免费-motion3d-shadcn-区块12-套作品--8-套-tsl-区块)
+[![Live Catalog](https://img.shields.io/badge/实时全库-417%2B_套资产-7c3aed.svg)](https://motion3d.dev/zh/)
 
-[观看 20 秒 1080p 60fps 示范片（带配乐）](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [中文官网](https://motion3d.dev/zh/) · [49 套免费画廊](https://motion3d.dev/zh/free/) · [304 套视频技能](https://motion3d.dev/zh/skills/) · [4 套免费设计 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [3 款免费在线 3D 工具](https://motion3d.dev/zh/tools/)
+[观看 20 秒 1080p 60fps 示范片](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [中文官网](https://motion3d.dev/zh/) · [免费画廊](https://motion3d.dev/zh/free/) · [309 套视频技能](https://motion3d.dev/zh/skills/) · [8 套免费 3D 工艺 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [9 款免费在线 3D 工具](https://motion3d.dev/zh/tools/)
 
 </div>
 
 ---
 
-## 2 分钟能做出什么？
+## Motion3D Skills v3.0 核心升级（四大 WebGPU 工程前沿）
 
-1. **60fps 互动 3D 官网首屏与流体背景**：直接落地到纯 HTML、React 或 Next.js，离线运行不依赖外网 CDN。
-2. **1080p 横屏发布片 & 9:16 抖音/小红书短视频**：让 AI 改文案和配色，3 秒先出 6 格预览图确认构图，满意后本地直出高清 MP4（0 元渲染费，免 Python）。
-3. **49 套永久免费 MIT 商用模板 + 4 套免费 MIT 设计/3D 工艺 Skills + 3 款免费在线 3D 工具**：免注册、免登录、无需 API Key，支持商业项目和外包交付且免署名。
+v3.0 从 `v2.3.0` 全面跃升至 **`v3.0.0`**，新增 **4 套生产级 MIT 技能** + **WebGPU/TSL 双栈 60fps 铁律**，配套 **20 个免费 `@motion3d` Shadcn 区块**（12 套作品 + 8 套 TSL 着色器）、**9 款免费在线 3D 工具**（含 GLB 压缩审计器与 3DGS 高斯泼溅门户）及 **`motion3d-mcp@2.0.0`** 实时检索全库 **`417+` 套资产**：
+
+| 技术前沿 | 新增 / 升级技能 | 解决的核心工程痛点（均附 100% 离线可运行源码） |
+|---|---|---|
+| **1. 单代码双交付 4K 影院** | [`threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) *(新增)* | 一套确定性 Three.js/WebGPU/WebGL2 代码（`window.__KINO_RENDER__.seek(t)`，`max_diff === 0`）：既能用 Playwright + FFmpeg **零成本直出 4K/1080p 60fps 电影预告片**（体积光、景深焦点切换、卡点剪辑、零 AI 畸变文字），又能点击 **「Take Control」** 秒变 60fps 交互 3D 官网首屏。 |
+| **2. WebGPU + TSL 节点着色器** | [`webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) *(新增)* | Three.js r187+ `WebGPURenderer` + `three/tsl` 实战库，彻底淘汰脆弱的 GLSL 字符串与 `onBeforeCompile`：液态玻璃折射、Fast GTAO 接触阴影、选择性 HDR 泛光、Curl-Noise Compute 粒子、全息薄膜、噪声溶解 + GLSL→TSL 迁移表 + 8 个 `@motion3d/tsl-*` 一键安装。 |
+| **3. AI 3D 模型 40MB→1MB** | [`ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) *(新增)* | 把 **Tripo / Meshy / Hunyuan3D / Rodin** 导出的 15–40MB 臃肿模型压至 **`~1.0 MB`** 60fps 移动端首屏（`gltf-transform` Meshopt + 1024px WebP/KTX2 脚本、A–D 预算分级、居中落地归一化、5 套影棚灯箱预设 + [零登录在线 GLB 压缩器](https://motion3d.dev/tools/glb-viewer-and-compressor/)）。 |
+| **4. WebGPU 神经布料物理** | [`neural-cloth-physics`](skills/neural-cloth-physics/SKILL.md) *(新增)* | 60fps 互动丝绸、高定垂坠与充气包装首屏：融合 **Apache-2.0 NeDO（~26KB FP16 WebGPU WGSL Compute 迭代势能求解器）** 架构模式 + 零依赖 **`24×24` 子步 WebGL2 XPBD 降级求解器**与球体/光标碰撞截断（附合规 `THIRD_PARTY_NOTICE.txt`）。 |
+| **5. WebGL2 + WebGPU 双栈铁律** | [`threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) *(v3.0)* | 完整保留 7 条 WebGL2 铁律，并新增 **WebGPU + TSL 体积与生命周期铁律**：实测对比 `three.module.js`（`126.4 KB gz`）vs `three.webgpu.js`（`258.5 KB gz`）vs 未摇树 `three.webgpu.nodes.js`（**`458.6 KB gz`**），强制摇树或 Poster-First 动态导入保证首屏 JS `<= 220 KB gz`、`await renderer.init()` 防竞态泄漏与 Compute 着色器 WebGL2 降级。 |
 
 ---
 
-## 第一步：按你正在用的 AI 工具，只选 1 行接入（无需 API Key）
-
-| 你手头的 AI 工具 | 推荐接法（免登录 · 零 Key） | 能不能自动把源码装到你电脑？ |
-|---|---|---|
-| **Claude Code / Cursor / Codex / Antigravity / Cherry Studio（DeepSeek）/ Trae** | 装技能包 `npx skills add maomyu/motion3d-skills` **或** 接本地 MCP `npx -y motion3d-mcp` | **能** — 直接下载解压进项目文件夹 |
-| **DeepSeek Harness (`dsh`) 或无 MCP 工具** | `npx skills add maomyu/motion3d-skills`（自带零 MCP 的 `motion3d_cli.mjs`） | **能** — 内置 Node CLI 自动检索与安装 |
-| **网页版 ChatGPT** | 填写远程 MCP 地址：`https://mcp.motion3d.dev/mcp` | **仅检索与给下载链接**（不能直接写本地文件） |
-
-### 复制粘贴即可完成接入
+## 第一步：一行命令接入你的 AI 工具（免登录 · 零 API Key）
 
 ```bash
-# 方式 A：安装 8 套开箱离线技能（总路由 + 3 套起步模板 + 4 套设计/3D 工艺 Skills）
+# 方式 A：安装全部 12 套离线 MIT 技能（总路由 + 3 套起步模板 + 8 套 WebGPU/3D 工程技能）
 npx skills add maomyu/motion3d-skills
 
-# 方式 B：Claude Code 一行接入本地 MCP（可直接检索全库 395 套并自动解压 49 套免费 MIT 到本地）
+# 方式 B：Claude Code 一行接入本地 MCP（motion3d-mcp@2.0.0，检索全库 417+ 套并自动解压）
 claude mcp add motion3d -- npx -y motion3d-mcp
 
-# 方式 C：远程 HTTP MCP（适合 ChatGPT 网页版或免安装在线查库）
+# 方式 C：免安装远程 HTTP MCP（适合 ChatGPT 网页版或快速查库）
 claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 ```
 
 **Cursor / Cherry Studio（DeepSeek）/ Trae / Windsurf / Antigravity 图形界面接法：**
-打开软件 **设置 → MCP → 添加 / 导入 JSON**，把下面 **7 行原样粘贴** 即可（不需要 API Key）：
+打开软件 **设置 → MCP → 添加 / 导入 JSON**，原样粘贴以下 7 行即可（无需 API Key）：
 
 ```json
 {
@@ -61,10 +61,10 @@ claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 ```
 
 <details>
-<summary>🔓 已购买 Motion3D Pro / 终身版会员，想解锁全库 395 套资产？（点此展开填 API Key）</summary>
+<summary>🔓 已有 Motion3D Pro / 终身版会员，想解锁全库 417+ 套资产？（点此展开填 API Key）</summary>
 
-1. 登录 [motion3d.dev/zh/](https://motion3d.dev/zh/) → 左下角头像 → **API Token（MCP / CLI）** → 生成 `m3d_...` 令牌。
-2. 在上面的 `"motion3d"` 对象里补一行 `"env": { "MOTION3D_API_KEY": "m3d_你的真实令牌" }`，或在 Claude Code 中运行：
+1. 登录 [motion3d.dev/zh/](https://motion3d.dev/zh/) → 头像 → **API Token（MCP / CLI）** → 生成 `m3d_...` 令牌。
+2. 在 `"motion3d"` 对象里补一行 `"env": { "MOTION3D_API_KEY": "m3d_你的真实令牌" }`，或在 Claude Code 中运行：
    ```bash
    claude mcp add motion3d -e MOTION3D_API_KEY=m3d_你的真实令牌 -- npx -y motion3d-mcp
    ```
@@ -72,105 +72,67 @@ claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 
 ---
 
-## 第二步：装完直接把下面任意一句话发给 AI（改掉产品名就行）
-
-不需要记任何参数和英文代号，直接说中文：
-
-- **做 3D 官网首屏：**
-  > 「帮我用 motion3d 给我的产品【星穹算力】挑一套免费可商用的暗黑 3D 官网首屏，安装到 `./hero`，把标题和介绍改成我们的中文文案，并告诉我怎么在本地打开预览。」
-- **做 9:16 抖音 / 小红书短视频：**
-  > 「帮我用 motion3d 给我的效率 App【光年笔记】做一条 9:16 暗黑荧光黄绿短视频，先在 `./out/qa.png` 生成 6 格预览图给我看，没问题再导出 1080×1920 的 `./out/promo.mp4`。」
-- **给 Next.js / React 加流体背景：**
-  > 「帮我用 motion3d 选一个免费的 React WebGL2 流体着色器组件（`dither-tide`），零第三方依赖接入我的 Next.js App Router 首页。」
-- **找 16:9 硬件拆解 / 科普宣传片：**
-  > 「帮我用 motion3d 找一个免费 16:9 的 3D 硬件剖面或科普视频技能，装到 `./aerocore-skill`，按我们的硬件【AeroCore X1】改好并生成 6 格预览图。」
-
----
-
-## 第三步：前置软件清单 & 30 秒自检（Mac / Windows 通用）
-
-按需准备，不装多余软件：
-
-- **只做 3D 网页 / Next.js 背景**：电脑有 **Node.js 18+** 就够了。
-- **还要在本地导出 1080p MP4 视频（免装 Python）**：需要 **Chrome / Edge 浏览器 + Node.js 22+ + FFmpeg**：
-  ```bash
-  # macOS 一行装 FFmpeg
-  brew install ffmpeg
-
-  # Windows (PowerShell) 一行装 FFmpeg
-  winget install Gyan.FFmpeg
-  ```
-- **30 秒一键环境体检**（自动检查缺什么并打印一行修复命令）：
-  ```bash
-  npm run doctor
-  ```
-
-### 10 秒体验内置 3 套离线模板
+## 第二步：10 秒本地零依赖预览全部 7 个互动样板
 
 ```bash
 git clone https://github.com/maomyu/motion3d-skills.git && cd motion3d-skills && npm run dev
 ```
 
-打开 `http://127.0.0.1:3000` 即可直接预览 3 套内置作品（免 `npm install`）。
+打开 `http://127.0.0.1:3000` 即可直接体验（免 `npm install`）：
+- `/dual-cinema/` — 单代码双交付：4K 预告片时间轴 + 点击 **Take Control** 自由 3D 旋转
+- `/ai-glb-hero/` — 本地拖拽 GLB 2.0 审计器（A–D 分级）+ 5 套影棚灯箱预设
+- `/neural-cloth/` — 60fps 实时丝绸 / 天鹅绒 / 充气锡箔布料物理互动
+- `/image-to-3d-hero/` — 单图转 60fps 离线 WebGL2 2.5D 深度视差首屏
+- `/dither-tide/`、`/code-diff-launch/`、`/vertical-velocity/` — 流体着色器与横/竖屏离线成片起步包
 
-### 如何本地打开下载好的 3D 网页（防止双击黑屏）
-
-> **重要提醒：千万不要在文件夹里直接双击 `index.html`！** 浏览器会拦截本地 `file://` 加载 Three.js 模块，导致黑屏。运行下面任意一行本地预览：
-
-```bash
-# 用本仓库自带零依赖预览器（免 Python，自动选空闲端口）
-node skills/motion3d/scripts/motion3d_cli.mjs preview ./hero
-
-# 或使用 npx serve
-npx serve ./hero
-```
-
-### 本地导出 3 秒分镜图 & 1080p MP4（Mac / Windows 单行通用）
-
-```bash
-# 1. 先花 ~3–8 秒导出 6 格预览图检查画面
-node skills/code-diff-devtool-launch/scripts/render_video.mjs skills/code-diff-devtool-launch/references/starter-template.html --config brand.json --qa-sheet out/qa.png
-
-# 2. 满意后再导出 1080p 高清 MP4（< 2 分钟）
-node skills/code-diff-devtool-launch/scripts/render_video.mjs skills/code-diff-devtool-launch/references/starter-template.html --config brand.json --out out/launch-1080p.mp4
-```
-
-> **关于声音的提前说明**：本地渲染默认导出**静音高清母版 MP4**，方便你发抖音/小红书/剪映时直接叠平台热门音乐、避免版权纠纷。如果需要配套音效，每个视频技能的 `SKILL.md` 里都附带了精确到秒的音效节拍表。
+运行 `npm run verify` 一键校验全部 12 套技能完整性与零外链合规；运行 `npm run doctor` 自检本机 Chrome / FFmpeg 渲染环境。
 
 ---
 
-## 免费与付费透明清单（全库 395 套实时资产）
+## 20 个永久免费 `@motion3d` Shadcn 区块（12 套作品 + 8 套 TSL 区块）
 
-一目了然看清哪些永久免费（MIT 可商用、零 Key），哪些属于 Pro 库：
+React / Next.js / Vite 项目一行命令直接安装（免登录、免 API Key）：
 
-| 分类 | 永久免费 MIT（免登录） | 全库总数 | 常见用途 | 在线画廊 |
+```bash
+npx shadcn@latest add https://motion3d.dev/r/stratum-echo.json
+npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass.json
+```
+
+- **12 套免费 3D / WebGL 作品**：`stratum-echo`、`dither-tide`、`halftone-swell`、`pelagic-glass`、`noctis-loom`、`nocturne-veil`、`solaia-louvre`、`cairn-seal`、`maren-desk`、`stride-carbon-runner`、`tactile-3d-dock` 及 v3.0 免费首屏上新。
+- **8 套免费 WebGPU + TSL 着色器区块**：`tsl-liquid-glass`、`tsl-fast-gtao`、`tsl-selective-bloom`、`tsl-curl-particles`、`tsl-holo-foil`、`tsl-noise-dissolve`、`tsl-anisotropic-brushed`、`tsl-fresnel-caustics`。
+
+---
+
+## 免费与付费透明清单（全库 `417+` 套实时资产 · `motion3d-mcp@2.0.0`）
+
+| 分类 | 永久免费 MIT（免登录） | 全库总数 | 覆盖范围 | 在线入口 |
 |---|---:|---:|---|---|
-| **3D 整站** (`websites`) | **0** *(全 Pro)* | **27** | 多区块品牌站/3D 电商/作品集/3D 滚屏路演（零预算可用免费首屏+着色器拼装） | [3D 整站](https://motion3d.dev/zh/templates/) |
-| **首屏与区块** (`sections`) | **1 套免费** | **29** | AI 暗黑 3D 首屏（`stratum-echo` 等）、产品展台、滚屏章节 | [首屏与区块](https://motion3d.dev/zh/sections/) |
-| **交互组件** (`components`) | **3 套免费** | **15** | 3D 胶囊开关、调光百叶、金融数据看板 | [交互组件](https://motion3d.dev/zh/components/) |
-| **着色器与背景** (`scenes-shaders`) | **5 套免费** | **20** | 3D 场景与 Next.js / React 60fps 流体背景（`dither-tide` 等 5 款免费） | [场景与着色器](https://motion3d.dev/zh/scenes-shaders/) |
-| **视频技能** (`video-skills`) | **40 套免费** *(13.16%)* | **304** | **商业营销 203**（发布片 61 / UI 演示 61 / 品牌片头 38 / 竖屏短视频 43）<br>**内容与镜头 101**（科普解说 46 / 动效艺术 37 / 镜头包 18） | [视频技能库](https://motion3d.dev/zh/skills/) |
-| **在线工具 & MIT 设计 Skills** (`assets-tools`) | **3 款工具 + 4 套设计 Skills 全免费** | **7** | WebGL 首屏 / 3D 展台 / VFX 序列帧生成器 + `extract-design-md` / `threejs-60fps-craft` / `web-taste-100-audit` / `image-to-3d-hero` | [在线工具](https://motion3d.dev/zh/tools/) · [设计 Skills](https://motion3d.dev/zh/assets/agent-skills/) |
-
-**总计**：**49 套永久免费 MIT 商用资产**（9 套 3D 网页 + 40 套视频技能）+ **4 套免费 MIT 设计/3D 工艺 Skills** + **3 款免费在线 3D 工具**，实时目录共 **395 套资产**（基于 [`motion3d-mcp@1.3.1`](https://github.com/maomyu/motion3d-mcp)）。
+| **3D 网站 / 首屏 / 组件 / 着色器** (`work`) | **12 套作品 + 8 套 TSL** | **108+** | 3D 整站、首屏、交互组件、WebGL2/WebGPU/TSL 着色器与 3DGS | [作品画廊](https://motion3d.dev/zh/templates/) |
+| **视觉视频技能** (`video-skills`) | **41+ 套免费** | **309** | 商业发布片 / UI 演示 / 品牌片头 / 9:16 竖屏短视频 / 科普解说 / 镜头包 | [视频技能库](https://motion3d.dev/zh/skills/) |
+| **MIT 3D 与 WebGPU 工艺技能** (`agent-skills-other`) | **8 套全免费** | **8** | `threejs-60fps-craft` v3.0 · `threejs-dual-cinema` · `webgpu-tsl-blocks` · `ai-glb-to-webgpu` · `neural-cloth-physics` · `extract-design-md` · `web-taste-100-audit` · `image-to-3d-hero` | [Agent Skills](https://motion3d.dev/zh/assets/agent-skills/) |
+| **免费在线 3D 工具** (`browser-tools`) | **9 款全免费** | **9** | [GLB 预览与压缩器](https://motion3d.dev/tools/glb-viewer-and-compressor/)、[WebGL 首屏生成](https://motion3d.dev/tools/webgl-hero-generator/)、[3D 展台](https://motion3d.dev/tools/3d-showcase-mockup/)、[VFX 序列帧](https://motion3d.dev/tools/vfx-flipbook-generator/)、[3D 配置器](https://motion3d.dev/tools/3d-product-configurator-builder/)、[Shopify 3D 嵌入](https://motion3d.dev/tools/shopify-3d-embed-generator/)、[3D 电商 TCO 计算器](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) + v3.0 WebGPU TSL 实验室与 3DGS 空间门户 | [在线工具箱](https://motion3d.dev/zh/tools/) |
 
 ---
 
-## 新手高频 4 问（FAQ）
+## 仓库内置 12 套离线 MIT 技能清单
 
-1. **双击下载下来的 `index.html` 是黑屏/白屏？**
-   现代浏览器禁止 `file://` 协议加载 Three.js ES 模块。在终端执行 `node skills/motion3d/scripts/motion3d_cli.mjs preview ./hero` 或 `npx serve ./hero`，再打开输出的 `http://127.0.0.1:...` 即可。
-2. **导出来的 MP4 视频怎么没有声音？**
-   不是报错！默认输出**纯画面静音母版**，方便直接上传抖音/小红书配热门音乐；如需定制音效可参考技能目录 `SKILL.md` 中的音轨节拍表合成。
-3. **导出视频时提示缺 `FFmpeg` 或 `WebSocket`？**
-   先跑 `npm run doctor` 自检。免 Python 渲染视频需要 **Node.js 22+**、本机 **Chrome/Edge** 和 **FFmpeg**（Mac 执行 `brew install ffmpeg`，Windows PowerShell 执行 `winget install Gyan.FFmpeg`）。
-4. **为什么有些模板提示需要 `MOTION3D_API_KEY`？**
-   你选中的属于 Pro 库模板（例如全部 27 套多区块 3D 整站均为 Pro）。只要在对话里加上“**只选免费 MIT 模板**”，即可免登录使用全部 49 套免费资产、4 套免费设计 Skills 与 3 款免费在线工具。
+1. [`skills/motion3d`](skills/motion3d/SKILL.md) — v3.0 总调度路由 + 本地索引 + 零 MCP CLI
+2. [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) — WebGL2 & WebGPU/TSL 双栈 60fps 性能铁律（v3.0）
+3. [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) — 单代码双交付：4K 60fps 预告片 + Take Control 交互 3D 首屏 *(NEW)*
+4. [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) — Three.js r187+ WebGPU & TSL 节点着色器实战库 *(NEW)*
+5. [`skills/ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) — Tripo / Meshy / Hunyuan3D / Rodin 40MB→1MB 压缩与影棚首屏 *(NEW)*
+6. [`skills/neural-cloth-physics`](skills/neural-cloth-physics/SKILL.md) — NeDO FP16 WGSL Compute + WebGL2 XPBD 双引擎布料物理 *(NEW)*
+7. [`skills/extract-design-md`](skills/extract-design-md/SKILL.md) — 参考网页/截图 → 严谨 `DESIGN.md` 规范提取
+8. [`skills/web-taste-100-audit`](skills/web-taste-100-audit/SKILL.md) — 100 分去 AI 味与移动端 390px 溢出审计
+9. [`skills/image-to-3d-hero`](skills/image-to-3d-hero/SKILL.md) — 单图转 60fps 离线 WebGL2 2.5D 深度视差首屏
+10. [`skills/code-diff-devtool-launch`](skills/code-diff-devtool-launch/SKILL.md) — 16:9 20s 开发者工具发布片离线起步包
+11. [`skills/vertical-velocity-sting`](skills/vertical-velocity-sting/SKILL.md) — 9:16 12s 抖音/小红书竖屏快闪片离线起步包
+12. [`skills/dither-tide-shader`](skills/dither-tide-shader/SKILL.md) — 60fps 四色有序抖动 WebGL2 流体着色器（React + 原生）
 
 ---
 
 ## 更多链接
 
-- **英文原版文档（含完整架构与 Taxonomy v2 参数参考）**：[README.md](README.md)
-- **官方 MCP 仓库**：[maomyu/motion3d-mcp](https://github.com/maomyu/motion3d-mcp)（[中文指南](https://github.com/maomyu/motion3d-mcp/blob/main/README.zh-CN.md)）
-- **开源协议**：[MIT License](LICENSE)
+- **英文完整文档**：[README.md](README.md)
+- **官方 MCP 仓库**：[maomyu/motion3d-mcp](https://github.com/maomyu/motion3d-mcp)（v2.0.0）
+- **开源协议**：[MIT License](LICENSE)（`neural-cloth-physics` 附带 Apache-2.0 `THIRD_PARTY_NOTICE.txt`）

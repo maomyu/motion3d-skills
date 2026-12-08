@@ -1,0 +1,4 @@
+interface:
+  display_name: "neural-cloth-physics（WebGPU 神经布料 NeDO + WebGL2 XPBD 双引擎物理）"
+  short_description: "60fps browser cloth & soft-body heroes combining Apache-2.0 NeDO (~26KB FP16 WGSL Compute potential solver) patterns with a zero-dep 24x24 WebGL2 XPBD fallback solver."
+  default_prompt: "Use $neural-cloth-physics to build a 60fps interactive silk, couture, or inflatable-packaging 3D hero using the NeDO (~26KB FP16 WebGPU WGSL Compute) architecture paired with the zero-dependency 24x24 sub-stepped WebGL2 XPBD fallback solver and sphere/cursor collision truncation."

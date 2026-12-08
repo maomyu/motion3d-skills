@@ -1,0 +1,4 @@
+interface:
+  display_name: "ai-glb-to-webgpu（AI 生成 3D 模型 40MB→1MB 压缩与影棚首屏流水线）"
+  short_description: "Compress 15-40MB Tripo/Meshy/Hunyuan3D/Rodin GLBs to ~1MB 60fps WebGPU/WebGL2 heroes: gltf-transform Meshopt+WebP/KTX2, A-D mobile budget, center/ground normalization & 5 light tents."
+  default_prompt: "Use $ai-glb-to-webgpu to optimize my AI-generated GLB (Tripo/Meshy/Hunyuan3D/Rodin) from 15-40MB down to ~1.0MB using gltf-transform Meshopt + 1024px WebP/KTX2, audit against the A-D mobile budget, normalize center/ground bounds, and stage it inside a 60fps WebGPU/WebGL2 hero with 5 studio light-tent presets."

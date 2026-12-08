@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER-IV — Dual Cinema (4K 60fps MP4 + Interactive 3D Hero)</title>
+  <style>
+    :root {
+      --bg: #05070c;
+      --ink: #f4f7fc;
+      --ink-muted: #9aa6be;
+      --accent: #d8f86b;
+      --accent-fg: #05070c;
+      --hairline: rgba(255, 255, 255, 0.14);
+      --panel: rgba(9, 12, 20, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    #cinemaStage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    /* Crisp HTML/CSS editorial typography synced deterministically to seek(t) — zero AI video warping */
+    .typo-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      padding: clamp(24px, 4.2vw, 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(11px, 1vw, 14px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .timecode {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+
+    .editorial-center {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .shot-card {
+      position: absolute;
+      left: 0;
+      max-width: min(720px, 84vw);
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+    }
+    .shot-card.centered {
+      left: 50%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate3d(-50%, 24px, 0);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(8, 11, 18, 0.56);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(10px, 0.9vw, 13px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .headline {
+      font-size: clamp(32px, 5.4vw, 84px);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.036em;
+      color: var(--ink);
+      text-wrap: balance;
+      margin-bottom: 16px;
+    }
+    .subline {
+      font-size: clamp(14px, 1.4vw, 22px);
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+    .spec-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 12px;
+      width: min(560px, 86vw);
+    }
+    .spec-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--panel);
+    }
+    .spec-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .spec-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(15px, 1.4vw, 21px);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .url-pill {
+      margin-top: 20px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 248, 107, 0.42);
+      background: rgba(216, 248, 107, 0.1);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(12px, 1.1vw, 16px);
+      letter-spacing: 0.1em;
+    }
+
+    /* Interactive Hero Controls — auto-hidden during headless MP4 capture */
+    .control-dock {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(18px, 3vh, 34px);
+      transform: translate3d(-50%, 0, 0);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(8, 11, 18, 0.84);
+      pointer-events: auto;
+      transition: opacity 200ms ease;
+    }
+    body.is-capture .control-dock { display: none !important; }
+    .dock-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+    .dock-btn:hover { border-color: rgba(255, 255, 255, 0.34); background: rgba(255, 255, 255, 0.12); }
+    .dock-btn:active { transform: scale(0.97); }
+    .dock-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .dock-btn.primary:hover { background: #e6ff8e; }
+    .dock-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding: 0 8px 0 4px;
+      white-space: nowrap;
+    }
+    .scrubber {
+      width: 128px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    @media (max-width: 720px) {
+      .spec-grid { grid-template-columns: 1fr; }
+      .dock-hint, .scrubber { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cinemaStage" aria-label="Interactive 3D Dual Cinema Monolith"></canvas>
+
+  <div class="typo-layer">
+    <div class="top-bar">
+      <div class="brand-mark"><span class="brand-dot"></span><span id="brandName">AETHER OPTICS</span></div>
+      <div class="timecode" id="timecodeHud">SHOT 01 · 00:00.00 / 12.00s</div>
+    </div>
+
+    <div class="editorial-center">
+      <div class="shot-card" id="cardShot1">
+        <div class="kicker" id="kickerText">SERIES IV · MONOLITH ENGINE</div>
+        <h1 class="headline" id="headlineShot1">Machined Optical Core.</h1>
+        <p class="subline" id="sublineShot1">Micro-beveled sapphire ring floating inside an 85/15 volumetric studio light cone.</p>
+      </div>
+
+      <div class="shot-card" id="cardShot2">
+        <div class="kicker">02 / VOLUMETRIC REVEAL</div>
+        <h2 class="headline" id="headlineShot2">Sculpted in Real-Time Light.</h2>
+        <p class="subline" id="sublineShot2">One deterministic 3D codebase — zero AI video warping, crisp vector typography at 4K 60fps.</p>
+      </div>
+
+      <div class="shot-card" id="cardShot3">
+        <div class="kicker">03 / RACK-FOCUS TELEMETRY</div>
+        <h2 class="headline" id="headlineShot3">4K Trailer. 60fps Hero.</h2>
+        <div class="spec-grid" id="specGrid"></div>
+      </div>
+
+      <div class="shot-card centered" id="cardShot4">
+        <div class="kicker" id="lockupKicker">DUAL DELIVERY · READY TO SHIP</div>
+        <h2 class="headline" id="lockupBrand">AETHER OPTICS</h2>
+        <p class="subline" id="lockupSub">Render 4K 60fps MP4 locally for $0 — then unlock the exact same scene as your live 3D website.</p>
+        <div class="url-pill" id="lockupUrl">motion3d.dev</div>
+      </div>
+    </div>
+
+    <div class="top-bar" style="opacity: 0.62;">
+      <span id="modeBadge">DIRECTOR CUT · DETERMINISTIC SEEK(T)</span>
+      <span id="opticsBadge">F/1.8 · ACES FILMIC · 85/15</span>
+    </div>
+  </div>
+
+  <div class="control-dock" id="controlDock">
+    <button class="dock-btn primary" id="takeControlBtn" type="button">Take Control (Orbit 3D)</button>
+    <input class="scrubber" id="timelineScrubber" type="range" min="0" max="12" step="0.01" value="0" aria-label="Scrub cinema timeline" />
+    <span class="dock-hint" id="dockHint">Drag canvas or scrub timeline</span>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const DEFAULT_CONFIG = {
+      brand: "AETHER OPTICS",
+      kicker: "SERIES IV · MONOLITH ENGINE",
+      headline: "Sculpted in Real-Time Light.",
+      subline: "One deterministic 3D codebase — 4K 60fps launch cinema and live interactive hero.",
+      url: "motion3d.dev",
+      accentHex: "#d8f86b",
+      duration: 12.0,
+      fps: 60,
+      specs: [
+        { label: "FRAME RATE", value: "60.0 FPS" },
+        { label: "DETERMINISM", value: "MAX_DIFF 0" },
+        { label: "DELIVERY", value: "4K MP4 + WEB" },
+      ],
+    };
+
+    const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.__KINO_CONFIG_OVERRIDE__ || {});
+    const DURATION = Number(CONFIG.duration) > 0 ? Number(CONFIG.duration) : 12.0;
+    const FPS = Number(CONFIG.fps) > 0 ? Number(CONFIG.fps) : 60;
+    const IS_CAPTURE = Boolean(window.__HEADLESS_CAPTURE__) || new URLSearchParams(location.search).get("capture") === "1";
+    const REDUCED_MOTION = !IS_CAPTURE && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (IS_CAPTURE) document.body.classList.add("is-capture");
+    if (CONFIG.accentHex) document.documentElement.style.setProperty("--accent", CONFIG.accentHex);
+
+    // Apply brand text once
+    document.getElementById("brandName").textContent = CONFIG.brand;
+    document.getElementById("kickerText").textContent = CONFIG.kicker;
+    document.getElementById("headlineShot2").textContent = CONFIG.headline;
+    document.getElementById("sublineShot2").textContent = CONFIG.subline;
+    document.getElementById("lockupBrand").textContent = CONFIG.brand;
+    document.getElementById("lockupUrl").textContent = CONFIG.url;
+
+    const specGrid = document.getElementById("specGrid");
+    for (const item of (CONFIG.specs || DEFAULT_CONFIG.specs).slice(0, 3)) {
+      const card = document.createElement("div");
+      card.className = "spec-item";
+      const lbl = document.createElement("div");
+      lbl.className = "spec-label";
+      lbl.textContent = item.label;
+      const val = document.createElement("div");
+      val.className = "spec-val";
+      val.textContent = item.value;
+      card.append(lbl, val);
+      specGrid.appendChild(card);
+    }
+
+    // Parse accent hex into linear vec3 for shader
+    function hexToRgb(hex) {
+      const clean = String(hex || "#d8f86b").replace("#", "");
+      const n = parseInt(clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean, 16) || 0xd8f86b;
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    }
+    const accentRgb = hexToRgb(CONFIG.accentHex);
+
+    // WebGL2 Full-Screen Volumetric + Raymarched Optical Monolith + DoF Shader
+    const canvas = document.getElementById("cinemaStage");
+    const gl = canvas.getContext("webgl2", {
+      antialias: true,
+      alpha: false,
+      depth: false,
+      stencil: false,
+      preserveDrawingBuffer: IS_CAPTURE,
+      powerPreference: "high-performance",
+    });
+
+    if (!gl) {
+      document.body.innerHTML = "<div style='padding:40px;color:#fff'>WebGL2 is required for Dual Cinema preview.</div>";
+      return;
+    }
+
+    const VERT_SRC = `#version 300 es
+      precision highp float;
+      const vec2 POS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+      out vec2 vUv;
+      void main() {
+        vec2 p = POS[gl_VertexID];
+        vUv = p * 0.5 + 0.5;
+        gl_Position = vec4(p, 0.0, 1.0);
+      }
+    `;
+
+    const FRAG_SRC = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 fragColor;
+
+      uniform vec2 uResolution;
+      uniform float uTime;
+      uniform vec3 uCamPos;
+      uniform vec3 uCamTarget;
+      uniform float uFov;
+      uniform float uFocusDist;
+      uniform float uAperture;
+      uniform float uConePower;
+      uniform vec3 uAccent;
+
+      mat2 rot2(float a) {
+        float c = cos(a), s = sin(a);
+        return mat2(c, -s, s, c);
+      }
+
+      float sdTorus(vec3 p, vec2 t) {
+        vec2 q = vec2(length(p.xz) - t.x, p.y);
+        return length(q) - t.y;
+      }
+
+      float sdRoundBox(vec3 p, vec3 b, float r) {
+        vec3 q = abs(p) - b;
+        return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r;
+      }
+
+      // Returns vec2(signedDistance, materialId)
+      // mat 1 = brushed obsidian titanium core, mat 2 = optical sapphire ring, mat 3 = glowing filament, mat 4 = studio floor
+      vec2 mapScene(vec3 p) {
+        float flr = p.y + 1.38;
+        vec2 res = vec2(flr, 4.0);
+
+        // Floating precision monolith (pure function of uTime)
+        vec3 q = p - vec3(0.0, 0.14 + sin(uTime * 1.0472) * 0.08, 0.0);
+        q.xz *= rot2(uTime * 0.5236);
+        q.yz *= rot2(0.32 + sin(uTime * 0.5236) * 0.14);
+
+        // Outer beveled titanium torus frame
+        float ringA = sdTorus(q, vec2(1.06, 0.135));
+        if (ringA < res.x) res = vec2(ringA, 1.0);
+
+        // Counter-rotating optical sapphire gimbal ring
+        vec3 q2 = q;
+        q2.xy *= rot2(0.7854 + uTime * 0.7854);
+        float ringB = sdTorus(q2, vec2(0.76, 0.075));
+        if (ringB < res.x) res = vec2(ringB, 2.0);
+
+        // Inner chamfered prism core
+        vec3 q3 = q;
+        q3.xz *= rot2(-uTime * 1.0472);
+        float core = sdRoundBox(q3, vec3(0.34, 0.34, 0.34), 0.09);
+        if (core < res.x) res = vec2(core, 1.0);
+
+        // Precision emissive energy meridian
+        float halo = sdTorus(q3.xzy, vec2(0.54, 0.024));
+        if (halo < res.x) res = vec2(halo, 3.0);
+
+        return res;
+      }
+
+      vec3 calcNormal(vec3 p) {
+        const vec2 e = vec2(0.0015, 0.0);
+        return normalize(vec3(
+          mapScene(p + e.xyy).x - mapScene(p - e.xyy).x,
+          mapScene(p + e.yxy).x - mapScene(p - e.yxy).x,
+          mapScene(p + e.yyx).x - mapScene(p - e.yyx).x
+        ));
+      }
+
+      float calcSoftShadow(vec3 ro, vec3 rd) {
+        float res = 1.0;
+        float t = 0.06;
+        for (int i = 0; i < 20; i++) {
+          float h = mapScene(ro + rd * t).x;
+          res = min(res, 10.0 * h / t);
+          t += clamp(h, 0.04, 0.35);
+          if (res < 0.01 || t > 8.0) break;
+        }
+        return clamp(res, 0.0, 1.0);
+      }
+
+      float calcAO(vec3 p, vec3 n) {
+        float occ = 0.0;
+        float sca = 1.0;
+        for (int i = 0; i < 4; i++) {
+          float h = 0.04 + 0.14 * float(i);
+          float d = mapScene(p + n * h).x;
+          occ += (h - d) * sca;
+          sca *= 0.68;
+        }
+        return clamp(1.0 - 2.2 * occ, 0.0, 1.0);
+      }
+
+      // ACES Filmic curve matching Three.js ACESFilmicToneMapping
+      vec3 acesToneMap(vec3 x) {
+        const float a = 2.51;
+        const float b = 0.03;
+        const float c = 2.43;
+        const float d = 0.59;
+        const float e = 0.14;
+        return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+      }
+
+      // Single-ray shade with 85/15 cool-warm studio lighting + volumetric shaft accumulation
+      vec4 renderRay(vec3 ro, vec3 rd) {
+        float t = 0.0;
+        float matId = -1.0;
+        float glowAccum = 0.0;
+
+        for (int i = 0; i < 84; i++) {
+          vec3 p = ro + rd * t;
+          vec2 hit = mapScene(p);
+          // Near-filament energy scatter
+          glowAccum += 0.0022 / (0.045 + abs(hit.x) * 3.8);
+          if (hit.x < 0.0014) {
+            matId = hit.y;
+            break;
+          }
+          t += hit.x * 0.88;
+          if (t > 24.0) break;
+        }
+
+        // Studio backdrop gradient
+        vec3 bg = mix(vec3(0.016, 0.022, 0.038), vec3(0.055, 0.075, 0.125), smoothstep(-0.35, 0.85, rd.y));
+        vec3 col = bg;
+
+        // 85% Cool Overhead Key + 15% Warm Rim Kicker
+        vec3 keyDir = normalize(vec3(0.55, 0.88, 0.42));
+        vec3 rimDir = normalize(vec3(-0.72, 0.46, -0.58));
+        vec3 keyCol = vec3(0.84, 0.91, 1.00) * 2.15;
+        vec3 rimCol = vec3(1.00, 0.68, 0.42) * 1.10;
+
+        if (matId > 0.0) {
+          vec3 p = ro + rd * t;
+          vec3 n = calcNormal(p);
+          vec3 v = -rd;
+          float ao = calcAO(p, n);
+          float sh = calcSoftShadow(p + n * 0.015, keyDir);
+          float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+
+          vec3 baseCol = vec3(0.09, 0.11, 0.15);
+          float rough = 0.24;
+          float metal = 0.82;
+
+          if (matId > 1.5 && matId < 2.5) {
+            // Optical sapphire ring
+            baseCol = vec3(0.24, 0.42, 0.64);
+            rough = 0.08;
+            metal = 0.18;
+          } else if (matId > 2.5 && matId < 3.5) {
+            // Emissive accent filament
+            col = uAccent * 3.6;
+            matId = 99.0;
+          } else if (matId > 3.5) {
+            // Dark architectural basalt studio floor with deterministic analytical AA grid (zero fwidth UB)
+            float gridFw = max(0.012, t * 0.0085);
+            vec2 g = abs(fract(p.xz * 0.85 - 0.5) - 0.5) / gridFw;
+            float line = 1.0 - min(min(g.x, g.y), 1.0);
+            float radial = exp(-0.075 * dot(p.xz, p.xz));
+            baseCol = vec3(0.032, 0.038, 0.054) + vec3(0.08, 0.11, 0.16) * line * 0.28 * radial;
+            rough = 0.36;
+            metal = 0.22;
+          }
+
+          if (matId < 50.0) {
+            vec3 hKey = normalize(keyDir + v);
+            vec3 hRim = normalize(rimDir + v);
+            float diffKey = max(dot(n, keyDir), 0.0) * sh;
+            float diffRim = max(dot(n, rimDir), 0.0);
+            float specPow = mix(128.0, 14.0, rough);
+            float specKey = pow(max(dot(n, hKey), 0.0), specPow) * sh;
+            float specRim = pow(max(dot(n, hRim), 0.0), specPow * 0.7);
+
+            vec3 f0 = mix(vec3(0.04), baseCol, metal);
+            vec3 diff = baseCol * (1.0 - metal) * (diffKey * keyCol + diffRim * rimCol * 0.45 + vec3(0.09, 0.12, 0.18) * ao);
+            vec3 spec = (f0 + (1.0 - f0) * fres) * (specKey * keyCol * 1.15 + specRim * rimCol * 0.95);
+            vec3 envRefl = mix(vec3(0.03, 0.04, 0.07), vec3(0.32, 0.44, 0.62), smoothstep(-0.2, 0.9, reflect(rd, n).y));
+            col = (diff + spec + envRefl * (f0 + fres * 0.6) * ao * (1.0 - rough * 0.65));
+
+            // Distance fog into studio horizon
+            float fog = 1.0 - exp(-0.0085 * t * t);
+            col = mix(col, bg, fog);
+          }
+        }
+
+        // Volumetric Overhead Studio Light Cone (deterministic march, zero RNG noise)
+        float vol = 0.0;
+        vec3 coneOrigin = vec3(0.35, 3.6, 0.2);
+        vec3 coneAxis = normalize(vec3(-0.1, -1.0, -0.06));
+        float maxVolT = min(t > 0.0 ? t : 14.0, 14.0);
+        for (int s = 0; s < 16; s++) {
+          float st = 0.5 + (float(s) + 0.5) * (maxVolT / 16.0);
+          vec3 sp = ro + rd * st;
+          vec3 toP = sp - coneOrigin;
+          float proj = dot(toP, coneAxis);
+          if (proj > 0.0 && proj < 6.0) {
+            float rad = length(toP - coneAxis * proj);
+            float coneR = 0.28 + proj * 0.44;
+            float edge = smoothstep(coneR, coneR * 0.15, rad);
+            float atten = exp(-proj * 0.28);
+            vol += edge * atten * 0.032;
+          }
+        }
+        col += vec3(0.68, 0.82, 1.0) * vol * uConePower;
+        col += uAccent * clamp(glowAccum * 0.16, 0.0, 0.38);
+
+        return vec4(col, t > 0.0 ? t : 24.0);
+      }
+
+      void main() {
+        vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+
+        // Orthonormal camera basis
+        vec3 forward = normalize(uCamTarget - uCamPos);
+        vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
+        vec3 up = cross(right, forward);
+
+        vec3 baseRd = normalize(forward * uFov + right * uv.x + up * uv.y);
+
+        // Center ray establishes exact optical depth for deterministic DoF Circle of Confusion
+        vec4 centerSample = renderRay(uCamPos, baseRd);
+        float coc = clamp(abs(centerSample.a - uFocusDist) * uAperture, 0.0, 0.022);
+        vec3 accum = centerSample.rgb;
+
+        // 4-tap deterministic golden-ring bokeh aperture when out of focus
+        if (coc > 0.0012) {
+          const vec2 TAPS[4] = vec2[4](
+            vec2( 0.866,  0.500),
+            vec2(-0.500,  0.866),
+            vec2(-0.866, -0.500),
+            vec2( 0.500, -0.866)
+          );
+          for (int k = 0; k < 4; k++) {
+            vec2 off = TAPS[k] * coc;
+            vec3 tapRo = uCamPos + (right * off.x + up * off.y) * 2.2;
+            vec3 focusPt = uCamPos + baseRd * uFocusDist;
+            vec3 tapRd = normalize(focusPt - tapRo);
+            accum += renderRay(tapRo, tapRd).rgb;
+          }
+          accum *= 0.2;
+        }
+
+        // Gentle cinematic vignette + ACES filmic tone map + gamma
+        float vig = 1.0 - 0.34 * dot(uv, uv);
+        vec3 col = acesToneMap(accum * vig * 1.12);
+        col = pow(col, vec3(1.0 / 2.2));
+        fragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        throw new Error(gl.getShaderInfoLog(s) || "Shader compile error");
+      }
+      return s;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT_SRC));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG_SRC));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+
+    const U = {
+      res: gl.getUniformLocation(prog, "uResolution"),
+      time: gl.getUniformLocation(prog, "uTime"),
+      camPos: gl.getUniformLocation(prog, "uCamPos"),
+      camTarget: gl.getUniformLocation(prog, "uCamTarget"),
+      fov: gl.getUniformLocation(prog, "uFov"),
+      focusDist: gl.getUniformLocation(prog, "uFocusDist"),
+      aperture: gl.getUniformLocation(prog, "uAperture"),
+      conePower: gl.getUniformLocation(prog, "uConePower"),
+      accent: gl.getUniformLocation(prog, "uAccent"),
+    };
+
+    // Cached layout size (zero layout reads inside rAF)
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    function resizeCanvas() {
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(viewW * dpr));
+      canvas.height = Math.max(1, Math.round(viewH * dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    // Pure deterministic easing & 4-beat director shot evaluator
+    const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+    const smooth = (a, b, x) => {
+      const k = clamp01((x - a) / (b - a));
+      return k * k * (3 - 2 * k);
+    };
+    const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp01(x)));
+    const lerp = (a, b, k) => a + (b - a) * k;
+
+    const _shotOut = {
+      shotIndex: 1,
+      camPos: [0, 0, 4],
+      camTarget: [0, 0, 0],
+      fov: 1.5,
+      focusDist: 3.6,
+      aperture: 0.008,
+      conePower: 1.0,
+    };
+
+    function evaluateDirectorShot(tRaw) {
+      const t = Math.max(0, Math.min(DURATION, tRaw));
+      if (t < 2.8) {
+        // Shot 1: Low-angle macro dolly across brushed bevels + shallow DoF rack
+        const u = easeOutExpo(t / 2.8);
+        const az = lerp(-0.55, 0.12, u);
+        const r = lerp(2.15, 2.55, u);
+        _shotOut.shotIndex = 1;
+        _shotOut.camPos[0] = Math.sin(az) * r;
+        _shotOut.camPos[1] = lerp(-0.35, 0.08, u);
+        _shotOut.camPos[2] = Math.cos(az) * r;
+        _shotOut.camTarget[0] = 0.24;
+        _shotOut.camTarget[1] = 0.12;
+        _shotOut.camTarget[2] = 0.0;
+        _shotOut.fov = 1.85;
+        _shotOut.focusDist = lerp(1.65, 2.38, smooth(0.1, 0.85, t / 2.8));
+        _shotOut.aperture = 0.015;
+        _shotOut.conePower = lerp(0.55, 1.15, u);
+      } else if (t < 6.0) {
+        // Shot 2: Beat-synced cut to wide hero 3/4 reveal with overhead volumetric shaft
+        const u = (t - 2.8) / 3.2;
+        const e = smooth(0, 1, u);
+        const az = lerp(0.65, 1.48, e);
+        const r = lerp(4.35, 3.85, e);
+        _shotOut.shotIndex = 2;
+        _shotOut.camPos[0] = Math.sin(az) * r;
+        _shotOut.camPos[1] = lerp(1.05, 0.55, e);
+        _shotOut.camPos[2] = Math.cos(az) * r;
+        _shotOut.camTarget[0] = -0.35;
+        _shotOut.camTarget[1] = 0.1;
+        _shotOut.camTarget[2] = 0.0;
+        _shotOut.fov = 1.48;
+        _shotOut.focusDist = r;
+        _shotOut.aperture = 0.005;
+        _shotOut.conePower = 1.35;
+      } else if (t < 9.2) {
+        // Shot 3: High crane spec orbit + smooth DoF rack from rim to inner prism
+        const u = (t - 6.0) / 3.2;
+        const e = smooth(0, 1, u);
+        const az = lerp(-1.15, -0.32, e);
+        const r = lerp(3.45, 3.75, e);
+        _shotOut.shotIndex = 3;
+        _shotOut.camPos[0] = Math.sin(az) * r;
+        _shotOut.camPos[1] = lerp(1.55, 0.82, e);
+        _shotOut.camPos[2] = Math.cos(az) * r;
+        _shotOut.camTarget[0] = -0.25;
+        _shotOut.camTarget[1] = 0.06;
+        _shotOut.camTarget[2] = 0.0;
+        _shotOut.fov = 1.55;
+        _shotOut.focusDist = lerp(2.55, 3.75, smooth(0.15, 0.85, u));
+        _shotOut.aperture = 0.011;
+        _shotOut.conePower = 1.1;
+      } else {
+        // Shot 4: Centered brand lockup pull-back
+        const u = (t - 9.2) / Math.max(0.01, DURATION - 9.2);
+        const e = easeOutExpo(u);
+        const az = lerp(-0.18, 0.08, e);
+        const r = lerp(3.95, 4.75, e);
+        _shotOut.shotIndex = 4;
+        _shotOut.camPos[0] = Math.sin(az) * r;
+        _shotOut.camPos[1] = lerp(0.55, 0.36, e);
+        _shotOut.camPos[2] = Math.cos(az) * r;
+        _shotOut.camTarget[0] = 0.0;
+        _shotOut.camTarget[1] = 0.14;
+        _shotOut.camTarget[2] = 0.0;
+        _shotOut.fov = 1.42;
+        _shotOut.focusDist = r;
+        _shotOut.aperture = 0.003;
+        _shotOut.conePower = 1.25;
+      }
+      return _shotOut;
+    }
+
+    const cards = [
+      { el: document.getElementById("cardShot1"), start: 0.15, end: 2.65, centered: false },
+      { el: document.getElementById("cardShot2"), start: 2.95, end: 5.85, centered: false },
+      { el: document.getElementById("cardShot3"), start: 6.15, end: 9.05, centered: false },
+      { el: document.getElementById("cardShot4"), start: 9.35, end: DURATION + 0.5, centered: true },
+    ];
+    const timecodeHud = document.getElementById("timecodeHud");
+    const modeBadge = document.getElementById("modeBadge");
+    const scrubber = document.getElementById("timelineScrubber");
+    const takeControlBtn = document.getElementById("takeControlBtn");
+    const dockHint = document.getElementById("dockHint");
+    let lastTimecodeText = "";
+
+    function updateTypography(t, shotIndex, isInteractive) {
+      for (let i = 0; i < cards.length; i++) {
+        const c = cards[i];
+        let alpha = 0;
+        let dy = 20;
+        if (isInteractive) {
+          // In interactive Hero mode, softly anchor brand lockup out of the way
+          alpha = i === 3 ? 0.22 : 0;
+          dy = 0;
+        } else if (t >= c.start && t <= c.end) {
+          const fadeIn = smooth(c.start, c.start + 0.42, t);
+          const fadeOut = i === 3 ? 1 : 1 - smooth(c.end - 0.32, c.end, t);
+          alpha = fadeIn * fadeOut;
+          dy = (1 - fadeIn) * 22;
+        }
+        c.el.style.opacity = alpha.toFixed(3);
+        c.el.style.transform = c.centered
+          ? `translate3d(-50%, ${dy.toFixed(1)}px, 0)`
+          : `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+      }
+
+      const nextText = isInteractive
+        ? `INTERACTIVE HERO · 60FPS FREE ORBIT`
+        : `SHOT 0${shotIndex} · ${t.toFixed(2).padStart(5, "0")}s / ${DURATION.toFixed(2)}s`;
+      if (nextText !== lastTimecodeText) {
+        timecodeHud.textContent = nextText;
+        lastTimecodeText = nextText;
+      }
+    }
+
+    // Interactive "Take Control" damped spherical orbit state
+    let interactiveMode = false;
+    let dragging = false;
+    let lastPtrX = 0;
+    let lastPtrY = 0;
+    const orbit = { yaw: 0.2, pitch: 0.18, radius: 4.3, targetYaw: 0.2, targetPitch: 0.18, targetRadius: 4.3 };
+    let currentTime = 0;
+
+    function drawFrame(t, useInteractiveCamera) {
+      const shot = evaluateDirectorShot(t);
+      let cx = shot.camPos[0], cy = shot.camPos[1], cz = shot.camPos[2];
+      let tx = shot.camTarget[0], ty = shot.camTarget[1], tz = shot.camTarget[2];
+      let focus = shot.focusDist;
+      let aperture = shot.aperture;
+
+      if (useInteractiveCamera) {
+        const cosP = Math.cos(orbit.pitch);
+        cx = Math.sin(orbit.yaw) * cosP * orbit.radius;
+        cy = Math.sin(orbit.pitch) * orbit.radius + 0.15;
+        cz = Math.cos(orbit.yaw) * cosP * orbit.radius;
+        tx = 0; ty = 0.12; tz = 0;
+        focus = orbit.radius;
+        aperture = 0.004;
+      }
+
+      gl.useProgram(prog);
+      gl.uniform2f(U.res, canvas.width, canvas.height);
+      gl.uniform1f(U.time, t);
+      gl.uniform3f(U.camPos, cx, cy, cz);
+      gl.uniform3f(U.camTarget, tx, ty, tz);
+      gl.uniform1f(U.fov, useInteractiveCamera ? 1.48 : shot.fov);
+      gl.uniform1f(U.focusDist, focus);
+      gl.uniform1f(U.aperture, aperture);
+      gl.uniform1f(U.conePower, useInteractiveCamera ? 1.2 : shot.conePower);
+      gl.uniform3f(U.accent, accentRgb[0], accentRgb[1], accentRgb[2]);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      updateTypography(t, shot.shotIndex, useInteractiveCamera);
+    }
+
+    function setInteractiveMode(next) {
+      interactiveMode = Boolean(next);
+      if (interactiveMode) {
+        // Seed orbit cleanly from current Director camera so there is zero visual jump
+        const shot = evaluateDirectorShot(currentTime);
+        const dx = shot.camPos[0], dy = shot.camPos[1] - 0.15, dz = shot.camPos[2];
+        const r = Math.hypot(dx, dy, dz) || 4.2;
+        orbit.radius = orbit.targetRadius = Math.max(2.2, Math.min(6.8, r));
+        orbit.yaw = orbit.targetYaw = Math.atan2(dx, dz);
+        orbit.pitch = orbit.targetPitch = Math.max(-0.22, Math.min(0.85, Math.asin(Math.max(-0.9, Math.min(0.9, dy / r)))));
+        takeControlBtn.textContent = "Return to Director Cut";
+        takeControlBtn.classList.remove("primary");
+        modeBadge.textContent = "INTERACTIVE HERO · POINTER ORBIT UNLOCKED";
+        dockHint.textContent = "Drag to orbit · Scroll to zoom";
+      } else {
+        takeControlBtn.textContent = "Take Control (Orbit 3D)";
+        takeControlBtn.classList.add("primary");
+        modeBadge.textContent = "DIRECTOR CUT · DETERMINISTIC SEEK(T)";
+        dockHint.textContent = "Drag canvas or scrub timeline";
+      }
+    }
+
+    takeControlBtn.addEventListener("click", () => setInteractiveMode(!interactiveMode));
+
+    scrubber.max = String(DURATION);
+    scrubber.addEventListener("input", () => {
+      if (interactiveMode) setInteractiveMode(false);
+      currentTime = Number(scrubber.value) || 0;
+      drawFrame(currentTime, false);
+    });
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (IS_CAPTURE) return;
+      if (!interactiveMode) setInteractiveMode(true);
+      dragging = true;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+    }, { passive: true });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging || !interactiveMode) return;
+      const dx = e.clientX - lastPtrX;
+      const dy = e.clientY - lastPtrY;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+      orbit.targetYaw -= dx * 0.0065;
+      orbit.targetPitch = Math.max(-0.2, Math.min(0.95, orbit.targetPitch + dy * 0.005));
+    }, { passive: true });
+
+    window.addEventListener("pointerup", () => { dragging = false; }, { passive: true });
+    canvas.addEventListener("wheel", (e) => {
+      if (IS_CAPTURE || !interactiveMode) return;
+      orbit.targetRadius = Math.max(2.1, Math.min(7.2, orbit.targetRadius + e.deltaY * 0.0025));
+    }, { passive: true });
+
+    // Deterministic Render Protocol (max_diff === 0)
+    let rafId = 0;
+    let paused = false;
+    let lastNow = performance.now();
+
+    function stopLoop() {
+      if (!rafId) return;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+
+    window.__KINO_RENDER__ = {
+      width: 1920,
+      height: 1080,
+      fps: FPS,
+      duration: DURATION,
+      seek(tSec) {
+        stopLoop();
+        interactiveMode = false;
+        currentTime = Math.max(0, Math.min(DURATION, Number(tSec) || 0));
+        drawFrame(currentTime, false);
+        gl.finish();
+      },
+    };
+
+    function tick(now) {
+      rafId = 0;
+      if (paused || document.hidden || IS_CAPTURE) return;
+      const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
+      lastNow = now;
+
+      if (!REDUCED_MOTION) {
+        currentTime = (currentTime + dt) % DURATION;
+      }
+      if (interactiveMode) {
+        const alpha = 1 - Math.exp(-8.5 * dt);
+        orbit.yaw += (orbit.targetYaw - orbit.yaw) * alpha;
+        orbit.pitch += (orbit.targetPitch - orbit.pitch) * alpha;
+        orbit.radius += (orbit.targetRadius - orbit.radius) * alpha;
+      } else {
+        scrubber.value = currentTime.toFixed(2);
+      }
+
+      drawFrame(currentTime, interactiveMode);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (rafId || paused || document.hidden || IS_CAPTURE) return;
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    document.addEventListener("visibilitychange", () => (document.hidden ? stopLoop() : startLoop()));
+    window.addEventListener("kino:pause", (ev) => {
+      paused = Boolean(ev?.detail?.paused ?? true);
+      if (paused) stopLoop();
+      else startLoop();
+    });
+    canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); stopLoop(); });
+    canvas.addEventListener("webglcontextrestored", () => startLoop());
+
+    // Render hero frame immediately; start loop outside headless capture
+    drawFrame(REDUCED_MOTION ? 4.2 : 0.0, false);
+    if (!IS_CAPTURE) startLoop();
+  })();
+  </script>
+</body>
+</html>

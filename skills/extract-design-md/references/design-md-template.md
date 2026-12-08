@@ -51,8 +51,8 @@
 
 ## 3. Typography & Type Scale
 
-- **Display / Heading Family:** `[e.g., "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif]`
-- **Body / UI Family:** `[e.g., "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif]`
+- **Display / Heading Family:** `[e.g., "Space Grotesk", system-ui, "Segoe UI", sans-serif]`
+- **Body / UI Family:** `[e.g., "Inter", system-ui, "PingFang SC", "Helvetica Neue", sans-serif]`
 - **Monospace / Telemetry Family:** `[e.g., "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace]`
 - **Loading Strategy:** `font-display: swap;` with preloaded primary `.woff2` or system stack (zero render-blocking CSS).
 - **Numeric Discipline:** Apply `font-variant-numeric: tabular-nums;` on all KPI numbers, timers, tables, and counters.
@@ -153,8 +153,8 @@
   --status-err: #ef4444;
 
   /* Typography */
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --font-display: "Space Grotesk", system-ui, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, "PingFang SC", "Helvetica Neue", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii & Motion */

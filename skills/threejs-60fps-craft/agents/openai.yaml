@@ -1,4 +1,4 @@
 interface:
-  display_name: "threejs-60fps-craft（Three.js / WebGL2 60fps 工程与光影铁律）"
-  short_description: "Enforce production 60fps Three.js & WebGL2 hygiene: DPR<=2, hard rAF pause, zero GC allocs, ACES lighting, springs, offline bundles."
-  default_prompt: "Use $threejs-60fps-craft to build or audit this Three.js / WebGL2 scene so it hits 60fps with DPR<=2, hard visibilitychange rAF stop, zero per-frame allocations, ACESFilmic 85/15 studio lighting, and zero external CDN links."
+  display_name: "threejs-60fps-craft（Three.js WebGL2 / WebGPU + TSL 60fps 工程铁律 v3.0）"
+  short_description: "Enforce 60fps Three.js WebGL2 & WebGPU/TSL craft: DPR<=2, hard pause, zero GC, ACES 85/15 lighting, <=220KB gz WebGPU budget, await init(), Compute fallback."
+  default_prompt: "Use $threejs-60fps-craft to build or audit this Three.js WebGL2/WebGPU scene so it hits 60fps with DPR<=2, hard visibilitychange + kino:pause stop, zero per-frame allocations, ACESFilmic 85/15 lighting, <=220KB gz WebGPU/TSL payload discipline, async renderer.init() safety, WebGL2 Compute fallback, and zero external CDNs."

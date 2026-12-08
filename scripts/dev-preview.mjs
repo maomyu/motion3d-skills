@@ -23,6 +23,9 @@ const ROUTES = {
   "/code-diff-launch": path.join(ROOT, "skills/code-diff-devtool-launch/references/starter-template.html"),
   "/vertical-velocity": path.join(ROOT, "skills/vertical-velocity-sting/references/starter-template.html"),
   "/image-to-3d-hero": path.join(ROOT, "skills/image-to-3d-hero/references/depth-parallax-hero-template.html"),
+  "/dual-cinema": path.join(ROOT, "skills/threejs-dual-cinema/references/dual-cinema-starter.html"),
+  "/ai-glb-hero": path.join(ROOT, "skills/ai-glb-to-webgpu/references/webgpu-glb-hero.html"),
+  "/neural-cloth": path.join(ROOT, "skills/neural-cloth-physics/references"),
 };
 
 const DESIGN_SKILLS_REQUIRED = [
@@ -30,6 +33,24 @@ const DESIGN_SKILLS_REQUIRED = [
   "threejs-60fps-craft",
   "web-taste-100-audit",
   "image-to-3d-hero",
+  "threejs-dual-cinema",
+  "webgpu-tsl-blocks",
+  "ai-glb-to-webgpu",
+  "neural-cloth-physics",
+];
+
+const RUNNABLE_STARTERS_REQUIRED = [
+  "skills/threejs-dual-cinema/references/dual-cinema-starter.html",
+  "skills/threejs-dual-cinema/references/render-4k-mp4.mjs",
+  "skills/webgpu-tsl-blocks/references/tsl-starter-scene.mjs",
+  "skills/ai-glb-to-webgpu/references/optimize-ai-glb.sh",
+  "skills/ai-glb-to-webgpu/references/webgpu-glb-hero.html",
+  "skills/neural-cloth-physics/references/cloth-dual-solver.js",
+  "skills/neural-cloth-physics/references/cloth-preview.html",
+  "skills/neural-cloth-physics/references/THIRD_PARTY_NOTICE.txt",
+  "skills/image-to-3d-hero/references/depth-parallax-hero-template.html",
+  "skills/code-diff-devtool-launch/references/starter-template.html",
+  "skills/vertical-velocity-sting/references/starter-template.html",
 ];
 
 const SHOWCASE_DIR = path.join(ROOT, "assets/showcase");
@@ -69,12 +90,25 @@ if (process.argv.includes("--check")) {
     for (const rel of ["SKILL.md", "LICENSE", "agents/openai.yaml"]) {
       const fp = path.join(ROOT, "skills", slug, rel);
       if (!fs.existsSync(fp)) {
-        console.error(`[verify] Missing design skill asset: ${fp}`);
+        console.error(`[verify] Missing craft skill asset: ${fp}`);
         process.exit(1);
       }
     }
   }
-  console.log("[verify] All 4 local starter preview routes, 4 MIT design skills & 3 flagship showcase assets verified OK.");
+  const CDN_RE = /https?:\/\/(?:unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|esm\.sh|cdn\.skypack\.dev|cdn\.tailwindcss\.com)/i;
+  for (const rel of RUNNABLE_STARTERS_REQUIRED) {
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) {
+      console.error(`[verify] Missing runnable starter: ${fp}`);
+      process.exit(1);
+    }
+    const content = fs.readFileSync(fp, "utf8");
+    if (CDN_RE.test(content)) {
+      console.error(`[verify] External CDN link found in offline starter: ${rel}`);
+      process.exit(1);
+    }
+  }
+  console.log("[verify] All 7 local starter preview routes, 8 MIT craft/pipeline skills & 11 offline starters verified OK.");
   process.exit(0);
 }
 
@@ -162,7 +196,7 @@ function buildIndexHtml(envInfo) {
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Inter', 'Helvetica Neue', sans-serif;
+    font-family: system-ui, "PingFang SC", "Inter", "Helvetica Neue", sans-serif;
     background: var(--bg);
     color: var(--fg);
     line-height: 1.55;
@@ -586,7 +620,7 @@ function buildIndexHtml(envInfo) {
   const ENV = ${envJson};
   const COPY = {
     zh: {
-      pill: "Motion3D 本地新手体验馆 · 49 套免费 MIT + 4 套设计 Skills 零 API Key",
+      pill: "Motion3D v3.0 本地体验馆 · 8 套 MIT 3D/WebGPU 工艺 Skills + 20 个免费 Shadcn 区块 · 零 Key",
       title: "Motion3D 已跑通！先看全场最震撼的 3 套免费效果",
       lead: "顶部流动的背景是内置 60fps WebGL2 着色器实时渲染出来的。下面先挑了全库最出片的 3 套永久免费 MIT 王牌（3D 水晶官网首屏 + 3D 硬件爆炸图大片 + 3D 体素星系视觉片），复制 1 句话发给你的 AI 就能在 60 秒内改出你自己的版本。",
       secTopTitle: "精选 Top 3 最具视觉冲击力的免费 MIT 王牌（免登录 · 一句话装到你项目）",
@@ -640,7 +674,7 @@ function buildIndexHtml(envInfo) {
       envFfmpegWarn: "未装 FFmpeg（点此复制安装命令：" + ENV.ffmpegInstall + "）",
     },
     en: {
-      pill: "Motion3D Local Welcome Studio · 49 Free MIT + 4 Design Skills · Zero Key",
+      pill: "Motion3D v3.0 Local Studio · 8 MIT 3D/WebGPU Craft Skills + 20 Free Shadcn Blocks · Zero Key",
       title: "Motion3D is live! Start with our 3 most jaw-dropping free MIT effects",
       lead: "The moving fluid backdrop above is rendered live at 60fps by our built-in WebGL2 shader. Below are our 3 most eye-catching free MIT highlights (3D Crystal Hero + 3D Hardware Exploded Cutaway + 3D Voxel Galaxy) — copy any 1-sentence prompt into your AI to customize it in 60 seconds.",
       secTopTitle: "Top 3 Most Eye-Catching Free MIT Showcases (Zero Key · 1-Prompt Install)",
@@ -829,6 +863,37 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  if (urlPath === "/image-to-3d-hero" || urlPath === "/image-to-3d-hero/") {
+    sendFile(res, ROUTES["/image-to-3d-hero"]);
+    return;
+  }
+  if (urlPath === "/dual-cinema" || urlPath === "/dual-cinema/") {
+    sendFile(res, ROUTES["/dual-cinema"]);
+    return;
+  }
+  if (urlPath === "/ai-glb-hero" || urlPath === "/ai-glb-hero/") {
+    sendFile(res, ROUTES["/ai-glb-hero"]);
+    return;
+  }
+  if (urlPath === "/neural-cloth") {
+    res.writeHead(302, { Location: "/neural-cloth/" });
+    res.end();
+    return;
+  }
+  if (urlPath.startsWith("/neural-cloth/")) {
+    const rel = urlPath.slice("/neural-cloth/".length) || "cloth-preview.html";
+    const baseDir = ROUTES["/neural-cloth"];
+    const resolved = path.resolve(baseDir, rel);
+    if (!resolved.startsWith(baseDir + path.sep) && resolved !== baseDir) {
+      res.writeHead(403);
+      res.end("Forbidden");
+      return;
+    }
+    if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
+      sendFile(res, resolved);
+      return;
+    }
+  }
   if (urlPath === "/code-diff-launch" || urlPath === "/code-diff-launch/") {
     sendFile(res, ROUTES["/code-diff-launch"]);
     return;
@@ -883,9 +948,13 @@ function listenWithFallback(port, retriesLeft) {
   server.listen(port, "127.0.0.1", () => {
     const actualPort = server.address().port;
     const baseUrl = `http://127.0.0.1:${actualPort}`;
-    console.log(`\n  Motion3D Skills Welcome Studio running at ${baseUrl}\n`);
+    console.log(`\n  Motion3D Skills v3.0 Welcome Studio running at ${baseUrl}\n`);
     console.log(`  - Interactive Welcome Studio: ${baseUrl}/`);
     console.log(`  - WebGL2 60fps Shader:        ${baseUrl}/dither-tide/`);
+    console.log(`  - Dual Cinema (4K + Hero):    ${baseUrl}/dual-cinema/`);
+    console.log(`  - AI GLB Studio & Auditor:    ${baseUrl}/ai-glb-hero/`);
+    console.log(`  - Neural Cloth Dual Solver:   ${baseUrl}/neural-cloth/`);
+    console.log(`  - Image-to-3D 2.5D Hero:      ${baseUrl}/image-to-3d-hero/`);
     console.log(`  - 16:9 Launch Film HTML:      ${baseUrl}/code-diff-launch/`);
     console.log(`  - 9:16 Social Sting:          ${baseUrl}/vertical-velocity/`);
     console.log(`  - Local MP4 Renderer Ready:   ${envSnapshot.mp4Ready ? "YES (Node CDP + FFmpeg)" : "Partial (run npm run doctor)"}\n`);

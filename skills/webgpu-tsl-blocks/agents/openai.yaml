@@ -1,0 +1,4 @@
+interface:
+  display_name: "webgpu-tsl-blocks（Three.js r187+ WebGPU 与 TSL 节点着色器实战库）"
+  short_description: "Production Three.js r187+ WebGPURenderer & TSL shader blocks: Liquid Glass, Fast GTAO, Selective Bloom, Curl Compute Particles, Holo Foil, Noise Dissolve + GLSL-to-TSL cheatsheet."
+  default_prompt: "Use $webgpu-tsl-blocks to build or migrate a Three.js r187+ WebGPURenderer + TSL (three/tsl) shader scene (Liquid Glass, Fast GTAO, Selective HDR Bloom, Curl-Noise Compute Particles, Holographic Foil, or Noise Dissolve) with tree-shaken <=220KB gz bundles, await renderer.init(), and WebGL2 fallback."
