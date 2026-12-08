@@ -203,4 +203,4 @@ query the live Motion3D catalog dynamically via `motion3d-mcp@1.3.1` using **Tax
 - **Never fabricate previews or metrics**: Only output URLs, slugs, pillars, categories, and counts returned by [catalog-index.json](references/catalog-index.json) or live `motion3d-mcp` tool responses.
 - **Ask before writing heavy assets into git repos**: Confirm `target_dir` before extracting full 3D bundles or rendered MP4 videos into a user's tracked repository; suggest `.gitignore` or `./out/` for rendered MP4 files.
 - **Zero credential leakage**: Never print, log, commit, or echo a user's real `MOTION3D_API_KEY` into files, prompts, or git history.
-- **Respect license tiers**: All 49 free commercial assets, 4 MIT design skills, 3 browser 3D tools, and this router are free to use under MIT; never attempt to scrape, reconstruct, or bypass authorization for Pro catalog packages.
+- **Respect license tiers**: All 49 free commercial assets, 4 MIT design skills, 7 browser 3D tools, and this router are free to use under MIT; never attempt to scrape, reconstruct, or bypass authorization for Pro catalog packages.
