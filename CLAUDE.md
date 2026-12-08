@@ -26,7 +26,7 @@ claude mcp add motion3d -- npx -y motion3d-mcp
 
 ## Repository Map
 
-- `skills/motion3d/` — Master Taxonomy v2 router (`5+1` pillars, 49 free MIT assets, 4 free MIT design/3D craft skills, 3 browser tools, 395 live catalog assets via MCP or zero-MCP CLI).
+- `skills/motion3d/` — Master Taxonomy v2 router (`5+1` pillars, 49 free MIT assets, 4 free MIT design/3D craft skills, 7 browser tools, 395 live catalog assets via MCP or zero-MCP CLI).
 - `skills/dither-tide-shader/` — Complete 8-file 60fps WebGL2 4×4 Bayer ordered-dither fluid shader (`references/demo/`) + native React `<DitherTideCanvas />` (`references/react/DitherTideCanvas.tsx`).
 - `skills/code-diff-devtool-launch/` — 16:9 20s developer-tool & CLI launch video skill (`references/starter-template.html`, `references/shot-grammar.md`, `scripts/render_video.mjs`, `scripts/render_video.py`).
 - `skills/vertical-velocity-sting/` — 9:16 12s vertical SaaS UI motion sting (`references/starter-template.html`, `scripts/render_video.mjs`, `scripts/render_video.py`).

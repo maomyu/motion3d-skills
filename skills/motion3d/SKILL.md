@@ -1,6 +1,6 @@
 ---
 name: motion3d
-description: "Master router for Motion3D Taxonomy v2: dispatches 49 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 4 MIT design/3D craft skills & 3 free browser 3D tools, and queries all 395 live assets via motion3d-mcp@1.3.1. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
+description: "Master router for Motion3D Taxonomy v2: dispatches 49 free MIT commercial 3D/WebGL web templates & HTML-to-MP4 visual video skills plus 4 MIT design/3D craft skills & 7 free browser 3D tools, and queries all 395 live assets via motion3d-mcp@1.3.1. Use when building 3D websites, sections, components, shaders, or programmatic launch videos; not for raw footage editing."
 license: MIT
 metadata:
   author: Motion3D
@@ -12,8 +12,8 @@ metadata:
 
 # Motion3D — Master 3D Web & Visual Video Router (Taxonomy v2)
 
-> **Self-Contained Router (`49` Free MIT Assets + `4` Free MIT Design Skills + `3` Free Browser Tools · `395` Live Catalog via MCP)**
-> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **49 permanently free MIT commercial assets** (`9` 3D works + `40` Visual Video Skills, `13.16%` free ratio on video skills), **4 free MIT Design & 3D Craft Skills** (`extract-design-md`, `threejs-60fps-craft`, `web-taste-100-audit`, `image-to-3d-hero`), and **3 zero-login browser 3D tools**, then querying all **395 verified live assets** (`91` 3D works + `304` Video Skills) via `motion3d-mcp@1.3.1`.
+> **Self-Contained Router (`49` Free MIT Assets + `4` Free MIT Design Skills + `7` Free Browser Tools · `395` Live Catalog via MCP)**
+> Routes interactive 3D/WebGL web builds and deterministic 1080p HTML-to-MP4 videos to the cleanest verified asset—starting with **49 permanently free MIT commercial assets** (`9` 3D works + `40` Visual Video Skills, `13.16%` free ratio on video skills), **4 free MIT Design & 3D Craft Skills** (`extract-design-md`, `threejs-60fps-craft`, `web-taste-100-audit`, `image-to-3d-hero`), and **7 zero-login browser 3D tools**, then querying all **395 verified live assets** (`91` 3D works + `304` Video Skills) via `motion3d-mcp@1.3.1`.
 > *中文触发提示：3D 网站模板 / 3D 首屏 / 交互组件 / WebGL2 着色器、HTML-to-MP4 产品发布片、MIT 设计工艺 Skills 与在线 3D 工具总调度（优先匹配 49 套永久免费 MIT 资产 + 4 套设计 Skills，按需经 `motion3d-mcp@1.3.1` 检索 395 套全库）。*
 
 ---
@@ -48,10 +48,10 @@ Identify which pillar and track the user needs before recommending or installing
 |---|---|---:|---|
 | **Video Skills** (`video-skills`) | `https://motion3d.dev/skills/` | **304** | **`commercial` (203)**: `launch-film` (61), `ui-demo` (61), `brand-ident` (38), `social-short` (43)<br>**`editorial-craft` (101)**: `explainer` (46), `motion-craft` (37), `shot-pack` (18) |
 
-### Track C — Free Browser 3D Tools & MIT Design/Craft Skills (`assets-tools`, 3 Tools + 4 MIT Design Skills)
+### Track C — Free Browser 3D Tools & MIT Design/Craft Skills (`assets-tools`, 7 Tools + 4 MIT Design Skills)
 | Shelf | Route | Live Count | Free MIT & Zero-Login Assets |
 |---|---|---:|---|
-| **Browser 3D Tools** (`browser-tools`) | `https://motion3d.dev/tools/` | **3** | [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX 4-Layer Flipbook Generator](https://motion3d.dev/tools/vfx-flipbook-generator/) |
+| **Browser 3D Tools** (`browser-tools`) | `https://motion3d.dev/tools/` | **7** | [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [3D Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify & Next.js 3D Embed Generator](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3-Year TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX 4-Layer Flipbook Generator](https://motion3d.dev/tools/vfx-flipbook-generator/) |
 | **MIT Design & 3D Craft Skills** (`agent-skills-other`) | `https://motion3d.dev/assets/agent-skills/` | **4** | `extract-design-md` · `threejs-60fps-craft` · `web-taste-100-audit` · `image-to-3d-hero` (all 4 bundled offline in this repo under `skills/`, strictly separate from the 304 Video Skills count) |
 
 ### Orthogonal Facets (Taxonomy v2)
@@ -68,7 +68,7 @@ If the request is ambiguous (for example, "make a launch showcase for my AI app"
 
 ## Step 2 — Match the Local Free Index First
 
-Always read [catalog-index.json](references/catalog-index.json) first (`9` free 3D works + `40` free Visual Video Skills + `4` free MIT Design & 3D Craft Skills + `3` free browser 3D tools, MIT commercial license, zero login).
+Always read [catalog-index.json](references/catalog-index.json) first (`9` free 3D works + `40` free Visual Video Skills + `4` free MIT Design & 3D Craft Skills + `7` free browser 3D tools, MIT commercial license, zero login).
 
 Score candidates against the user's request by:
 1. **Pillar & Subcategory**:
@@ -126,9 +126,12 @@ For all **9 Free 3D Works** and **40 Free Video Skills**, both `motion3d-mcp@1.3
    ```
    *(Cursor, Codex, Windsurf, Antigravity, and Cline JSON/TOML configs are documented at `https://motion3d.dev/mcp/`.)*
 
-### Path 3C — Zero-MCP Shadcn CLI & React / Next.js Integration for All 9 Free 3D Blocks
+### Path 3C — Zero-MCP Official `@motion3d` Shadcn Registry CLI & React / Next.js Integration for All 9 Free 3D Blocks
 For any of the **9 Free 3D/WebGL works** (`stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`), offer the zero-MCP 1-line Shadcn registry install (requires an initialized Shadcn `components.json` via `npx shadcn@latest init`):
 ```bash
+# Official Shadcn registry namespace
+npx shadcn@latest add @motion3d/<slug>
+# Or direct manifest URL
 npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 ```
 - **React / Next.js / Vite apps**: Each block installs an importable `'use client'` React component (`components/<slug>.tsx` — native WebGL2 `<canvas>` for `dither-tide`, responsive iframe stage for the other 8) alongside the static source in `public/motion3d/<slug>/` (automatically served at `/motion3d/<slug>/index.html`).
