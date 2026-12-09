@@ -1,4 +1,4 @@
 interface:
-  display_name: "threejs-60fps-craft（Three.js WebGL2 / WebGPU + TSL 60fps 工程铁律 v3.0）"
-  short_description: "Enforce 60fps Three.js WebGL2 & WebGPU/TSL craft: DPR<=2, hard pause, zero GC, ACES 85/15 lighting, <=220KB gz WebGPU budget, await init(), Compute fallback."
-  default_prompt: "Use $threejs-60fps-craft to build or audit this Three.js WebGL2/WebGPU scene so it hits 60fps with DPR<=2, hard visibilitychange + kino:pause stop, zero per-frame allocations, ACESFilmic 85/15 lighting, <=220KB gz WebGPU/TSL payload discipline, async renderer.init() safety, WebGL2 Compute fallback, and zero external CDNs."
+  display_name: "threejs-60fps-craft（Three.js WebGPU/TSL + WebGL2 60fps 与 GPUTierDetector 铁律 v3.1）"
+  short_description: "Production 60fps Three.js r187+ WebGPU/TSL & WebGL2 craft rules: MIT GPUTierDetector 4-tier scaling (onSubmittedWorkDone wall-clock, never stats-gl sums), 0-Compute vs Compute/Storage zones, compileAsync() veil, <=220KB gz budget & 40-item QA checklist."
+  default_prompt: "Use $threejs-60fps-craft to architect or audit a Three.js r187+ WebGPU/TSL or WebGL2 hero with GPUTierDetector 4-tier scaling (desktop/mobile/weak/fallback), TAAU 0.5x mobile upscaling, 8-Pass Bloom, highlight-safe XeGTAO, Poster-First compileAsync() veil, <=220KB gz cold JS, and zero-warning WebGL2 fallback."

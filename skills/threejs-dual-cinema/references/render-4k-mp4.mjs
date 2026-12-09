@@ -11,7 +11,10 @@
  *   node render-4k-mp4.mjs --check-env
  *   node render-4k-mp4.mjs dual-cinema-starter.html --verify-determinism
  *   node render-4k-mp4.mjs dual-cinema-starter.html --qa-sheet out/qa.png
+ *   node render-4k-mp4.mjs dual-cinema-starter.html --flicker-audit out/flicker-heatmap.png --flicker-frames 32
  *   node render-4k-mp4.mjs dual-cinema-starter.html --4k --fps 60 --out out/trailer-4k.mp4
+ *   node render-4k-mp4.mjs dual-cinema-starter.html --pass clay --verify-determinism
+ *   node render-4k-mp4.mjs dual-cinema-starter.html --pass depth --width 1280 --height 720 --fps 24 --out out/shot-depth.mp4
  *   node render-4k-mp4.mjs dual-cinema-starter.html --1080p --fps 60 --config brand.json --out out/trailer-1080p.mp4
  */
 
@@ -78,7 +81,14 @@ function parseArgs(argv) {
     verifyDeterminism: false,
     out: null,
     qaSheet: null,
+    flickerAudit: null,
+    flickerFrames: 32,
+    flickerStart: null,
+    flickerThreshold: 28,
+    stillsDir: null,
+    stillTimes: null,
     config: null,
+    pass: "beauty",
     width: null,
     height: null,
     fps: 60,
@@ -98,10 +108,24 @@ function parseArgs(argv) {
     else if (a === "--crf") opts.crf = Number(argv[++i]);
     else if (a === "--out") opts.out = argv[++i];
     else if (a === "--qa-sheet") opts.qaSheet = argv[++i];
+    else if (a === "--flicker-audit") opts.flickerAudit = argv[++i];
+    else if (a === "--flicker-frames") opts.flickerFrames = Math.max(8, Math.min(64, Number(argv[++i]) || 32));
+    else if (a === "--flicker-start") opts.flickerStart = Number(argv[++i]);
+    else if (a === "--flicker-threshold") opts.flickerThreshold = Number(argv[++i]) || 28;
+    else if (a === "--stills-dir") opts.stillsDir = argv[++i];
+    else if (a === "--still-times") opts.stillTimes = argv[++i];
     else if (a === "--config") opts.config = argv[++i];
+    else if (a === "--pass") {
+      const p = String(argv[++i] || "beauty").toLowerCase();
+      if (!["beauty", "clay", "depth", "normal"].includes(p)) {
+        console.error(`Invalid --pass value "${p}". Expected one of: beauty, clay, depth, normal`);
+        process.exit(1);
+      }
+      opts.pass = p;
+    }
     else if (a === "-h" || a === "--help") {
       console.log(
-        "Usage: node render-4k-mp4.mjs <scene.html> [--4k | --1080p] [--fps 60] [--config brand.json] [--verify-determinism] [--qa-sheet out/qa.png] [--out out/trailer.mp4] [--check-env]"
+        "Usage: node render-4k-mp4.mjs <scene.html> [--4k | --1080p] [--fps 60] [--pass beauty|clay|depth|normal] [--config brand.json] [--verify-determinism] [--qa-sheet out/qa.png] [--flicker-audit out/flicker.png --flicker-frames 32] [--stills-dir out/stills] [--out out/trailer.mp4] [--check-env]"
       );
       process.exit(0);
     } else if (!a.startsWith("-") && !opts.html) {
@@ -181,8 +205,9 @@ class CDPDriver {
   }
 }
 
-async function openCaptureSession(url, width, height, configOverride) {
-  const initJs = `window.__HEADLESS_CAPTURE__ = true; window.__KINO_CONFIG_OVERRIDE__ = ${JSON.stringify(configOverride || {})};`;
+async function openCaptureSession(url, width, height, configOverride, renderPass = "beauty") {
+  const mergedOverride = Object.assign({}, configOverride || {}, { renderPass });
+  const initJs = `window.__HEADLESS_CAPTURE__ = true; window.__KINO_PASS__ = ${JSON.stringify(renderPass)}; window.__KINO_CONFIG_OVERRIDE__ = ${JSON.stringify(mergedOverride)};`;
   const pw = await tryLoadPlaywright();
 
   if (pw?.chromium) {
@@ -195,6 +220,7 @@ async function openCaptureSession(url, width, height, configOverride) {
     const page = await context.newPage();
     await page.goto(url, { waitUntil: "networkidle" });
     await page.waitForFunction(() => Boolean(window.__KINO_RENDER__ && typeof window.__KINO_RENDER__.seek === "function"));
+    await page.evaluate((p) => { if (typeof window.__KINO_RENDER__?.setPass === "function") window.__KINO_RENDER__.setPass(p); }, renderPass);
     const meta = await page.evaluate(() => ({
       width: window.__KINO_RENDER__.width,
       height: window.__KINO_RENDER__.height,
@@ -276,6 +302,11 @@ async function openCaptureSession(url, width, height, configOverride) {
   }
   if (!meta) throw new Error("Scene did not expose window.__KINO_RENDER__.seek(t).");
 
+  // Apply requested render pass if controller supports setPass()
+  await cdp.send("Runtime.evaluate", {
+    expression: `if (typeof window.__KINO_RENDER__?.setPass === 'function') window.__KINO_RENDER__.setPass(${JSON.stringify(renderPass)});`,
+  });
+
   // Wait for fonts & initial compositor settle
   await cdp.send("Runtime.evaluate", {
     expression: "(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))",
@@ -340,8 +371,8 @@ async function run() {
   const height = opts.height || 1080;
 
   const { server, port } = await startLocalServer(path.dirname(absHtml));
-  const url = `http://127.0.0.1:${port}/${encodeURIComponent(path.basename(absHtml))}?capture=1`;
-  const session = await openCaptureSession(url, width, height, configOverride);
+  const url = `http://127.0.0.1:${port}/${encodeURIComponent(path.basename(absHtml))}?capture=1&pass=${encodeURIComponent(opts.pass)}`;
+  const session = await openCaptureSession(url, width, height, configOverride, opts.pass);
 
   try {
     const duration = opts.duration || session.meta.duration || 12.0;
@@ -354,7 +385,7 @@ async function run() {
       const frameB = await session.seekAndCapture(probeT);
       const identical = Buffer.compare(frameA, frameB) === 0;
       const maxDiff = identical ? 0 : 1;
-      console.log(JSON.stringify({ engine: session.engine, width, height, probeT, max_diff: maxDiff, pass: identical }, null, 2));
+      console.log(JSON.stringify({ engine: session.engine, pass: opts.pass, width, height, probeT, max_diff: maxDiff, pass_ok: identical, ok: identical }, null, 2));
       if (!identical) process.exitCode = 2;
     }
 
@@ -377,29 +408,184 @@ async function run() {
       console.log(`[dual-cinema] Wrote 3x2 QA sheet → ${opts.qaSheet}`);
     }
 
+    if (opts.stillsDir) {
+      const outDir = path.resolve(opts.stillsDir);
+      fs.mkdirSync(outDir, { recursive: true });
+      const times = opts.stillTimes
+        ? opts.stillTimes.split(",").map((x) => Number(x.trim())).filter(Number.isFinite)
+        : [0.8, 3.6, 6.8, 10.2].map((t) => Math.min(duration, t));
+      for (let i = 0; i < times.length; i++) {
+        const png = await session.seekAndCapture(times[i]);
+        fs.writeFileSync(path.join(outDir, `still_${String(i).padStart(2, "0")}_${times[i].toFixed(2)}s.png`), png);
+      }
+      console.log(`[dual-cinema] Wrote ${times.length} stills → ${opts.stillsDir}`);
+    }
+
+    if (opts.flickerAudit) {
+      if (!ffmpeg) throw new Error("FFmpeg is required for --flicker-audit.");
+      const nFrames = Math.max(8, Math.min(64, opts.flickerFrames || 32));
+      const auditFps = Math.min(fps, 24);
+      const spanSec = nFrames / auditFps;
+      const defaultStart = Math.max(0.2, Math.min(duration - spanSec - 0.1, duration * 0.28));
+      const startSec = Number.isFinite(opts.flickerStart) ? Math.max(0, opts.flickerStart) : defaultStart;
+      const threshold = opts.flickerThreshold || 28;
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "m3d-flicker-"));
+      try {
+        for (let i = 0; i < nFrames; i++) {
+          const ts = Math.min(duration, startSec + i / auditFps);
+          const png = await session.seekAndCapture(ts);
+          fs.writeFileSync(path.join(tmpDir, `f_${String(i).padStart(3, "0")}.png`), png);
+        }
+
+        // Decode stepped frames to scaled RGB24 raw video for exact second-order temporal flicker analysis
+        const aW = 640;
+        const aH = Math.max(180, Math.round((aW * height) / width / 2) * 2);
+        const dec = spawnSync(
+          ffmpeg,
+          [
+            "-v", "error",
+            "-framerate", String(auditFps),
+            "-i", path.join(tmpDir, "f_%03d.png"),
+            "-vf", `scale=${aW}:${aH}:flags=area`,
+            "-f", "rawvideo",
+            "-pix_fmt", "rgb24",
+            "-",
+          ],
+          { maxBuffer: aW * aH * 3 * (nFrames + 2) }
+        );
+        if (dec.status !== 0 || !dec.stdout?.length) throw new Error("FFmpeg raw decode failed during --flicker-audit.");
+
+        const frameStride = aW * aH * 3;
+        const pxCount = aW * aH;
+        const actualFrames = Math.floor(dec.stdout.length / frameStride);
+        const lumas = [];
+        const frameMeans = [];
+        for (let f = 0; f < actualFrames; f++) {
+          const off = f * frameStride;
+          const lum = new Float32Array(pxCount);
+          let sum = 0;
+          for (let p = 0; p < pxCount; p++) {
+            const b = off + p * 3;
+            const y = 0.2126 * dec.stdout[b] + 0.7152 * dec.stdout[b + 1] + 0.0722 * dec.stdout[b + 2];
+            lum[p] = y;
+            sum += y;
+          }
+          lumas.push(lum);
+          frameMeans.push(sum / pxCount);
+        }
+
+        const maxOsc = new Float32Array(pxCount);
+        const maxAccel = new Float32Array(pxCount);
+        let totalAccelSum = 0;
+        let totalAccelSamples = 0;
+        let singleFrameFlash = false;
+        const cutThreshold = 20.0;
+
+        for (let f = 1; f < actualFrames - 1; f++) {
+          const dPrevMean = frameMeans[f] - frameMeans[f - 1];
+          const dNextMean = frameMeans[f + 1] - frameMeans[f];
+          // Single-frame flash signature: sharp luminance jump up AND immediate drop back down
+          if (Math.abs(dPrevMean) > cutThreshold && Math.abs(dNextMean) > cutThreshold && Math.sign(dPrevMean) === -Math.sign(dNextMean)) {
+            singleFrameFlash = true;
+          }
+          // Skip deliberate hard shot cuts (one-way mean shift) so cut frames don't masquerade as shader flicker
+          const isHardCut = Math.abs(dPrevMean) > 16 && Math.abs(dNextMean) < 6;
+          if (isHardCut) continue;
+
+          const l0 = lumas[f - 1], l1 = lumas[f], l2 = lumas[f + 1];
+          for (let p = 0; p < pxCount; p++) {
+            const dPrev = l1[p] - l0[p];
+            const dNext = l2[p] - l1[p];
+            // Sign-reversing temporal oscillation isolates true flicker/fireflies/strobes from smooth monotonic camera sweeps
+            const osc = dPrev * dNext < 0 ? Math.min(Math.abs(dPrev), Math.abs(dNext)) : 0;
+            if (osc > maxOsc[p]) maxOsc[p] = osc;
+            const accel = Math.abs(dNext - dPrev) * 0.5;
+            if (accel > maxAccel[p]) maxAccel[p] = accel;
+            totalAccelSum += accel;
+          }
+          totalAccelSamples += pxCount;
+        }
+
+        const sorted = Float32Array.from(maxOsc).sort();
+        const p99 = sorted[Math.min(pxCount - 1, Math.floor(pxCount * 0.99))];
+        const maxVal = sorted[pxCount - 1] || 0;
+        let hotPixels = 0;
+        for (let p = 0; p < pxCount; p++) if (maxOsc[p] > threshold) hotPixels++;
+        const hotRatioPct = (hotPixels / pxCount) * 100;
+        const meanAccel = totalAccelSamples ? totalAccelSum / totalAccelSamples : 0;
+
+        // Render Inferno/Thermal Flicker Heatmap PNG overlaid onto darkened mid-frame geometry
+        const midLum = lumas[Math.floor(actualFrames / 2)];
+        const heatRgb = Buffer.alloc(pxCount * 3);
+        for (let p = 0; p < pxCount; p++) {
+          const base = midLum[p] * 0.28;
+          const norm = Math.min(1.0, maxOsc[p] / Math.max(threshold * 1.4, 1));
+          let hr = 0, hg = 0, hb = 0;
+          if (norm > 0.08) {
+            if (norm < 0.35) {
+              const u = (norm - 0.08) / 0.27;
+              hr = 90 * u; hg = 20 * u; hb = 180 * u;
+            } else if (norm < 0.7) {
+              const u = (norm - 0.35) / 0.35;
+              hr = 90 + 165 * u; hg = 20 + 95 * u; hb = 180 * (1 - u);
+            } else {
+              const u = (norm - 0.7) / 0.3;
+              hr = 255; hg = 115 + 140 * u; hb = 210 * u;
+            }
+          }
+          const mixA = Math.min(0.92, norm * 1.25);
+          heatRgb[p * 3] = Math.min(255, Math.round(base * (1 - mixA) + hr * mixA));
+          heatRgb[p * 3 + 1] = Math.min(255, Math.round(base * (1 - mixA) + hg * mixA));
+          heatRgb[p * 3 + 2] = Math.min(255, Math.round(base * (1 - mixA) + hb * mixA));
+        }
+
+        const outHeat = path.resolve(opts.flickerAudit);
+        fs.mkdirSync(path.dirname(outHeat), { recursive: true });
+        const enc = spawnSync(
+          ffmpeg,
+          ["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${aW}x${aH}`, "-i", "-", "-frames:v", "1", outHeat],
+          { input: heatRgb }
+        );
+        if (enc.status !== 0) throw new Error("FFmpeg heatmap PNG encode failed.");
+
+        const verdict = singleFrameFlash || hotRatioPct > 1.5 ? "FAIL" : hotRatioPct > 0.35 || p99 > threshold * 0.85 ? "WARN" : "PASS";
+        const report = {
+          mode: "flicker-audit",
+          metric: "sign-reversing-oscillation",
+          engine: session.engine,
+          frames_analyzed: actualFrames,
+          start_sec: Number(startSec.toFixed(3)),
+          audit_fps: auditFps,
+          analysis_resolution: `${aW}x${aH}`,
+          threshold_luma: threshold,
+          mean_temporal_accel: Number(meanAccel.toFixed(3)),
+          p99_flicker_luma: Number(p99.toFixed(2)),
+          max_flicker_luma: Number(maxVal.toFixed(2)),
+          hot_pixel_ratio_pct: Number(hotRatioPct.toFixed(4)),
+          single_frame_flash_detected: singleFrameFlash,
+          verdict,
+          heatmap_path: outHeat,
+        };
+        console.log(JSON.stringify(report, null, 2));
+        if (verdict === "FAIL") process.exitCode = 4;
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
+    }
+
     if (opts.out) {
       if (!ffmpeg) throw new Error("FFmpeg is required for MP4 export.");
       fs.mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
       const totalFrames = Math.max(1, Math.round(duration * fps));
-      console.log(`[dual-cinema] Rendering ${totalFrames} frames (${width}x${height} @ ${fps}fps, engine=${session.engine}) → ${opts.out}`);
+      const outPath = path.resolve(opts.out);
+      const isWebm = path.extname(outPath).toLowerCase() === ".webm";
+      console.log(`[dual-cinema] Rendering ${totalFrames} frames (${width}x${height} @ ${fps}fps, pass=${opts.pass}, engine=${session.engine}) → ${opts.out}`);
 
-      const ff = spawn(
-        ffmpeg,
-        [
-          "-y",
-          "-f", "image2pipe",
-          "-vcodec", "png",
-          "-r", String(fps),
-          "-i", "-",
-          "-c:v", "libx264",
-          "-preset", "medium",
-          "-crf", String(opts.crf),
-          "-pix_fmt", "yuv420p",
-          "-movflags", "+faststart",
-          path.resolve(opts.out),
-        ],
-        { stdio: ["pipe", "inherit", "inherit"] }
-      );
+      const ffArgs = isWebm
+        ? ["-y", "-f", "image2pipe", "-vcodec", "png", "-r", String(fps), "-i", "-", "-c:v", "libvpx-vp9", "-crf", String(opts.crf + 8), "-b:v", "0", "-pix_fmt", "yuv420p", outPath]
+        : ["-y", "-f", "image2pipe", "-vcodec", "png", "-r", String(fps), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", String(opts.crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", outPath];
+
+      const ff = spawn(ffmpeg, ffArgs, { stdio: ["pipe", "inherit", "inherit"] });
 
       for (let i = 0; i < totalFrames; i++) {
         const t = i / fps;

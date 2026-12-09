@@ -1,10 +1,10 @@
 ---
 name: ai-glb-to-webgpu
-description: "End-to-end pipeline turning bloated 15-40MB AI-generated 3D models (Tripo, Meshy, Hunyuan3D, Rodin) into ~1.0MB 60fps mobile-ready WebGPU/WebGL2 GLB hero assets: gltf-transform Meshopt + WebP/KTX2 (1024px) compression CLI recipe, A-D mobile budget table, center/ground normalization, 5 studio light-tent presets, and Motion3D's zero-login browser GLB viewer/compressor companion. Use when shipping AI-generated 3D meshes on landing pages or e-commerce stages; not for sculptural CAD modeling."
+description: "End-to-end pipeline (v3.1) turning bloated 15-40MB AI-generated 3D models (Tripo, Meshy, Hunyuan3D, Rodin) into ~1.0MB 60fps mobile-ready WebGPU/WebGL2 studio hero assets: gltf-transform Meshopt + WebP/KTX2 (1024px) compression CLI, A-D mobile budget table, center/ground normalization, rigid-body Precomputed Studio Lighting (.bake multi-bounce radiosity + contact occlusion cache eliminating plastic clay look without runtime raytracing stutter), 5 studio light-tent presets, and Motion3D's zero-login browser GLB viewer/compressor + baker. Use when shipping AI-generated 3D meshes on landing pages or e-commerce stages; not for sculptural CAD modeling."
 license: MIT
 metadata:
   author: Motion3D
-  version: "3.0.0"
+  version: "3.1.0"
   pillar: assets-tools
   category: agent-skills-other
   difficulty: beginner
@@ -23,11 +23,11 @@ metadata:
     - webgpu
 ---
 
-# AI GLB to WebGPU — 40MB AI 3D Model → ~1.0MB 60fps Mobile Hero Pipeline
+# AI GLB to WebGPU (v3.1) — 40MB AI 3D Model → ~1.0MB Studio-Baked 60fps Hero Pipeline
 
-> **Free MIT AI-3D Production Pipeline Skill (`Assets & Tools` / `agent-skills-other` · `Meshopt + WebP/KTX2` · `60fps` · MIT)**
-> AI 3D generators (**Tripo, Meshy, Hunyuan3D, Rodin**) routinely export `15 MB – 40 MB` `.glb` files with `200k–500k` raw triangles, uncompressed `4096×4096` PNG PBR maps, floating pivot origins, and broken mobile frame rates. This skill turns any raw AI GLB into a **`~1.0 MB` Grade-A mobile hero** ready for `WebGPURenderer` / WebGL2 with deterministic center/ground normalization and 5 studio light-tent presets.
-> *中文触发提示：把 Tripo / Meshy / Hunyuan3D / Rodin 生成的 15–40MB 臃肿 AI 3D 模型压缩并标准化为约 1.0MB 的 60fps 移动端 WebGPU/WebGL2 首屏资产（`gltf-transform` Meshopt + 1024px WebP/KTX2 一键流水线、A–D 移动端预算分级、居中落地归一化、5 套影棚灯箱预设与零登录在线 GLB 检测压缩器）。*
+> **Free MIT AI-3D Production Pipeline Skill (`Assets & Tools` / `agent-skills-other` · `Meshopt + WebP/KTX2 + .bake Radiosity` · `60fps` · MIT)**
+> AI 3D generators (**Tripo, Meshy, Hunyuan3D, Rodin**) routinely export `15 MB – 40 MB` `.glb` files with `200k–500k` raw triangles, uncompressed `4096×4096` PNG PBR maps, floating pivot origins, and a flat **"plastic gray model"** look under real-time lighting. This skill turns any raw AI GLB into a **`~1.0 MB` Grade-A mobile hero** with deterministic center/ground normalization, **rigid-body Precomputed Studio Lighting (`.bake` multi-bounce radiosity + contact shadow cache)**, and 5 studio light-tent presets.
+> *中文触发提示：把 Tripo / Meshy / Hunyuan3D / Rodin 生成的 15–40MB 臃肿 AI 3D 模型压缩并标准化为约 1.0MB 的 60fps 移动端 WebGPU/WebGL2 影棚级首屏资产（v3.1 新增刚体商品 Precomputed Lighting `.bake` 多弹跳间接光与接触阴影缓存，彻底告别塑料灰模感且避免线上现场光追卡死）。*
 
 ---
 
@@ -166,7 +166,27 @@ Every preset drives procedural `PMREMGenerator` softbox panels + 3-point lights 
 
 ---
 
-## 6. Reference Files
+## 6. Rigid-Body Precomputed Studio Lighting (`.bake` Multi-Bounce Cache — New in v3.1)
+
+Even after compressing a Tripo/Meshy GLB to `~1.0 MB`, standard real-time WebGL/WebGPU lighting still looks **"plastic"** because single-bounce directional lights lack cavity self-shadowing, multi-bounce diffuse inter-reflection (radiosity), and grounded plinth contact occlusion.
+
+**Why Precompute Offline into `.bake` Instead of Live Raytracing on Visit?**
+- Live BVH raytracing in a visitor's browser freezes mobile devices and blows LCP.
+- For **rigid-body products** (sneakers, headphones, watches, bottles, ceramics, sculptures on turntables), geometry never deforms — so you bake **once** (locally in Motion3D's `GLB Viewer & Compressor` or via `PrecomputedRadiosity` + `SelfShadowVisibilityMasks` + `ContactOcclusion` from MIT `three-advanced-techniques`), ship a lightweight **`model.bake` binary cache (`~30–180 KB`)** alongside `hero-opt.glb`, and shade dynamic moving lights + rotating turntables at **60fps (`~1.4ms` CPU)**.
+
+### Binary `.bake` Cache Contract (`M3DB` v1)
+Exported directly from [`/tools/glb-viewer-and-compressor/`](https://motion3d.dev/tools/glb-viewer-and-compressor/) with zero server upload:
+1. **Header (16 bytes):** Magic `M3DB`, version `1`, `vertexCount`, `bounces` (default `2`), `flags` (AO + Multi-Bounce Radiosity + Plinth Contact Map).
+2. **Vertex Lighting Payload:** Quantized `Uint8` per-vertex `[bounceR, bounceG, bounceB, cavityAO]` (`4 bytes/vertex` → a 25k-vertex Grade-A hero weighs only `~100 KB` raw / `~42 KB gz`).
+3. **Contact Shadow Plane (64×64 `Uint8` = `4 KB`):** Baked floor/plinth ambient contact occlusion aligned to the normalized `y = 0` footprint.
+4. **Runtime Application (WebGPU TSL & WebGL2 Compatible):** Bind the loaded `.bake` buffer as vertex attribute `aStudioBake` (or `color` attribute multiplier) feeding **only the indirect/ambient light path** (`builtinAOContext` on WebGPU TSL, or ambient/hemisphere modulation on WebGL2) so direct key specular highlights stay sharp and never turn muddy grey!
+
+> **Constraint:** `.bake` Precomputed Lighting applies strictly to **rigid / indexed static meshes** (never skinned character rigs). Always bundle `model.bake` beside `hero-opt.glb` as a static asset — never trigger live BVH baking on customer page load.
+
+---
+
+## 7. Reference Files
 
 - [`references/optimize-ai-glb.sh`](references/optimize-ai-glb.sh) — Production bash CLI compressing raw AI `.glb` models via `@gltf-transform/cli` (`weld → simplify → prune → dedup → 1024px WebP/KTX2 → meshopt`) with automatic before/after KB report and A–D grade check.
 - [`references/webgpu-glb-hero.html`](references/webgpu-glb-hero.html) — 100% offline standalone studio hero + real binary GLB 2.0 A–D auditor (drag-and-drop any `.glb`) + live interactive 60fps 3D stage with all 5 Studio Light-Tent presets.
+- [`references/THIRD_PARTY_NOTICE.txt`](references/THIRD_PARTY_NOTICE.txt) — MIT notices (`three-advanced-techniques`, `three-mesh-bvh`, `three`).

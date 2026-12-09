@@ -85,13 +85,22 @@
     .shot-card {
       position: absolute;
       left: 0;
-      max-width: min(720px, 84vw);
+      max-width: min(560px, 46vw);
+      padding: 20px 26px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(5, 7, 13, 0.72) 0%, rgba(5, 7, 13, 0.36) 72%, rgba(5, 7, 13, 0) 100%);
       will-change: transform, opacity;
       opacity: 0;
       transform: translate3d(0, 26px, 0);
     }
     .shot-card.centered {
       left: 50%;
+      max-width: min(680px, 84vw);
+      padding: 40px 56px;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      background: radial-gradient(ellipse at center, rgba(6, 8, 14, 0.86) 0%, rgba(6, 8, 14, 0.48) 54%, transparent 78%);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -185,6 +194,14 @@
       transition: opacity 200ms ease;
     }
     body.is-capture .control-dock { display: none !important; }
+    body.is-pass-mode .typo-layer { display: none !important; }
+    .pass-group { display: inline-flex; gap: 4px; padding-left: 4px; border-left: 1px solid var(--hairline); }
+    .pass-btn {
+      appearance: none; border: 1px solid var(--hairline); background: rgba(255,255,255,0.05);
+      color: var(--ink-muted); border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; cursor: pointer;
+    }
+    .pass-btn.is-active { background: rgba(216,248,107,0.2); border-color: var(--accent); color: var(--accent); }
     .dock-btn {
       appearance: none;
       border: 1px solid var(--hairline);
@@ -268,6 +285,12 @@
   <div class="control-dock" id="controlDock">
     <button class="dock-btn primary" id="takeControlBtn" type="button">Take Control (Orbit 3D)</button>
     <input class="scrubber" id="timelineScrubber" type="range" min="0" max="12" step="0.01" value="0" aria-label="Scrub cinema timeline" />
+    <div class="pass-group" id="passGroup" role="group" aria-label="Render pass">
+      <button class="pass-btn is-active" data-pass="beauty" type="button">Beauty</button>
+      <button class="pass-btn" data-pass="clay" type="button">Clay</button>
+      <button class="pass-btn" data-pass="depth" type="button">Depth</button>
+      <button class="pass-btn" data-pass="normal" type="button">Normal</button>
+    </div>
     <span class="dock-hint" id="dockHint">Drag canvas or scrub timeline</span>
   </div>
 
@@ -294,10 +317,15 @@
     const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.__KINO_CONFIG_OVERRIDE__ || {});
     const DURATION = Number(CONFIG.duration) > 0 ? Number(CONFIG.duration) : 12.0;
     const FPS = Number(CONFIG.fps) > 0 ? Number(CONFIG.fps) : 60;
-    const IS_CAPTURE = Boolean(window.__HEADLESS_CAPTURE__) || new URLSearchParams(location.search).get("capture") === "1";
+    const urlParams = new URLSearchParams(location.search);
+    const IS_CAPTURE = Boolean(window.__HEADLESS_CAPTURE__) || urlParams.get("capture") === "1";
     const REDUCED_MOTION = !IS_CAPTURE && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const PASS_MAP = { beauty: 0, clay: 1, depth: 2, normal: 3 };
+    let activePass = String(window.__KINO_PASS__ || urlParams.get("pass") || CONFIG.renderPass || "beauty").toLowerCase();
+    if (!(activePass in PASS_MAP)) activePass = "beauty";
 
     if (IS_CAPTURE) document.body.classList.add("is-capture");
+    if (activePass !== "beauty") document.body.classList.add("is-pass-mode");
     if (CONFIG.accentHex) document.documentElement.style.setProperty("--accent", CONFIG.accentHex);
 
     // Apply brand text once
@@ -371,6 +399,7 @@
       uniform float uAperture;
       uniform float uConePower;
       uniform vec3 uAccent;
+      uniform int uRenderPass; // 0=beauty, 1=clean-clay, 2=linear-depth, 3=view-normal
 
       mat2 rot2(float a) {
         float c = cos(a), s = sin(a);
@@ -402,20 +431,20 @@
         float ringA = sdTorus(q, vec2(1.06, 0.135));
         if (ringA < res.x) res = vec2(ringA, 1.0);
 
-        // Counter-rotating optical sapphire gimbal ring
+        // Counter-rotating optical sapphire gimbal ring (smooth cinema cadence — eliminates 24fps strobing)
         vec3 q2 = q;
-        q2.xy *= rot2(0.7854 + uTime * 0.7854);
-        float ringB = sdTorus(q2, vec2(0.76, 0.075));
+        q2.xy *= rot2(0.7854 + uTime * 0.36);
+        float ringB = sdTorus(q2, vec2(0.78, 0.088));
         if (ringB < res.x) res = vec2(ringB, 2.0);
 
         // Inner chamfered prism core
         vec3 q3 = q;
-        q3.xz *= rot2(-uTime * 1.0472);
-        float core = sdRoundBox(q3, vec3(0.34, 0.34, 0.34), 0.09);
+        q3.xz *= rot2(-uTime * 0.45);
+        float core = sdRoundBox(q3, vec3(0.35, 0.35, 0.35), 0.10);
         if (core < res.x) res = vec2(core, 1.0);
 
-        // Precision emissive energy meridian
-        float halo = sdTorus(q3.xzy, vec2(0.54, 0.024));
+        // Precision emissive energy meridian (anti-aliased thickness avoids subpixel fireflies)
+        float halo = sdTorus(q3.xzy, vec2(0.54, 0.038));
         if (halo < res.x) res = vec2(halo, 3.0);
 
         return res;
@@ -506,13 +535,13 @@
           float metal = 0.82;
 
           if (matId > 1.5 && matId < 2.5) {
-            // Optical sapphire ring
+            // Optical sapphire ring (grazing roughness floor prevents needle-thin specular strobe)
             baseCol = vec3(0.24, 0.42, 0.64);
-            rough = 0.08;
-            metal = 0.18;
+            rough = 0.22;
+            metal = 0.24;
           } else if (matId > 2.5 && matId < 3.5) {
-            // Emissive accent filament
-            col = uAccent * 3.6;
+            // Emissive accent filament with soft-knee radiance cap (Law 1: Pre-MSAA clamp <= 14.0)
+            col = min(uAccent * 2.15, vec3(14.0));
             matId = 99.0;
           } else if (matId > 3.5) {
             // Dark architectural basalt studio floor with deterministic analytical AA grid (zero fwidth UB)
@@ -530,15 +559,21 @@
             vec3 hRim = normalize(rimDir + v);
             float diffKey = max(dot(n, keyDir), 0.0) * sh;
             float diffRim = max(dot(n, rimDir), 0.0);
-            float specPow = mix(128.0, 14.0, rough);
-            float specKey = pow(max(dot(n, hKey), 0.0), specPow) * sh;
-            float specRim = pow(max(dot(n, hRim), 0.0), specPow * 0.7);
+            // Law 2: Soft-knee metallic glint cap + grazing-angle roughness damping
+            float grazing = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+            float safeRough = clamp(rough + grazing * 0.18, 0.18, 0.95);
+            float specPow = mix(56.0, 12.0, safeRough);
+            float rawSpecKey = pow(max(dot(n, hKey), 0.0), specPow) * sh;
+            float rawSpecRim = pow(max(dot(n, hRim), 0.0), specPow * 0.7);
+            float specKey = rawSpecKey / (1.0 + rawSpecKey * 0.35);
+            float specRim = rawSpecRim / (1.0 + rawSpecRim * 0.35);
 
             vec3 f0 = mix(vec3(0.04), baseCol, metal);
             vec3 diff = baseCol * (1.0 - metal) * (diffKey * keyCol + diffRim * rimCol * 0.45 + vec3(0.09, 0.12, 0.18) * ao);
-            vec3 spec = (f0 + (1.0 - f0) * fres) * (specKey * keyCol * 1.15 + specRim * rimCol * 0.95);
+            vec3 spec = (f0 + (1.0 - f0) * fres) * (specKey * keyCol * 1.05 + specRim * rimCol * 0.85);
             vec3 envRefl = mix(vec3(0.03, 0.04, 0.07), vec3(0.32, 0.44, 0.62), smoothstep(-0.2, 0.9, reflect(rd, n).y));
-            col = (diff + spec + envRefl * (f0 + fres * 0.6) * ao * (1.0 - rough * 0.65));
+            // Law 1: Pre-MSAA HDR luminance clamp <= 14.0
+            col = min(diff + spec + envRefl * (f0 + fres * 0.55) * ao * (1.0 - safeRough * 0.65), vec3(14.0));
 
             // Distance fog into studio horizon
             float fog = 1.0 - exp(-0.0085 * t * t);
@@ -564,8 +599,8 @@
             vol += edge * atten * 0.032;
           }
         }
-        col += vec3(0.68, 0.82, 1.0) * vol * uConePower;
-        col += uAccent * clamp(glowAccum * 0.16, 0.0, 0.38);
+        col += vec3(0.68, 0.82, 1.0) * vol * uConePower * 0.78;
+        col += mix(vec3(0.82, 0.92, 1.0), uAccent, 0.65) * clamp(glowAccum * 0.052, 0.0, 0.16);
 
         return vec4(col, t > 0.0 ? t : 24.0);
       }
@@ -580,32 +615,95 @@
 
         vec3 baseRd = normalize(forward * uFov + right * uv.x + up * uv.y);
 
+        // Multi-Pass AI-Video Control Masters (1=Clean Clay anti-bleed, 2=Linear Depth, 3=View Normal)
+        if (uRenderPass > 0) {
+          float t = 0.0;
+          float matId = -1.0;
+          for (int i = 0; i < 96; i++) {
+            vec3 p = uCamPos + baseRd * t;
+            vec2 hit = mapScene(p);
+            if (hit.x < 0.0014) { matId = hit.y; break; }
+            t += hit.x * 0.88;
+            if (t > 26.0) break;
+          }
+          // Analytical floor-plane intersection fallback eliminates grazing-ray horizon craters behind rings
+          if (matId <= 0.0 && baseRd.y < -1e-4) {
+            float tf = (-1.38 - uCamPos.y) / baseRd.y;
+            if (tf > 0.0 && tf < 32.0) { t = tf; matId = 4.0; }
+          }
+          if (uRenderPass == 2) {
+            // Camera-anchored linear view-space depth (near=white, far=black, sky=0.0, zero tone-mapping distortion)
+            if (matId <= 0.0) { fragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
+            vec3 p = uCamPos + baseRd * t;
+            float viewDepth = dot(p - uCamPos, forward);
+            float camDist = length(uCamPos - vec3(0.0, 0.14, 0.0));
+            float dNear = max(0.35, camDist - 1.75);
+            float dFar = camDist + 8.5;
+            float d = clamp((viewDepth - dNear) / max(0.5, dFar - dNear), 0.0, 1.0);
+            float v = 1.0 - d;
+            fragColor = vec4(vec3(v), 1.0);
+            return;
+          }
+          if (uRenderPass == 3) {
+            // View-space RGB normal (ControlNet convention: X right, Y up, Z toward camera; sky=#8080ff)
+            if (matId <= 0.0) { fragColor = vec4(0.5, 0.5, 1.0, 1.0); return; }
+            vec3 p = uCamPos + baseRd * t;
+            vec3 n = matId > 3.5 ? vec3(0.0, 1.0, 0.0) : calcNormal(p);
+            vec3 vn = normalize(vec3(dot(n, right), dot(n, up), -dot(n, forward)));
+            fragColor = vec4(vn * 0.5 + 0.5, 1.0);
+            return;
+          }
+          // uRenderPass == 1: Clean Clay (uniform matte alabaster, linear-space horizon fog dissolve, zero bleed)
+          vec3 clayBgLin = vec3(0.625, 0.658, 0.715);
+          if (matId <= 0.0) { fragColor = vec4(pow(clayBgLin, vec3(1.0 / 2.2)), 1.0); return; }
+          vec3 p = uCamPos + baseRd * t;
+          vec3 n = matId > 3.5 ? vec3(0.0, 1.0, 0.0) : calcNormal(p);
+          float ao = matId > 3.5 ? 1.0 : calcAO(p, n);
+          vec3 keyDir = normalize(vec3(0.55, 0.88, 0.42));
+          vec3 fillDir = normalize(vec3(-0.72, 0.46, -0.58));
+          float sh = mix(0.64, 1.0, calcSoftShadow(p + n * 0.015, keyDir));
+          float diff = max(dot(n, keyDir), 0.0) * 0.52 * sh + max(dot(n, fillDir), 0.0) * 0.20 + (0.40 + 0.12 * n.y) * ao;
+          vec3 clayCol = vec3(0.68, 0.70, 0.74) * clamp(diff, 0.36, 1.04);
+          float fog = 1.0 - exp(-0.0085 * t * t);
+          clayCol = mix(clayCol, clayBgLin, fog);
+          fragColor = vec4(pow(clamp(clayCol, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+          return;
+        }
+
         // Center ray establishes exact optical depth for deterministic DoF Circle of Confusion
         vec4 centerSample = renderRay(uCamPos, baseRd);
         float coc = clamp(abs(centerSample.a - uFocusDist) * uAperture, 0.0, 0.022);
         vec3 accum = centerSample.rgb;
 
-        // 4-tap deterministic golden-ring bokeh aperture when out of focus
-        if (coc > 0.0012) {
+        // 4-tap deterministic golden-ring bokeh + smooth subpixel anti-aliasing blend (no hard coc pop)
+        float dofBlend = smoothstep(0.0006, 0.0035, coc);
+        if (dofBlend > 0.001) {
           const vec2 TAPS[4] = vec2[4](
             vec2( 0.866,  0.500),
             vec2(-0.500,  0.866),
             vec2(-0.866, -0.500),
             vec2( 0.500, -0.866)
           );
+          vec3 bokehSum = centerSample.rgb;
           for (int k = 0; k < 4; k++) {
             vec2 off = TAPS[k] * coc;
-            vec3 tapRo = uCamPos + (right * off.x + up * off.y) * 2.2;
+            vec3 tapRo = uCamPos + (right * off.x + up * off.y) * 2.0;
             vec3 focusPt = uCamPos + baseRd * uFocusDist;
             vec3 tapRd = normalize(focusPt - tapRo);
-            accum += renderRay(tapRo, tapRd).rgb;
+            bokehSum += renderRay(tapRo, tapRd).rgb;
           }
-          accum *= 0.2;
+          accum = mix(centerSample.rgb, bokehSum * 0.2, dofBlend);
         }
 
-        // Gentle cinematic vignette + ACES filmic tone map + gamma
-        float vig = 1.0 - 0.34 * dot(uv, uv);
-        vec3 col = acesToneMap(accum * vig * 1.12);
+        // Law 1 & Law 5: Pre-resolve clamp + Cool-Shadow / Warm-Highlight split-tone film grade + ACES
+        float vig = 1.0 - 0.32 * dot(uv, uv);
+        vec3 clamped = min(accum * vig * 1.10, vec3(14.0));
+        vec3 col = acesToneMap(clamped);
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        vec3 coolShadows = col * vec3(0.90, 0.96, 1.08);
+        vec3 warmHighlights = col * vec3(1.06, 1.01, 0.93);
+        col = mix(mix(col, coolShadows, smoothstep(0.42, 0.0, luma) * 0.36), warmHighlights, smoothstep(0.45, 1.0, luma) * 0.24);
+        col = clamp(col, 0.0, 1.0);
         col = pow(col, vec3(1.0 / 2.2));
         fragColor = vec4(col, 1.0);
       }
@@ -640,6 +738,7 @@
       aperture: gl.getUniformLocation(prog, "uAperture"),
       conePower: gl.getUniformLocation(prog, "uConePower"),
       accent: gl.getUniformLocation(prog, "uAccent"),
+      renderPass: gl.getUniformLocation(prog, "uRenderPass"),
     };
 
     // Cached layout size (zero layout reads inside rAF)
@@ -678,21 +777,21 @@
     function evaluateDirectorShot(tRaw) {
       const t = Math.max(0, Math.min(DURATION, tRaw));
       if (t < 2.8) {
-        // Shot 1: Low-angle macro dolly across brushed bevels + shallow DoF rack
+        // Shot 1: Low-angle macro dolly across brushed bevels — offset hero right for clean 35/65 negative space
         const u = easeOutExpo(t / 2.8);
-        const az = lerp(-0.55, 0.12, u);
-        const r = lerp(2.15, 2.55, u);
+        const az = lerp(0.18, 0.62, u);
+        const r = lerp(2.65, 3.05, u);
         _shotOut.shotIndex = 1;
         _shotOut.camPos[0] = Math.sin(az) * r;
-        _shotOut.camPos[1] = lerp(-0.35, 0.08, u);
+        _shotOut.camPos[1] = lerp(-0.18, 0.16, u);
         _shotOut.camPos[2] = Math.cos(az) * r;
-        _shotOut.camTarget[0] = 0.24;
-        _shotOut.camTarget[1] = 0.12;
+        _shotOut.camTarget[0] = -0.62;
+        _shotOut.camTarget[1] = 0.08;
         _shotOut.camTarget[2] = 0.0;
-        _shotOut.fov = 1.85;
-        _shotOut.focusDist = lerp(1.65, 2.38, smooth(0.1, 0.85, t / 2.8));
-        _shotOut.aperture = 0.015;
-        _shotOut.conePower = lerp(0.55, 1.15, u);
+        _shotOut.fov = 1.72;
+        _shotOut.focusDist = lerp(2.25, 2.95, smooth(0.1, 0.85, t / 2.8));
+        _shotOut.aperture = 0.013;
+        _shotOut.conePower = lerp(0.45, 0.95, u);
       } else if (t < 6.0) {
         // Shot 2: Beat-synced cut to wide hero 3/4 reveal with overhead volumetric shaft
         const u = (t - 2.8) / 3.2;
@@ -728,22 +827,22 @@
         _shotOut.aperture = 0.011;
         _shotOut.conePower = 1.1;
       } else {
-        // Shot 4: Centered brand lockup pull-back
+        // Shot 4: Centered brand lockup pull-back with shallow soft backdrop defocus
         const u = (t - 9.2) / Math.max(0.01, DURATION - 9.2);
         const e = easeOutExpo(u);
         const az = lerp(-0.18, 0.08, e);
-        const r = lerp(3.95, 4.75, e);
+        const r = lerp(4.75, 5.55, e);
         _shotOut.shotIndex = 4;
         _shotOut.camPos[0] = Math.sin(az) * r;
-        _shotOut.camPos[1] = lerp(0.55, 0.36, e);
+        _shotOut.camPos[1] = lerp(0.62, 0.42, e);
         _shotOut.camPos[2] = Math.cos(az) * r;
         _shotOut.camTarget[0] = 0.0;
-        _shotOut.camTarget[1] = 0.14;
+        _shotOut.camTarget[1] = 0.28;
         _shotOut.camTarget[2] = 0.0;
-        _shotOut.fov = 1.42;
-        _shotOut.focusDist = r;
-        _shotOut.aperture = 0.003;
-        _shotOut.conePower = 1.25;
+        _shotOut.fov = 1.38;
+        _shotOut.focusDist = r * 0.72;
+        _shotOut.aperture = 0.012;
+        _shotOut.conePower = 0.85;
       }
       return _shotOut;
     }
@@ -826,9 +925,23 @@
       gl.uniform1f(U.aperture, aperture);
       gl.uniform1f(U.conePower, useInteractiveCamera ? 1.2 : shot.conePower);
       gl.uniform3f(U.accent, accentRgb[0], accentRgb[1], accentRgb[2]);
+      gl.uniform1i(U.renderPass, PASS_MAP[activePass] || 0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      updateTypography(t, shot.shotIndex, useInteractiveCamera);
+      if (activePass === "beauty") updateTypography(t, shot.shotIndex, useInteractiveCamera);
+    }
+
+    const passButtons = Array.from(document.querySelectorAll("[data-pass]"));
+    function setPass(nextPass) {
+      const normalized = String(nextPass || "beauty").toLowerCase();
+      activePass = normalized in PASS_MAP ? normalized : "beauty";
+      document.body.classList.toggle("is-pass-mode", activePass !== "beauty");
+      for (const b of passButtons) b.classList.toggle("is-active", b.dataset.pass === activePass);
+      drawFrame(currentTime, interactiveMode);
+    }
+    for (const b of passButtons) {
+      b.addEventListener("click", () => setPass(b.dataset.pass));
+      b.classList.toggle("is-active", b.dataset.pass === activePass);
     }
 
     function setInteractiveMode(next) {
@@ -902,6 +1015,10 @@
       height: 1080,
       fps: FPS,
       duration: DURATION,
+      setPass(nextPass) {
+        setPass(nextPass);
+        gl.finish();
+      },
       seek(tSec) {
         stopLoop();
         interactiveMode = false;

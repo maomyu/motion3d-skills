@@ -1,10 +1,10 @@
 ---
 name: threejs-dual-cinema
-description: "One Codebase, Dual Delivery: author ONE deterministic Three.js / WebGPU / WebGL2 scene implementing window.__KINO_RENDER__.seek(t) (max_diff === 0) that renders zero-cost 4K/1080p 60fps launch trailers via Playwright + FFmpeg (volumetric lighting, DoF rack focus, beat-synced cuts, crisp HTML typography with zero AI video warping) AND unlocks via 'Take Control' into an interactive 60fps 3D hero website. Use when shipping both a product launch film and an interactive 3D landing hero from one brief or reference image; not for raw camera footage editing."
+description: "One Codebase, Three Deliverables (v3.2): author ONE deterministic Three.js r187+ WebGPU/TSL or WebGL2 scene implementing window.__KINO_RENDER__.seek(t) (max_diff === 0) + --pass beauty|clay|depth|normal that delivers (1) an interactive 60fps 3D hero website via 'Take Control', (2) zero-cost 4K/1080p 60fps launch trailers via Playwright/FFmpeg or browser WebCodecs, AND (3) anti-bleed Clean Clay / Linear Depth / View Normal AI-video 3D camera control masters for Seedance, ComfyUI & Kling. Includes AI-Reference Look-Dev Loop, 18 WebGPU/TSL optics laws, and --flicker-audit gate."
 license: MIT
 metadata:
   author: Motion3D
-  version: "3.0.0"
+  version: "3.2.0"
   pillar: assets-tools
   category: agent-skills-other
   difficulty: intermediate
@@ -20,11 +20,11 @@ metadata:
     - playwright-ffmpeg
 ---
 
-# Three.js Dual Cinema — One Codebase, Dual Delivery (4K 60fps MP4 + Interactive 3D Hero)
+# Three.js Dual Cinema (v3.2) — One Codebase, Three Deliverables (Interactive 3D Hero + 4K Cinema + AI-Video Control Master)
 
-> **Free MIT Dual-Delivery Pipeline Skill (`Assets & Tools` / `agent-skills-other` · `4K 60fps + 60fps Web` · MIT)**
-> Stop maintaining separate After Effects projects, hallucinating AI video generators, and static landing pages. From **1 reference image or product brief**, author **one deterministic 3D scene** implementing `window.__KINO_RENDER__.seek(t)` (`max_diff === 0`) that outputs BOTH a **$0 4K/1080p 60fps trailer MP4** (volumetric light shafts, depth-of-field rack focus, beat-synced camera cuts, pixel-crisp HTML/WebGL typography with **zero AI video warping**) AND a live **"Take Control"** interactive 60fps 3D website hero.
-> *中文触发提示：一套 3D 代码双端交付——同一套确定性 Three.js / WebGPU / WebGL2 场景（`window.__KINO_RENDER__.seek(t)`，`max_diff === 0`），既能用 Playwright + FFmpeg 零成本直出 4K / 1080p 60fps 电影级宣传片（体积光、景深焦点切换、卡点剪辑、零 AI 畸变文字），又能点击「Take Control」无缝解锁为 60fps 交互式 3D 官网首屏。*
+> **Free MIT Tri-Delivery Pipeline Skill (`Assets & Tools` / `agent-skills-other` · `4K 60fps + 60fps Web + AI-Video Clay/Depth/Normal` · `WebGPU/TSL + WebCodecs` · MIT)**
+> Stop maintaining separate After Effects projects, hallucinating AI video camera gacha, and fragile WebGL2 `onBeforeCompile` hacks. From **1 reference image or product brief**, author **one deterministic Three.js r187+ WebGPU/TSL scene** implementing `window.__KINO_RENDER__.seek(t)` (`max_diff === 0`) + `--pass beauty|clay|depth|normal` that outputs ALL THREE: (1) a live **"Take Control"** interactive 60fps 3D website hero, (2) a **$0 4K/1080p 60fps final trailer** (CLI Playwright+FFmpeg or browser WebCodecs at `/tools/4k-cinema-recorder/`), AND (3) **anti-bleed Clean Clay / Linear Depth / View Normal AI-video 3D camera control masters** for **Seedance 2.5, ComfyUI & Kling** (also available zero-CLI at `/tools/3d-camera-previs/`).
+> *中文触发提示：一码三端交付（v3.2）——同一份确定性 Three.js 代码同时交付「60fps 互动 3D 官网首屏 + 4K 成品预告片 + AI 视频重绘防透底 3D 运镜母带（`--pass beauty|clay|depth|normal`）」，内置 AI 参考图 5 维 Look-Dev 闭环、18 条光学排雷铁律与 `--flicker-audit` 动态闪烁热力图门禁。*
 
 ---
 
@@ -90,11 +90,43 @@ node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
   skills/threejs-dual-cinema/references/dual-cinema-starter.html \
   --qa-sheet out/dual-cinema-qa.png
 
+# 2b. Temporal Flicker Regression Gate (24-48 stepped high-motion frames -> heatmap PNG + JSON verdict)
+node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
+  skills/threejs-dual-cinema/references/dual-cinema-starter.html \
+  --flicker-audit out/flicker-heatmap.png --flicker-frames 32
+
 # 3. Export 1080p 60fps or native 4K (3840x2160) 60fps H.264 master MP4 ($0)
 node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
   skills/threejs-dual-cinema/references/dual-cinema-starter.html \
   --4k --fps 60 --out out/launch-4k-60fps.mp4
+
+# 4. Tri-Delivery AI-Video Control Masters (NEW in v3.2 — Anti-Bleed Clean Clay / Linear Depth / View Normal)
+# Verify determinism (max_diff === 0) across passes & export zero-drop 720p 24fps reference clips for Seedance / ComfyUI / Kling
+node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
+  skills/threejs-dual-cinema/references/dual-cinema-starter.html \
+  --pass clay --verify-determinism
+node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
+  skills/threejs-dual-cinema/references/dual-cinema-starter.html \
+  --width 1280 --height 720 --fps 24 --pass clay --out out/control-clay.mp4
+node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
+  skills/threejs-dual-cinema/references/dual-cinema-starter.html \
+  --width 1280 --height 720 --fps 24 --pass depth --out out/control-depth.mp4
+node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
+  skills/threejs-dual-cinema/references/dual-cinema-starter.html \
+  --width 1280 --height 720 --fps 24 --pass normal --out out/control-normal.mp4
 ```
+
+### Zero-CLI Browser Options — 4K Cinema Recorder & 3D Camera Pre-vis Generator
+- **Final 4K Launch Trailer (`/tools/4k-cinema-recorder/`)**: Render deterministic `seek(t)` frames with **4×/8× sub-frame true motion blur** via **WebCodecs VP9/H.264 + vendored MIT `webm-muxer` + File System Access API** straight to local disk *(keep the browser tab in the foreground to prevent 20× background timer throttling)*.
+- **AI-Video 3D Camera Control Source (`/tools/3d-camera-previs/`)**: Drop any local `.glb` or pick 4 anti-bleed graybox scenes, choose from **18 collision-free cinema camera moves**, toggle **Clean Clay / Linear Depth / View Normal / Spatial Grid**, and export zero-drop `24fps` MP4/WebM, 6-camera batch ZIP packs, or runnable **ComfyUI Three.js r180+** camera scripts.
+
+---
+
+## 5A. AI-Reference Look-Dev Loop & 18 Cinematic Optics TSL Laws (New in v3.1)
+
+Never port fragile WebGL2 `material.onBeforeCompile` global shader patches or external CDN imports. Follow Motion3D's pure WebGPU/TSL cinematic look-dev loop:
+1. **Optional AI-Reference Look-Dev Loop ([`references/ai-reference-lookdev-loop.md`](references/ai-reference-lookdev-loop.md)):** Export 4–5 key stills → repaint via image-to-image model locking exact camera & horizon as ARRI Alexa 65 / Kodak Vision3 500T film frames → diff across **5 dimensions** (Lighting/Transmittance, Cool-Shadow/Warm-Highlight Split-Tone, Contact Grounding, Weathering/Micro-Detail, Foreground Anamorphic Bokeh) → write fixes into `three/tsl` nodes.
+2. **18 Cinematic Optics TSL Laws ([`references/cinematic-optics-tsl-laws.md`](references/cinematic-optics-tsl-laws.md)):** Pre-MSAA highlight clamp (`<= 14.0`), cool-shadow / warm-highlight split tone, depth-aware tile motion blur (`MotionBlurNode`), cut-frame dynamic resolution step-down, highlight-safe `XeGTAO` (`builtinAOContext`), 8-pass `BloomNode`, temporal streak smoothing (`0.14s`), and `--flicker-audit` temporal regression verification.
 
 ### Step C — Rebrand Without Touching Shader Math
 Pass `--config brand.json` to override copy, telemetry specs, and palette tokens cleanly:
@@ -155,15 +187,20 @@ export async function bindDualCinema({ canvas, scene, camera, applyDirectorShot,
 
 ## 6. Reference Files
 
-- [`references/dual-cinema-starter.html`](references/dual-cinema-starter.html) — Complete 100% offline WebGL2 volumetric + DoF + 4-beat Dual Cinema starter with deterministic `window.__KINO_RENDER__.seek(t)` (`max_diff === 0`), crisp HTML editorial typography, and live **"Take Control"** interactive orbit unlock.
-- [`references/render-4k-mp4.mjs`](references/render-4k-mp4.mjs) — Standalone Playwright / Node 22+ Chrome CDP + FFmpeg renderer supporting `--4k`, `--1080p`, `--fps 60`, `--qa-sheet`, `--verify-determinism`, and `--config brand.json`.
+- [`references/dual-cinema-starter.html`](references/dual-cinema-starter.html) — Complete 100% offline Tri-Delivery starter with deterministic `window.__KINO_RENDER__.seek(t)` (`max_diff === 0`), live `--pass beauty|clay|depth|normal` support (anti-bleed matte clay, linear view-space depth, ControlNet view normal), crisp HTML editorial typography, and live **"Take Control"** interactive orbit unlock.
+- [`references/threejs-pass-override.mjs`](references/threejs-pass-override.mjs) — Reusable MIT Three.js `r180+ / r187` `scene.overrideMaterial` pass controller (`createPassController`) for adding `--pass beauty|clay|depth|normal` to any Three.js WebGPU/WebGL2 project.
+- [`references/render-4k-mp4.mjs`](references/render-4k-mp4.mjs) — Standalone Playwright / Node 22+ Chrome CDP + FFmpeg renderer supporting `--4k`, `--1080p`, `--fps 60`, `--pass beauty|clay|depth|normal`, `--qa-sheet`, `--verify-determinism`, `--flicker-audit` (24–48 frame temporal flicker heatmap + JSON verdict), and `--config brand.json`.
+- [`references/ai-reference-lookdev-loop.md`](references/ai-reference-lookdev-loop.md) — 4-step AI-Reference Look-Dev Loop & 5-Dimension Visual Diff checklist (WebGPU/TSL native).
+- [`references/cinematic-optics-tsl-laws.md`](references/cinematic-optics-tsl-laws.md) — 18 WebGPU/TSL cinematic optics & anti-flicker engineering laws (MIT attribution to Michael Heina & Marco Fugaro).
+- [`references/THIRD_PARTY_NOTICE.txt`](references/THIRD_PARTY_NOTICE.txt) — Full MIT notices.
 
 ---
 
 ## 7. Pre-Ship Verification Checklist
 
 - [ ] `--verify-determinism` confirms `max_diff === 0` across non-sequential `seek(t)` calls.
+- [ ] `--flicker-audit` across `24–48` stepped high-motion frames reports `verdict: "PASS"` (`single_frame_flash_detected === false`) and produces a clean flicker heatmap PNG.
 - [ ] `window.__HEADLESS_CAPTURE__ === true` hides all interactive UI buttons ("Take Control", timeline scrubber) so rendered MP4 frames are clean.
 - [ ] Clicking **"Take Control"** smoothly hands over orbit + zoom + rack-focus with `DPR <= 2`, passive pointer listeners, and `1 - Math.exp(-lambda * dt)` damping.
 - [ ] `document.hidden` and `kino:pause` hard-cancel `requestAnimationFrame` (`0` callbacks/sec).
-- [ ] Zero external CDN URLs (`unpkg`, `jsdelivr`, `cdnjs`, `esm.sh`) anywhere in the starter or renderer.
+- [ ] Zero external CDN URLs (`unpkg`, `jsdelivr`, `cdnjs`, `esm.sh`) and zero legacy `onBeforeCompile` string patches anywhere in the starter or renderer.

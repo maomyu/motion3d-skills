@@ -1,4 +1,4 @@
 interface:
-  display_name: "threejs-dual-cinema（单代码双交付：4K 60fps 预告片 + 交互 3D 首屏）"
-  short_description: "One deterministic Three.js/WebGL2/WebGPU codebase that renders 4K/1080p 60fps MP4 trailers (max_diff === 0) AND unlocks via Take Control into a 60fps interactive 3D hero."
-  default_prompt: "Use $threejs-dual-cinema to build a single deterministic 3D scene implementing window.__KINO_RENDER__.seek(t) (max_diff === 0) with volumetric light shafts, DoF rack focus, beat-synced camera cuts, crisp HTML typography, and a seamless Take Control unlock for 60fps interactive hero browsing — plus render a 4K/1080p 60fps MP4."
+  display_name: "threejs-dual-cinema（一码三端电影引擎 v3.2：3D首屏 + 4K成片 + AI视频 --pass 运镜母带）"
+  short_description: "One deterministic Three.js WebGPU/TSL codebase (max_diff === 0) delivering 3 outputs: live Take Control 3D hero, 4K trailers (CLI / WebCodecs), and anti-bleed Clean Clay / Linear Depth / View Normal AI-video control masters (--pass beauty|clay|depth|normal) for Seedance, ComfyUI & Kling."
+  default_prompt: "Use $threejs-dual-cinema to build a deterministic Three.js WebGPU/TSL scene implementing window.__KINO_RENDER__.seek(t) (max_diff === 0) and --pass beauty|clay|depth|normal with our 18 TSL cinematic optics laws, Take Control interactive orbit, --flicker-audit temporal heatmap, and 4K MP4 + AI-video control master exports."

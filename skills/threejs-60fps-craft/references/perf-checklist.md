@@ -1,4 +1,4 @@
-# 34-Point Three.js, WebGL2 & WebGPU/TSL Production Performance Checklist
+# 40-Point Three.js, WebGL2 & WebGPU/TSL Production Performance Checklist (v3.1)
 
 Use this checklist before shipping any interactive 3D webpage, hero section, or browser tool.
 
@@ -17,7 +17,7 @@ Use this checklist before shipping any interactive 3D webpage, hero section, or 
 
 ---
 
-## 2. Full 34-Item Audit Matrix
+## 2. Full 40-Item Audit Matrix
 
 ### A. Loading & Asset Pipeline (7 Items)
 - **A1. High-Precision Texture & Cover Encoding:** Encode photographic/alpha master PNGs with lossless alpha and sharp chroma, never downscaling resolution:
@@ -61,13 +61,21 @@ Use this checklist before shipping any interactive 3D webpage, hero section, or 
 - **E2. Reduced Motion Support:** Honor `window.matchMedia("(prefers-reduced-motion: reduce)")` by freezing or slowing continuous camera/particle motion to `<= 0.15×`.
 - **E3. Dual-Viewport Proof:** Confirm zero overflow and crisp framing at `1440×900` and `390×844` before release.
 
-### F. WebGPU + TSL Dual-Stack Gates (6 Items — v3.0)
-- **F1. No Eager `three.webgpu.nodes.js` (`458.6 KB gz`) on Mobile:** Compare measured payloads (`three.module.js` `126.4 KB gz` vs `three.webgpu.js` `258.5 KB gz` vs un-treeshaken `three.webgpu.nodes.js` `458.6 KB gz`). Enforce named Vite/Rollup tree-shaking or Poster-First dynamic `import("three/webgpu")` so initial JS stays `<= 220 KB gz`.
+### F. WebGPU + TSL Dual-Stack Gates (6 Items — v3.1)
+- **F1. No Eager `three.webgpu.js` + `three.tsl.js` (`464.8 KB gz`) on Mobile:** Compare measured r187 payloads (`three.module.js` `126.4 KB gz` vs un-treeshaken `three.webgpu.js` + `three.tsl.js` `464.8 KB gz`). Enforce named Vite/Rollup tree-shaking or Poster-First dynamic `import("three/webgpu")` so initial JS stays `<= 220 KB gz`.
 - **F2. Awaited `renderer.init()` Guard:** Never invoke `renderer.render()` or `renderer.setAnimationLoop()` prior to `await renderer.init()`. Always check an `isDisposed` flag right after `await renderer.init()` to dispose leaked devices on rapid SPA navigation / React StrictMode unmount.
 - **F3. Dual-Stack Hard Pause:** Pause via BOTH `renderer.setAnimationLoop(null)` and `cancelAnimationFrame(rafId)` on `document.hidden === true` and `kino:pause`.
 - **F4. Compute Shader WebGL2 Fallback:** Surface TSL nodes auto-compile to GLSL on WebGL2, but WGSL Compute passes (`renderer.compute()`, `storage()`) MUST branch on `Boolean(renderer.backend?.isWebGPUBackend)` and provide a working WebGL2 / CPU-XPBD / `InstancedMesh` fallback.
 - **F5. Device Loss Handling:** Attach `renderer.backend?.device?.lost?.then(...)` recovery or graceful poster fallback alongside WebGL2 `webglcontextlost`.
 - **F6. Forced-WebGL2 Smoke Test:** Verify every WebGPU/TSL scene once with `new WebGPURenderer({ forceWebGL: true })` to confirm 100% parity on non-WebGPU browsers.
+
+### G. GPUTierDetector & Studio Pipeline Gates (6 Items — v3.1)
+- **G1. Static + Queue Wall-Clock Tiering:** Run `GPUTierDetector.detect()` + optional `benchmark()` (`device.queue.onSubmittedWorkDone()` minus empty submit round-trip) to auto-select `desktop / mobile / weak / fallback`. NEVER trust `stats-gl` pass timestamp sums on WebGPU.
+- **G2. Explicit Fragment-Safe vs Compute/Storage Split:** Classify every TSL module clearly: 0-Compute nodes (`XeGTAONode`, 8-Pass `BloomNode`, `SSRNode`, `TAAUNode`) run across WebGPU & WebGL2, whereas Compute/Storage nodes (`RectAreaLightShadow`, `MotionBlurNode`, `PrecomputedLighting`, `NoodleSimulation`, `ReactionDiffusionSimulation2D`) MUST check `Boolean(renderer.backend?.isWebGPUBackend)` and branch to a clean WebGL2 fallback.
+- **G3. `compileAsync()` Behind Poster-First Veil:** Always `await renderer.compileAsync(scene, camera)` (plus node `compileAsync(renderer)` for `XeGTAO`, `BloomNode`, `RectAreaLightShadow`, `NoodleSimulation`) before revealing the canvas so complex WGSL compilation never flashes white or freezes frames.
+- **G4. `builtinAOContext` for Ambient Occlusion:** Feed `XeGTAO` into `scenePass.contextNode = builtinAOContext(occlusion.getMaterialAONode())` so AO ONLY darkens ambient/indirect illumination and NEVER turns direct specular highlights muddy grey.
+- **G5. Mobile `0.5×` TAAU Scaling:** On `mobile` tier, render the main scene pass at `resolutionScale = 0.5` and reconstruct via `TAAUNode` + lightweight 8-Pass `BloomNode` instead of dropping to blurry native 0.5× bilinear stretch.
+- **G6. MIT Attribution Hygiene:** Keep original MIT copyright headers and `THIRD_PARTY_NOTICE.txt` intact for any vendored `three-advanced-techniques`, `three-mesh-bvh`, or `webm-muxer` modules.
 
 ---
 

@@ -1,10 +1,10 @@
 ---
 name: threejs-60fps-craft
-description: Enforce production 60fps Three.js, WebGL2, and WebGPU/TSL dual-stack craft rules: DPR <= 2 clamp, visibilitychange + kino:pause hard cancelAnimationFrame / setAnimationLoop(null) stop, zero GC allocations in rAF loops, ACESFilmicToneMapping with 85/15 cool-warm lighting balance, spring physics damping curves, measured WebGPU bundle payload budgets (<= 220 KB gz via tree-shaking or Poster-First dynamic import), async await renderer.init() lifecycle, WebGPU-to-WebGL2 Compute fallback rules, and offline local bundling with zero external CDNs. Use when writing, refactoring, or auditing interactive 3D web scenes; not for static server-side CRUD APIs.
+description: Enforce production 60fps Three.js, WebGL2, and WebGPU/TSL dual-stack craft rules (v3.1): GPUTierDetector 4-tier hardware auto-scaling (desktop/mobile/weak/fallback via architecture signals + onSubmittedWorkDone wall-clock queue probe — never stats-gl timestamp summation), DPR <= 2 clamp, visibilitychange + kino:pause hard cancelAnimationFrame / setAnimationLoop(null) stop, zero GC allocations in rAF loops, ACESFilmicToneMapping with 85/15 lighting, spring damping, measured WebGPU payload budgets (<= 220 KB gz via tree-shaking or Poster-First dynamic import), async await renderer.init() + compileAsync() Poster-First veil, WebGPU-to-WebGL2 Compute fallback rules, and 100% offline local bundling with zero external CDNs. Use when writing, refactoring, or auditing interactive 3D web scenes; not for static server-side CRUD APIs.
 license: MIT
 metadata:
   author: Motion3D
-  version: "3.0.0"
+  version: "3.1.0"
   pillar: assets-tools
   category: agent-skills-other
   difficulty: intermediate
@@ -21,11 +21,11 @@ metadata:
     - spring-physics
 ---
 
-# Three.js 60fps Craft (v3.0) — WebGL2 & WebGPU/TSL Dual-Stack Production Contract
+# Three.js 60fps Craft (v3.1) — WebGL2 & WebGPU/TSL Dual-Stack + GPUTierDetector Contract
 
-> **Free MIT 3D Engineering Skill (`Assets & Tools` / `agent-skills-other` · `WebGL2 + WebGPU/TSL` · `60fps` · MIT)**
-> Encodes Motion3D's battle-tested production WebGL2 + WebGPU/TSL (`Three.js r187+`) engineering rules directly into your AI coding workflow: deterministic 60fps frame budgets, zero-allocation hot loops, hard `cancelAnimationFrame` / `setAnimationLoop(null)` background suspension, `ACESFilmicToneMapping` + 85/15 cool-warm studio lighting, spring damping physics, measured WebGPU bundle discipline, async `await renderer.init()` safety, automatic WebGPU → WebGL2 fallback rules, and 100% offline vendored bundling.
-> *中文触发提示：Three.js / WebGL2 / WebGPU + TSL 双栈 60fps 性能铁律与影棚打光工艺（DPR<=2、后台彻底停泵、热循环零 GC、ACES 85/15 冷暖打光、弹簧阻尼、WebGPU 体积红线 <= 220KB gz、`await renderer.init()` 生命周期、Compute 着色器 WebGL2 降级与零外链本地打包）。*
+> **Free MIT 3D Engineering Skill (`Assets & Tools` / `agent-skills-other` · `WebGL2 + WebGPU/TSL` · `GPUTierDetector` · `60fps` · MIT)**
+> Encodes Motion3D's battle-tested production WebGL2 + WebGPU/TSL (`Three.js r187+`) engineering rules directly into your AI coding workflow: zero-dependency **`GPUTierDetector` 4-tier hardware auto-scaling** (`desktop / mobile / weak / fallback` via adapter signals + `device.queue.onSubmittedWorkDone()` real wall-clock timing — NEVER `stats-gl` timestamp summation), deterministic 60fps frame budgets, zero-allocation hot loops, hard `cancelAnimationFrame` / `setAnimationLoop(null)` background suspension, `ACESFilmicToneMapping` + 85/15 lighting, `compileAsync()` + Poster-First zero-flash boot, measured WebGPU payload discipline (`<= 220KB gz`), automatic WebGPU → WebGL2 fallback rules, and 100% offline vendored bundling.
+> *中文触发提示：Three.js / WebGL2 / WebGPU + TSL 双栈 60fps 性能铁律 v3.1（零依赖 `GPUTierDetector` 四档硬件分级 + `onSubmittedWorkDone()` 真实队列墙钟测速、DPR<=2、后台停泵、热循环零 GC、`<= 220KB gz` 体积红线、`await renderer.init()` + `compileAsync()` 首帧防白闪、Compute 着色器 WebGL2 降级与零外链本地打包）。*
 
 ---
 
@@ -133,7 +133,7 @@ current += (target - current) * alpha;
 
 ---
 
-## 3. WebGPU + TSL Dual-Stack Production Contract (New in v3.0)
+## 3. WebGPU + TSL Dual-Stack Production Contract (Upgraded in v3.1)
 
 Modern Three.js (`r187+`) unifies `WebGPURenderer` and Three Shading Language (`three/tsl`), but carelessly shipping full WebGPU builds destroys mobile LCP. Every WebGPU / TSL scene MUST obey these 3 dual-stack rules:
 
@@ -145,10 +145,10 @@ Measured production gzip transfer sizes for Three.js `r187+` standalone bundles:
 |---|---:|---|---|
 | `three.module.js` (WebGL2 core) | **`126.4 KB gz`** | Yes | Baseline for pure WebGL2 / shader heroes |
 | `three.webgpu.js` (WebGPU + WebGL2 fallback core) | **`258.5 KB gz`** | **Only via tree-shaking or Poster-First dynamic `import()`** | Exceeds `220 KB gz` if shipped eagerly un-treeshaken |
-| `three.webgpu.nodes.js` (full un-treeshaken nodes + WebGPU) | **`458.6 KB gz`** | **NEVER eagerly on mobile landing pages** | Causes `+1.2s–2.1s` LCP regression on throttled 4G |
+| `three.webgpu.js` + `three.tsl.js` (un-treeshaken WebGPU + full TSL nodes) | **`464.8 KB gz`** | **NEVER eagerly on mobile landing pages** | Causes `+1.2s–2.1s` LCP regression on throttled 4G |
 
 **Mandatory Engineering Remedies:**
-1. **Vite / Rollup / Next.js Named Tree-Shaking:** Never use `import * as THREE from "three/webgpu"` or bundle `three.webgpu.nodes.js` wholesale. Import strictly named symbols from `"three/webgpu"` and `"three/tsl"` so Rollup strips unused node classes and keeps the initial chunk **`<= 220 KB gz`**.
+1. **Vite / Rollup / Next.js Named Tree-Shaking:** Never use `import * as THREE from "three/webgpu"` or load un-treeshaken `three.webgpu.js` + `three.tsl.js` eagerly in `<head>`. Import strictly named symbols from `"three/webgpu"` and `"three/tsl"` so Rollup strips unused node classes and keeps the initial chunk **`<= 220 KB gz`**.
 2. **Poster-First Dynamic `import("three/webgpu")`:** Paint an instant WebP hero poster (`fetchpriority="high"`, `< 60 KB`) first so Mobile LCP locks at `< 1.1s`, then hydrate the WebGPU canvas asynchronously after `requestIdleCallback` / `IntersectionObserver` / first interaction:
    ```js
    // Keeps initial landing JS <= 220 KB gz and Mobile LCP <= 1.5s
@@ -255,21 +255,76 @@ if (isWebGPU) {
 }
 ```
 
+### 3.4 Mandatory `GPUTierDetector` Hardware Tiering & `compileAsync()` Veil (New in v3.1)
+
+Never ship fixed ultra-heavy WebGPU passes (`RectAreaLightShadow`, `XeGTAO`, `Newton SSR`, `NoodleSimulation`) blindly to mobile phones or software GPUs, and **NEVER benchmark WebGPU using `stats-gl` pass timestamp sums** (on Vulkan/Dawn, a pass begin-timestamp absorbs queue waits from prior work and reports wildly inflated 50–70ms readings even at 60 FPS).
+
+Use the bundled zero-Three.js-dependency [`references/gpu-tier-detector.js`](references/gpu-tier-detector.js) (MIT, `Copyright (c) 2026 Marco Fugaro`), which classifies GPU architecture signals (`vendor`, `architecture`, `deviceMemory`, `hardwareConcurrency`, `isFallbackAdapter`) and optionally benchmarks real queue wall-clock completion via `device.queue.onSubmittedWorkDone()`:
+
+| Hardware Class (`deviceClass`) | Backend Route | Studio Feature Preset |
+|---|---|---|
+| **`desktop`** | Native `WebGPURenderer` (WGSL) | Full studio stack: `RectAreaLightShadow` + `XeGTAO` (`builtinAOContext`) + 8-Pass `BloomNode` + `Newton SSR` |
+| **`mobile`** | Native `WebGPURenderer` (WGSL) | `TAAU 0.5×` temporal upscaling (1/4 fragment shading) + lightweight 8-Pass `BloomNode`; skip heavy Compute ray-march |
+| **`weak`** | `WebGPURenderer({ forceWebGL: true })` or WebGL2 | Zero-Compute WebGL2 fallback, DPR clamped `<= 1.5`, procedural PMREM + PCF shadows |
+| **`fallback`** (no `navigator.gpu` / software adapter) | `WebGPURenderer({ forceWebGL: true })` / `WebGLRenderer` | 100% graceful WebGL2 path, `0` console warnings/errors, `0` blank frames |
+
+```js
+import { GPUTierDetector } from "./references/gpu-tier-detector.js";
+
+export async function bootStudioWithTier(canvas, posterEl, buildStudio) {
+  const detector = new GPUTierDetector(["fallback", "weak", "mobile", "desktop"], {
+    caps: { fallback: "fallback", weak: "weak", mobile: "mobile", desktop: "desktop" },
+  });
+  // Phase 1: static adapter/architecture probe (a few ms, zero Three.js needed)
+  const detected = await detector.detect();
+  const forceWebGL = detected.deviceClass === "fallback" || detected.deviceClass === "weak";
+
+  const { WebGPURenderer, ACESFilmicToneMapping } = await import("three/webgpu");
+  const renderer = new WebGPURenderer({
+    canvas,
+    antialias: detected.deviceClass === "desktop",
+    powerPreference: "high-performance",
+    ...(forceWebGL ? { forceWebGL: true } : {}),
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, detected.mobile ? 1.5 : 2));
+  renderer.toneMapping = ACESFilmicToneMapping;
+  await renderer.init();
+
+  // Phase 2: optional real queue wall-clock benchmark on WebGPU hardware (never timestamp-query sums!)
+  let finalTier = detected.deviceClass;
+  if (renderer.backend?.isWebGPUBackend && renderer.backend?.device) {
+    const timed = await detector.benchmark(renderer);
+    finalTier = detector.tiers[Math.min(detected.level, timed.level)];
+  }
+
+  const studio = buildStudio(renderer, finalTier);
+  // Phase 3: digest first-run WGSL / Compute pipeline compilation behind Poster-First veil
+  if (typeof renderer.compileAsync === "function") {
+    await renderer.compileAsync(studio.scene, studio.camera);
+  }
+  posterEl?.classList.add("is-hydrated"); // Fade out poster only AFTER pipelines compiled!
+  return { renderer, studio, tier: finalTier, isWebGPU: Boolean(renderer.backend?.isWebGPUBackend) };
+}
+```
+
 ---
 
 ## 4. Reference Files
 
-- [`references/perf-checklist.md`](references/perf-checklist.md) — 34-point production performance, WebGPU/TSL payload & memory audit matrix + high-precision WebP texture encoding command (`cwebp -q 95 -alpha_q 100 -m 6 -sharp_yuv`) + clean unmount disposal helper.
+- [`references/gpu-tier-detector.js`](references/gpu-tier-detector.js) — Zero-dependency MIT WebGPU hardware tier classifier & `onSubmittedWorkDone()` real wall-clock queue benchmarker (`Copyright (c) 2026 Marco Fugaro`).
+- [`references/perf-checklist.md`](references/perf-checklist.md) — 40-point production performance, WebGPU/TSL payload, `GPUTierDetector` & memory audit matrix + high-precision WebP encoding (`cwebp -q 95 -alpha_q 100 -m 6 -sharp_yuv`) + clean unmount disposal helper.
 - [`references/motion-curves-and-lighting.md`](references/motion-curves-and-lighting.md) — Complete `ACESFilmicToneMapping` + 85/15 cool-warm 3-point rig code, offline procedural `PMREMGenerator` studio room, critically/under-damped spring integrator, and camera orbit inertia math.
+- [`references/THIRD_PARTY_NOTICE.txt`](references/THIRD_PARTY_NOTICE.txt) — MIT attribution notice for vendored open-source modules.
 
 ---
 
 ## 5. Pre-Ship Verification Checklist
 
+- [ ] `GPUTierDetector` classifies `desktop / mobile / weak / fallback` cleanly and NEVER sums `stats-gl` pass timestamps.
 - [ ] `renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))` verified.
 - [ ] Switching tabs or firing `window.dispatchEvent(new CustomEvent('kino:pause', { detail: { paused: true } }))` drops active `rAF` / `setAnimationLoop` callbacks to `0/sec`.
 - [ ] Chrome Performance trace shows zero sawtooth GC spikes in `tick()`.
-- [ ] If using `WebGPURenderer`: `await renderer.init()` resolves with unmount-race guard, initial JS stays `<= 220 KB gz` (never eager un-treeshaken `three.webgpu.nodes.js` `458.6 KB gz`), and every Compute shader has a tested `isWebGPUBackend === false` WebGL2 fallback.
+- [ ] If using `WebGPURenderer`: `await renderer.init()` + `await renderer.compileAsync(scene, camera)` run behind a Poster-First veil with unmount-race guard, initial JS stays `<= 220 KB gz` (never eager un-treeshaken `three.webgpu.js` + `three.tsl.js` `464.8 KB gz`), and every Compute/Storage shader has a tested `isWebGPUBackend === false` WebGL2 fallback.
 - [ ] Zero external CDN URLs (`grep -E "unpkg|jsdelivr|cdnjs|esm\.sh"` returns 0 matches).
 - [ ] All geometries, materials, textures, listeners, and `ResizeObserver` instances are cleanly disposed on unmount.
 - [ ] `prefers-reduced-motion: reduce` respected without breaking layout or interactive controls.

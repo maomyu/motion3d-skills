@@ -100,9 +100,14 @@ function parseArgs(argv) {
     json: false,
     out: null,
     qaSheet: null,
+    flickerAudit: null,
+    flickerFrames: 32,
+    flickerStart: null,
+    flickerThreshold: 28,
     stillsDir: null,
     stillTimes: null,
     config: null,
+    pass: "beauty",
     fps: null,
     duration: null,
     scale: 1.0,
@@ -115,16 +120,28 @@ function parseArgs(argv) {
     else if (a === "--json") args.json = true;
     else if (a === "--out") args.out = argv[++i];
     else if (a === "--qa-sheet") args.qaSheet = argv[++i];
+    else if (a === "--flicker-audit") args.flickerAudit = argv[++i];
+    else if (a === "--flicker-frames") args.flickerFrames = Math.max(8, Math.min(64, Number(argv[++i]) || 32));
+    else if (a === "--flicker-start") args.flickerStart = Number(argv[++i]);
+    else if (a === "--flicker-threshold") args.flickerThreshold = Number(argv[++i]) || 28;
     else if (a === "--stills-dir") args.stillsDir = argv[++i];
     else if (a === "--still-times") args.stillTimes = argv[++i];
     else if (a === "--config") args.config = argv[++i];
+    else if (a === "--pass") {
+      const p = String(argv[++i] || "beauty").toLowerCase();
+      if (!["beauty", "clay", "depth", "normal"].includes(p)) {
+        console.error(`ERROR: Invalid --pass "${p}". Expected one of: beauty, clay, depth, normal`);
+        process.exit(1);
+      }
+      args.pass = p;
+    }
     else if (a === "--fps") args.fps = Number(argv[++i]);
     else if (a === "--duration") args.duration = Number(argv[++i]);
     else if (a === "--scale") args.scale = Number(argv[++i]);
     else if (a === "--crf") args.crf = Number(argv[++i]);
     else if (a === "-h" || a === "--help") {
       console.log(
-        "Usage: node scripts/render_video.mjs <composition.html> [--config brand.json] [--qa-sheet qa.png] [--out out.mp4] [--stills-dir dir] [--check-env]"
+        "Usage: node scripts/render_video.mjs <composition.html> [--config brand.json] [--pass beauty|clay|depth|normal] [--qa-sheet qa.png] [--flicker-audit heat.png] [--out out.mp4] [--stills-dir dir] [--check-env]"
       );
       process.exit(0);
     } else if (!a.startsWith("-") && !args.html) {
@@ -215,6 +232,7 @@ async function createCdpSession({ chromePath, fileUrl, initJs, consoleErrors }) 
     "--mute-audio",
     "--use-gl=angle",
     "--enable-webgl",
+    "--enable-unsafe-webgpu",
     "--ignore-gpu-blocklist",
     "--window-size=1920,1080",
     "about:blank",
@@ -464,13 +482,13 @@ async function main() {
     process.exit(1);
   }
 
-  if (!args.out && !args.qaSheet && !args.stillsDir) {
-    console.error("ERROR: Specify at least one of --out, --qa-sheet, or --stills-dir");
+  if (!args.out && !args.qaSheet && !args.stillsDir && !args.flickerAudit) {
+    console.error("ERROR: Specify at least one of --out, --qa-sheet, --flicker-audit, or --stills-dir");
     process.exit(1);
   }
 
   const ffmpeg = which("ffmpeg");
-  if ((args.out || args.qaSheet) && !ffmpeg) {
+  if ((args.out || args.qaSheet || args.flickerAudit) && !ffmpeg) {
     console.error(
       `ERROR: ffmpeg not found in PATH.\nInstall with: ${ffmpegInstallHint()}\n` +
         "Tip: You can still export individual PNG frames without FFmpeg via --stills-dir out/stills"
@@ -479,12 +497,10 @@ async function main() {
   }
 
   const configOverride = args.config ? JSON.parse(fs.readFileSync(path.resolve(args.config), "utf8")) : null;
-  let initJs = "window.__HEADLESS_CAPTURE__ = true;";
-  if (configOverride !== null) {
-    initJs += `\nwindow.__KINO_CONFIG_OVERRIDE__ = ${JSON.stringify(configOverride)};`;
-  }
+  const mergedConfig = Object.assign({}, configOverride || {}, { renderPass: args.pass });
+  let initJs = `window.__HEADLESS_CAPTURE__ = true;\nwindow.__KINO_PASS__ = ${JSON.stringify(args.pass)};\nwindow.__KINO_CONFIG_OVERRIDE__ = ${JSON.stringify(mergedConfig)};`;
 
-  const fileUrl = `${pathToFileURL(htmlPath).toString()}?capture=1`;
+  const fileUrl = `${pathToFileURL(htmlPath).toString()}?capture=1&pass=${encodeURIComponent(args.pass)}`;
   const consoleErrors = [];
 
   const pw = await tryLoadPlaywright();
@@ -536,9 +552,14 @@ async function main() {
       await session.setViewport(nativeWidth, nativeHeight);
     }
 
+    if (args.pass && args.pass !== "beauty") {
+      await session.evaluate(`(() => { if (typeof window.__KINO_RENDER__?.setPass === 'function') window.__KINO_RENDER__.setPass(${JSON.stringify(args.pass)}); })()`);
+    }
+
     const scaleNote = outWidth !== nativeWidth || outHeight !== nativeHeight ? ` (scaled output ${outWidth}x${outHeight})` : "";
+    const passNote = args.pass && args.pass !== "beauty" ? ` [pass=${args.pass}]` : "";
     console.log(
-      `Loaded ${path.basename(htmlPath)} via ${session.engine} -> ${nativeWidth}x${nativeHeight}${scaleNote} @ ${fps}fps, duration=${duration.toFixed(2)}s`
+      `Loaded ${path.basename(htmlPath)} via ${session.engine} -> ${nativeWidth}x${nativeHeight}${scaleNote}${passNote} @ ${fps}fps, duration=${duration.toFixed(2)}s`
     );
 
     const seekAndCapture = async (t) => {
@@ -594,6 +615,139 @@ async function main() {
       }
 
       if (!args.stillsDir) {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
+    }
+
+    if (args.flickerAudit) {
+      const nFrames = Math.max(8, Math.min(64, args.flickerFrames || 32));
+      const auditFps = Math.min(fps, 24);
+      const spanSec = nFrames / auditFps;
+      const defaultStart = Math.max(0.2, Math.min(duration - spanSec - 0.1, duration * 0.28));
+      const startSec = Number.isFinite(args.flickerStart) ? Math.max(0, args.flickerStart) : defaultStart;
+      const threshold = args.flickerThreshold || 28;
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "kino_flicker_"));
+      try {
+        for (let i = 0; i < nFrames; i++) {
+          const ts = Math.min(duration, startSec + i / auditFps);
+          const png = await seekAndCapture(ts);
+          fs.writeFileSync(path.join(tmpDir, `f_${String(i).padStart(3, "0")}.png`), png);
+        }
+        const aW = 640;
+        const aH = Math.max(180, Math.round((aW * nativeHeight) / nativeWidth / 2) * 2);
+        const dec = spawnSync(
+          ffmpeg,
+          [
+            "-v", "error",
+            "-framerate", String(auditFps),
+            "-i", path.join(tmpDir, "f_%03d.png"),
+            "-vf", `scale=${aW}:${aH}:flags=area`,
+            "-f", "rawvideo",
+            "-pix_fmt", "rgb24",
+            "-",
+          ],
+          { maxBuffer: aW * aH * 3 * (nFrames + 2) }
+        );
+        if (dec.status !== 0 || !dec.stdout?.length) throw new Error("ffmpeg raw decode failed during --flicker-audit");
+
+        const frameStride = aW * aH * 3;
+        const pxCount = aW * aH;
+        const actualFrames = Math.floor(dec.stdout.length / frameStride);
+        const lumas = [];
+        const frameMeans = [];
+        for (let f = 0; f < actualFrames; f++) {
+          const off = f * frameStride;
+          const lum = new Float32Array(pxCount);
+          let sum = 0;
+          for (let p = 0; p < pxCount; p++) {
+            const b = off + p * 3;
+            const y = 0.2126 * dec.stdout[b] + 0.7152 * dec.stdout[b + 1] + 0.0722 * dec.stdout[b + 2];
+            lum[p] = y;
+            sum += y;
+          }
+          lumas.push(lum);
+          frameMeans.push(sum / pxCount);
+        }
+
+        const maxOsc = new Float32Array(pxCount);
+        const maxAccel = new Float32Array(pxCount);
+        let totalAccelSum = 0;
+        let totalAccelSamples = 0;
+        let singleFrameFlash = false;
+        for (let f = 1; f < actualFrames - 1; f++) {
+          const dPrevMean = frameMeans[f] - frameMeans[f - 1];
+          const dNextMean = frameMeans[f + 1] - frameMeans[f];
+          if (Math.abs(dPrevMean) > 20 && Math.abs(dNextMean) > 20 && Math.sign(dPrevMean) === -Math.sign(dNextMean)) {
+            singleFrameFlash = true;
+          }
+          if (Math.abs(dPrevMean) > 16 && Math.abs(dNextMean) < 6) continue;
+          const l0 = lumas[f - 1], l1 = lumas[f], l2 = lumas[f + 1];
+          for (let p = 0; p < pxCount; p++) {
+            const dPrev = l1[p] - l0[p];
+            const dNext = l2[p] - l1[p];
+            const osc = dPrev * dNext < 0 ? Math.min(Math.abs(dPrev), Math.abs(dNext)) : 0;
+            if (osc > maxOsc[p]) maxOsc[p] = osc;
+            const accel = Math.abs(dNext - dPrev) * 0.5;
+            if (accel > maxAccel[p]) maxAccel[p] = accel;
+            totalAccelSum += accel;
+          }
+          totalAccelSamples += pxCount;
+        }
+
+        const sorted = Float32Array.from(maxOsc).sort();
+        const p99 = sorted[Math.min(pxCount - 1, Math.floor(pxCount * 0.99))];
+        const maxVal = sorted[pxCount - 1] || 0;
+        let hotPixels = 0;
+        for (let p = 0; p < pxCount; p++) if (maxOsc[p] > threshold) hotPixels++;
+        const hotRatioPct = (hotPixels / pxCount) * 100;
+        const meanAccel = totalAccelSamples ? totalAccelSum / totalAccelSamples : 0;
+
+        const midLum = lumas[Math.floor(actualFrames / 2)];
+        const heatRgb = Buffer.alloc(pxCount * 3);
+        for (let p = 0; p < pxCount; p++) {
+          const base = midLum[p] * 0.28;
+          const norm = Math.min(1.0, maxOsc[p] / Math.max(threshold * 1.4, 1));
+          let hr = 0, hg = 0, hb = 0;
+          if (norm > 0.08) {
+            if (norm < 0.35) { const u = (norm - 0.08) / 0.27; hr = 90 * u; hg = 20 * u; hb = 180 * u; }
+            else if (norm < 0.7) { const u = (norm - 0.35) / 0.35; hr = 90 + 165 * u; hg = 20 + 95 * u; hb = 180 * (1 - u); }
+            else { const u = (norm - 0.7) / 0.3; hr = 255; hg = 115 + 140 * u; hb = 210 * u; }
+          }
+          const mixA = Math.min(0.92, norm * 1.25);
+          heatRgb[p * 3] = Math.min(255, Math.round(base * (1 - mixA) + hr * mixA));
+          heatRgb[p * 3 + 1] = Math.min(255, Math.round(base * (1 - mixA) + hg * mixA));
+          heatRgb[p * 3 + 2] = Math.min(255, Math.round(base * (1 - mixA) + hb * mixA));
+        }
+
+        const outHeat = path.resolve(args.flickerAudit);
+        fs.mkdirSync(path.dirname(outHeat), { recursive: true });
+        const enc = spawnSync(
+          ffmpeg,
+          ["-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${aW}x${aH}`, "-i", "-", "-frames:v", "1", outHeat],
+          { input: heatRgb }
+        );
+        if (enc.status !== 0) throw new Error("ffmpeg heatmap PNG encode failed");
+
+        const verdict = singleFrameFlash || hotRatioPct > 1.5 ? "FAIL" : hotRatioPct > 0.35 || p99 > threshold * 0.85 ? "WARN" : "PASS";
+        console.log(JSON.stringify({
+          mode: "flicker-audit",
+          metric: "sign-reversing-oscillation",
+          engine: session.engine,
+          frames_analyzed: actualFrames,
+          start_sec: Number(startSec.toFixed(3)),
+          audit_fps: auditFps,
+          analysis_resolution: `${aW}x${aH}`,
+          threshold_luma: threshold,
+          mean_temporal_accel: Number(meanAccel.toFixed(3)),
+          p99_flicker_luma: Number(p99.toFixed(2)),
+          max_flicker_luma: Number(maxVal.toFixed(2)),
+          hot_pixel_ratio_pct: Number(hotRatioPct.toFixed(4)),
+          single_frame_flash_detected: singleFrameFlash,
+          verdict,
+          heatmap_path: outHeat,
+        }, null, 2));
+        if (verdict === "FAIL") process.exitCode = 4;
+      } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
       }
     }

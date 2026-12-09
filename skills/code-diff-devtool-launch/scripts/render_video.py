@@ -230,6 +230,7 @@ def parse_args():
     ap.add_argument("--stills-dir", type=Path, default=None, help="Optional dir to export individual still frames")
     ap.add_argument("--still-times", default=None, help="Comma-separated timestamps in seconds (e.g. 0,2.5,8,14)")
     ap.add_argument("--config", type=Path, default=None, help="Optional JSON file to override window.__KINO_CONFIG_OVERRIDE__")
+    ap.add_argument("--pass", dest="render_pass", choices=["beauty", "clay", "depth", "normal"], default="beauty", help="Render pass: beauty (default), clay (anti-bleed matte), depth (linear), or normal (view-space)")
     ap.add_argument("--fps", type=int, default=None, help="Override FPS")
     ap.add_argument("--duration", type=float, default=None, help="Override duration in seconds")
     ap.add_argument("--scale", type=float, default=1.0, help="Viewport scale factor (e.g. 0.5 for fast draft)")
@@ -304,12 +305,16 @@ def main():
         page.on("pageerror", lambda err: console_errors.append(f"PAGEERROR: {err}"))
         page.on("console", lambda msg: console_errors.append(f"CONSOLE_ERR: {msg.text}") if msg.type == "error" else None)
 
-        init_js = "window.__HEADLESS_CAPTURE__ = true;"
-        if config_override is not None:
-            init_js += f"\nwindow.__KINO_CONFIG_OVERRIDE__ = {json.dumps(config_override)};"
+        merged_cfg = dict(config_override or {})
+        merged_cfg["renderPass"] = args.render_pass
+        init_js = (
+            "window.__HEADLESS_CAPTURE__ = true;\n"
+            f"window.__KINO_PASS__ = {json.dumps(args.render_pass)};\n"
+            f"window.__KINO_CONFIG_OVERRIDE__ = {json.dumps(merged_cfg)};"
+        )
         page.add_init_script(init_js)
 
-        file_url = html_path.as_uri() + "?capture=1"
+        file_url = html_path.as_uri() + f"?capture=1&pass={args.render_pass}"
         page.goto(file_url, wait_until="load", timeout=30000)
         page.wait_for_timeout(150)
 
@@ -342,8 +347,12 @@ def main():
             page.set_viewport_size({"width": native_width, "height": native_height})
             page.wait_for_timeout(80)
 
+        if args.render_pass != "beauty":
+            page.evaluate(f"if (typeof window.__KINO_RENDER__?.setPass === 'function') window.__KINO_RENDER__.setPass({json.dumps(args.render_pass)});")
+
         scale_note = f" (scaled output {out_width}x{out_height})" if (out_width != native_width or out_height != native_height) else ""
-        print(f"Loaded {html_path.name} -> {native_width}x{native_height}{scale_note} @ {fps}fps, duration={duration:.2f}s", flush=True)
+        pass_note = f" [pass={args.render_pass}]" if args.render_pass != "beauty" else ""
+        print(f"Loaded {html_path.name} -> {native_width}x{native_height}{scale_note}{pass_note} @ {fps}fps, duration={duration:.2f}s", flush=True)
 
         def seek_and_capture(t: float) -> bytes:
             page.evaluate(f"(window.__KINO_RENDER__?.seek || window.__seek)({t:.6f})")

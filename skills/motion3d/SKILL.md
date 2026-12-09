@@ -1,6 +1,6 @@
 ---
 name: motion3d
-description: "Master router for Motion3D v3.0 (Taxonomy v2 + WebGPU/TSL): dispatches 8 MIT 3D craft & pipeline skills (WebGL2/WebGPU 60fps, Dual Cinema 4K MP4, TSL Shaders, AI-GLB-to-WebGPU, Neural Cloth Physics, DESIGN.md, Taste 100 Audit, Image-to-3D), 20 @motion3d Shadcn blocks (12 free works + 8 free TSL blocks), 9 free browser 3D tools, and 417+ live catalog assets (108 3D works + 309 video skills) via motion3d-mcp@2.0.0. Use when building 3D websites, WebGPU/TSL shaders, AI GLB heroes, cloth physics, or deterministic 4K/1080p launch videos; not for raw camera footage editing."
+description: "Master router for Motion3D v3.2 (Taxonomy v2 + WebGPU/TSL + AI-Video Tri-Delivery): dispatches 8 MIT 3D craft & pipeline skills (WebGL2/WebGPU 60fps, Dual/Tri-Delivery Cinema --pass beauty|clay|depth|normal, TSL Shaders, AI-GLB-to-WebGPU, Neural Cloth Physics, DESIGN.md, Taste 100 Audit, Image-to-3D), 26 @motion3d Shadcn blocks (12 free works + 14 free TSL blocks), 11 free browser 3D tools (incl. 3D Camera Pre-vis for Seedance/ComfyUI/Kling), and 417+ live catalog assets (108 3D works + 309 video skills) via motion3d-mcp (7 tools). Use when building 3D websites, WebGPU/TSL shaders, AI GLB heroes, cloth physics, 3D camera reference videos, or deterministic 4K/1080p launch videos; not for raw camera footage editing."
 license: MIT
 metadata:
   author: Motion3D
@@ -10,11 +10,11 @@ metadata:
   mcp_server: "motion3d-mcp"
 ---
 
-# Motion3D v3.0 — Master 3D Web, WebGPU/TSL & Dual-Cinema Router
+# Motion3D v3.2 — Master 3D Web, WebGPU/TSL & Tri-Delivery Cinema Router
 
 > **Self-Contained Router (`8` MIT Craft/Pipeline Skills · `20` Free `@motion3d` Shadcn Blocks · `9` Free Browser 3D Tools · `417+` Live Catalog Assets via `motion3d-mcp@2.0.0`)**
-> Routes interactive 3D/WebGPU/WebGL2 web builds, AI-3D GLB optimization, neural cloth physics, and deterministic 4K/1080p HTML-to-MP4 videos to the cleanest verified asset — starting with **12 self-contained offline MIT skills** in this repo (router + 3 starters + **8 MIT Craft & Pipeline Skills**), **20 free `@motion3d` Shadcn blocks** (`12` free 3D works + `8` free TSL shader blocks), and **9 zero-login browser 3D tools**, then querying all **`417+` verified live catalog assets** (`108` 3D works + `309` Visual Video Skills) via **`motion3d-mcp@2.0.0`**.
-> *中文触发提示：Motion3D v3.0 总调度——覆盖 8 套 MIT 3D 工程与 WebGPU/TSL 流水线技能（双端 4K 预告片+交互首屏、TSL 节点着色器、AI GLB 压缩影棚、神经布料物理、WebGL2/WebGPU 60fps 铁律等）、20 个免费 `@motion3d` Shadcn 区块（12 套免费 3D 作品 + 8 套免费 TSL 区块）、9 款零登录在线 3D 工具，以及经 `motion3d-mcp@2.0.0` 实时检索的 417+ 套全库资产（108 套 3D 作品 + 309 套视频技能）。*
+> Routes interactive 3D/WebGPU/WebGL2 web builds, AI-3D GLB optimization, neural cloth physics, AI-video 3D camera pre-vis, and deterministic 4K/1080p HTML-to-MP4 videos to the cleanest verified asset — starting with **12 self-contained offline MIT skills** in this repo (router + 3 starters + **8 MIT Craft & Pipeline Skills**), **26 free `@motion3d` Shadcn blocks** (`12` free 3D works + `14` free TSL studio blocks), and **11 zero-login browser 3D tools**, then querying all **`417+` verified live catalog assets** (`108` 3D works + `309` Visual Video Skills) + **18 ComfyUI camera scripts** via **`motion3d-mcp`**.
+> *中文触发提示：Motion3D v3.2 总调度——覆盖 8 套 MIT 3D 工程与 WebGPU/TSL 流水线技能（含 `threejs-dual-cinema` v3.2 一码三端交付 `--pass beauty|clay|depth|normal`、TSL 节点着色器、AI GLB 压缩影棚、神经布料物理、WebGL2/WebGPU 60fps 铁律等）、26 个免费 `@motion3d` Shadcn 区块（12 套免费 3D 作品 + 14 套免费 TSL 区块）、11 款零登录在线 3D 工具（含免费 3D 运镜预演生成器），以及经 `motion3d-mcp`（7 大工具含 `get_camera_previs_script`）实时检索的 417+ 套全库资产（108 套 3D 作品 + 309 套视频技能）。*
 
 ---
 
@@ -49,11 +49,11 @@ Identify which track and pillar the user needs before recommending or installing
 |---|---|---:|---|
 | **Video Skills** (`video-skills`) | `https://motion3d.dev/skills/` | **309** | **`commercial` (208)**: `launch-film`, `ui-demo`, `brand-ident`, `social-short`<br>**`editorial-craft` (101)**: `explainer`, `motion-craft`, `shot-pack` |
 
-### Track C — 8 MIT Craft/Pipeline Skills & 9 Free Browser 3D Tools (`assets-tools`)
+### Track C — 8 MIT Craft/Pipeline Skills & 11 Free Browser 3D Tools (`assets-tools`)
 | Shelf | Route | Live Count | Free MIT & Zero-Login Assets |
 |---|---|---:|---|
-| **MIT 3D Craft & Pipeline Skills** (`agent-skills-other`) | `https://motion3d.dev/assets/agent-skills/` | **8** | `threejs-60fps-craft` *(v3.0 WebGL2 + WebGPU/TSL)* · `threejs-dual-cinema` *(NEW)* · `webgpu-tsl-blocks` *(NEW)* · `ai-glb-to-webgpu` *(NEW)* · `neural-cloth-physics` *(NEW)* · `extract-design-md` · `web-taste-100-audit` · `image-to-3d-hero` — all 8 bundled offline under `skills/` |
-| **Free Browser 3D Tools** (`browser-tools`) | `https://motion3d.dev/tools/` | **9** | [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook Generator](https://motion3d.dev/tools/vfx-flipbook-generator/) · [3D Product Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify 3D Embed Generator](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3D E-Commerce TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · + v3.0 WebGPU TSL Lab & 3DGS Splat Portal on `https://motion3d.dev/tools/` |
+| **MIT 3D Craft & Pipeline Skills** (`agent-skills-other`) | `https://motion3d.dev/assets/agent-skills/` | **8** | `threejs-60fps-craft` *(v3.1 GPUTierDetector + WebGPU/TSL)* · `threejs-dual-cinema` *(v3.2 Tri-Delivery `--pass beauty\|clay\|depth\|normal`)* · `webgpu-tsl-blocks` · `ai-glb-to-webgpu` · `neural-cloth-physics` · `extract-design-md` · `web-taste-100-audit` · `image-to-3d-hero` — all 8 bundled offline under `skills/` |
+| **Free Browser 3D Tools** (`browser-tools`) | `https://motion3d.dev/tools/` | **10** | [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook Generator](https://motion3d.dev/tools/vfx-flipbook-generator/) · [3D Product Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify 3D Embed Generator](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3D E-Commerce TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · + v3.0 WebGPU TSL Lab & 3DGS Splat Portal on `https://motion3d.dev/tools/` |
 
 ### Orthogonal Facets (Taxonomy v2)
 - **8 Pure Business Industries** (web works): `ai-tech`, `saas-fintech`, `ecommerce-dtc`, `luxury-fashion`, `studio-portfolio`, `architecture-travel`, `automotive-hardware`, `culture-food-media`.
@@ -89,16 +89,16 @@ Shared offline video protocol: [render-protocol.md](references/render-protocol.m
 
 ---
 
-## Step 3 — Zero-MCP Shadcn CLI for All 20 Free `@motion3d` Blocks (`12` Works + `8` TSL Blocks)
+## Step 3 — Zero-MCP Shadcn CLI for All 26 Free `@motion3d` Blocks (`12` Works + `14` TSL Blocks)
 
-For React / Next.js / Vite apps with Shadcn (`npx shadcn@latest init`), install any of the **20 free MIT `@motion3d` blocks** directly with zero login and zero API key:
+For React / Next.js / Vite apps with Shadcn (`npx shadcn@latest init`), install any of the **26 free MIT `@motion3d` blocks** directly with zero login and zero API key:
 
 ```bash
 npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 ```
 
 - **12 Free 3D / WebGL Works (`12` blocks):** `stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`, `stride-carbon-runner`, `tactile-3d-dock`, plus the v3.0 free hero drop (query `motion3d-mcp@2.0.0` `search_motion3d_works(tier="free")` for live registry confirmation).
-- **8 Free WebGPU/TSL Shader Blocks (`8` blocks):** `tsl-liquid-glass`, `tsl-fast-gtao`, `tsl-selective-bloom`, `tsl-curl-particles`, `tsl-holo-foil`, `tsl-noise-dissolve`, `tsl-anisotropic-brushed`, `tsl-fresnel-caustics`.
+- **14 Free WebGPU/TSL Shader Blocks (`14` blocks):** `tsl-liquid-glass`, `tsl-fast-gtao-stage`, `tsl-chromatic-bloom-hero`, `tsl-curl-particles`, `tsl-holo-foil`, `tsl-noise-dissolve`, `tsl-anisotropic-brushed`, `tsl-fresnel-caustics`, `tsl-softbox-shadow`, `tsl-newton-ssr`, `tsl-taau-upscaler`, `tsl-motion-blur-velocity`, `tsl-strand-physics`, `tsl-reaction-diffusion` (plus `tsl-neural-cloth` via `/r/registry.json`).
 - **Non-Shadcn / static HTML projects:** Prefer `motion3d-mcp@2.0.0` (`install_motion3d_asset`) or the bundled zero-dependency CLI (`node scripts/motion3d_cli.mjs install <slug> --dir ./my-hero`).
 
 ---
@@ -162,4 +162,4 @@ Connect via `claude mcp add motion3d -- npx -y motion3d-mcp` or Remote Streamabl
 - **Never fabricate previews or metrics:** Only output URLs, slugs, pillars, categories, and counts returned by [catalog-index.json](references/catalog-index.json), bundled sibling skills, or live `motion3d-mcp@2.0.0` responses.
 - **Ask before writing heavy assets into git repos:** Confirm `target_dir` before extracting full 3D bundles or rendered 4K/1080p MP4 videos; recommend `.gitignore` or `./out/` for rendered MP4s.
 - **Zero credential leakage:** Never print, log, commit, or echo a user's real `MOTION3D_API_KEY` into files, prompts, or git history.
-- **Respect license tiers:** All 12 bundled skills, 20 `@motion3d` free Shadcn blocks, 41+ free Video Skills, and 9 browser 3D tools are free under MIT (with Apache-2.0 NOTICE attribution for NeDO patterns inside `neural-cloth-physics`); never attempt to scrape or bypass authorization for Pro catalog packages.
+- **Respect license tiers:** All 12 bundled skills, 26 `@motion3d` free Shadcn blocks, 41+ free Video Skills, and 11 browser 3D tools are free under MIT (with Apache-2.0 NOTICE attribution for NeDO patterns inside `neural-cloth-physics`); never attempt to scrape or bypass authorization for Pro catalog packages.

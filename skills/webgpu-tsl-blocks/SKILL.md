@@ -1,263 +1,232 @@
 ---
 name: webgpu-tsl-blocks
-description: "Production Three.js r187+ WebGPURenderer + TSL (three/tsl) shader node craft guide replacing legacy GLSL strings and fragile onBeforeCompile hacks. Covers Liquid Glass refraction, Fast GTAO contact shadows, Selective HDR Bloom, Curl-Noise Compute particles (with WebGL2 fallback), Thin-Film Holographic Foil, and Noise Dissolve, plus a GLSL-to-TSL migration cheatsheet and @motion3d/tsl-* Shadcn CLI quick-installs. Use when authoring modern WebGPU/TSL materials or post-processing; not for legacy WebGL1."
+description: "Production Three.js r187+ WebGPURenderer + TSL (three/tsl) studio shader & physics node craft guide (v3.1) covering 14 free MIT @motion3d/tsl-* Shadcn blocks across two strict architectural zones: 0-Compute Fragment-Safe (Liquid Glass, XeGTAO via builtinAOContext + SVGF, 8-Pass BloomNode, Newton SSR, TAAU 0.5x Upscaler, Holographic Foil, Noise Dissolve, Volumetric Godrays, Ripple Refraction) and Compute/Storage WebGPU-Exclusive with automatic WebGL2 fallbacks (RectAreaLightShadow Softbox, Tile Depth-Aware Motion Blur, Curl Fluid Compute, Strand/Cable NoodleSimulation, Mesh-Surface Reaction-Diffusion). Includes GPUTierDetector 4-tier boot, compileAsync() Poster-First veil, <=220KB gz payload discipline, and MIT attribution."
 license: MIT
 metadata:
   author: Motion3D
-  version: "3.0.0"
+  version: "3.1.0"
   pillar: assets-tools
   category: agent-skills-other
   difficulty: intermediate
   tier: free
-  page_url: "https://motion3d.dev/assets/agent-skills/"
+  page_url: "https://motion3d.dev/tech/webgpu-tsl/"
   tags:
     - webgpu
     - tsl
     - threejs-r187
     - shader-nodes
-    - liquid-glass
-    - gtao
+    - xegtao
+    - softbox-shadow
+    - newton-ssr
+    - taau
+    - motion-blur
+    - strand-physics
+    - reaction-diffusion
     - bloom
     - compute-shader
 ---
 
-# WebGPU + TSL Blocks — Production Three.js r187+ Node Shader Craft Guide
+# WebGPU + TSL Studio Blocks (v3.1) — 14 Free MIT Three.js r187+ Rendering & Physics Modules
 
-> **Free MIT WebGPU / TSL Craft Skill (`Assets & Tools` / `agent-skills-other` · `Three.js r187+` · `WGSL + Auto-GLSL` · MIT)**
-> Stop patching fragile `material.onBeforeCompile` string replacements that break across Three.js minor releases. Author composable, type-friendly **Three Shading Language (`three/tsl`)** node graphs that compile natively to **WGSL on WebGPU** and **GLSL on WebGL2** — covering Liquid Glass refraction, Fast GTAO contact shadows, Selective HDR Bloom, Curl-Noise Compute particles, Thin-Film Holographic Foil, and Noise Dissolve.
-> *中文触发提示：Three.js r187+ `WebGPURenderer` 与 TSL (`three/tsl`) 节点着色器工程指南，彻底取代脆弱的 GLSL 字符串拼接与 `onBeforeCompile`；内置液态玻璃折射、Fast GTAO 接触阴影、选择性 HDR 泛光、Curl-Noise Compute 粒子、全息薄膜干涉、噪声溶解 6 大工业配方、GLSL→TSL 迁移速查表与 `@motion3d/tsl-*` Shadcn 一键安装。*
-
----
-
-## 1. Bundle & Lifecycle Guardrails (Mandatory Before Writing Any TSL)
-
-Pair this skill with `threejs-60fps-craft` v3.0:
-1. **Never import `three.webgpu.nodes.js` eagerly (`458.6 KB gz`)** on mobile landing pages. Always use **named tree-shaken imports** from `"three/webgpu"` and `"three/tsl"` inside Vite/Rollup/Next.js (or Poster-First dynamic `import("three/webgpu")`) to stay **`<= 220 KB gz`**.
-2. **Always `await renderer.init()`** before the first `renderer.render()` or `postProcessing.render()`, with an `isDisposed` unmount-race guard.
-3. **Surface vs Compute Fallback:** Surface TSL nodes (`colorNode`, `positionNode`, `normalNode`, `roughnessNode`, `emissiveNode`) auto-compile to GLSL on WebGL2. Any `renderer.compute(...)` + `storage()` pass MUST check `Boolean(renderer.backend?.isWebGPUBackend)` and run a clean WebGL2/CPU fallback.
+> **Free MIT WebGPU / TSL Craft Skill (`Assets & Tools` / `agent-skills-other` · `Three.js r187+` · `14 MIT Shadcn Blocks` · `WGSL + Auto-WebGL2` · MIT)**
+> Author composable Three Shading Language (`three/tsl`) studio lighting, post-processing, and GPU physics modules that eliminate plastic WebGL artifacts and fragile `material.onBeforeCompile` string patches. Powered by Motion3D's upgraded v3.1 studio kernel (incorporating MIT modules from `marcofugaro/three-advanced-techniques`): **XeGTAO (`builtinAOContext`, never muddies direct highlights)**, **8-Pass Bloom**, **RectAreaLightShadow softboxes**, **2026 Newton-method SSR**, **0.5× TAAU upscaling**, **depth-aware tile Motion Blur**, **anti-interpenetration Strand Physics**, and **3D mesh-surface Reaction-Diffusion**.
+> *中文触发提示：Three.js r187+ `WebGPURenderer` 与 TSL (`three/tsl`) 影棚级渲染与物理节点指南（v3.1，14 套免费 MIT `@motion3d/tsl-*` Shadcn 组件），严格区分「0-Compute 片元安全区」与「Compute/Storage 专属区」，内置 `GPUTierDetector` 四档分级、`XeGTAO` 不伤直射高光、`RectAreaLightShadow` 苹果风柔光箱真软阴影、牛顿法 SSR、0.5× TAAU 超分、无重影动态模糊、防穿模线缆物理与 3D 表面反应扩散。*
 
 ---
 
-## 2. The 6 Flagship TSL Production Recipes (`three/tsl`)
+## 1. Strict Architectural Boundary: Fragment-Safe vs Compute/Storage Zones
 
-### Recipe 1 — Liquid Glass Refraction (`@motion3d/tsl-liquid-glass`)
-Physical transmissive crystal with animated capillary ripple normals, thickness attenuation, and chromatic Fresnel sheen:
+Every `@motion3d/tsl-*` block declares its execution zone explicitly. Pair this skill with `threejs-60fps-craft` v3.1:
+
+| Execution Zone | Modules (14 Free MIT Blocks) | WebGPU (`WGSL`) | WebGL2 Fallback (`GLSL`) | Mandatory Production Rules |
+|---|---|---|---|---|
+| **Zone A — 0-Compute Fragment-Safe** | `tsl-liquid-glass-card`, `tsl-fast-gtao-stage` (**XeGTAO**), `tsl-chromatic-bloom-hero` (**8-Pass Bloom**), `tsl-newton-ssr`, `tsl-taau-upscaler`, `tsl-holographic-foil`, `tsl-noise-dissolve`, `tsl-volumetric-godrays`, `tsl-ripple-refraction` | Native WGSL render/post nodes | Auto-compiles via `WebGPURenderer({ forceWebGL: true })` (0 warnings) | `GPUTierDetector` tier selection, `await renderer.init()`, `await renderer.compileAsync()`, Poster-First veil, initial JS `<= 220KB gz` |
+| **Zone B — Compute / Storage Exclusive** | `tsl-softbox-shadow` (`RectAreaLightShadow`), `tsl-motion-blur` (Tile Compute), `tsl-curl-fluid-compute`, `tsl-strand-physics` (`NoodleSimulation`), `tsl-reaction-diffusion` (`ReactionDiffusionSimulation2D`) | Full WGSL `@compute` + `StorageBufferAttribute` | **MANDATORY** `Boolean(renderer.backend?.isWebGPUBackend)` branch to visual-parity WebGL2 fallback | NEVER dispatch `renderer.compute()` or WebGPU Storage passes without checking `isWebGPUBackend`; ALWAYS `await compileAsync()` behind Poster-First veil to absorb first WGSL compile pause |
+
+---
+
+## 2. Upgraded Flagship Recipes (v3.1 — Zero Plastic Look, Maximum Bandwidth Efficiency)
+
+### Recipe 1 (Upgraded) — XeGTAO Studio Stage via `builtinAOContext` (`@motion3d/tsl-fast-gtao-stage`)
+**Why v3.0 was flawed:** Naive `beauty.mul(gtao)` darkens *both* ambient fill and direct key-light specular highlights, turning metallic/porcelain highlights muddy grey.
+**v3.1 Fix:** Use half-res **XeGTAONode** (2 slices × 3 steps + single-pass SVGF temporal denoising) injected into `scenePass.contextNode = builtinAOContext(occlusion.getMaterialAONode())` so AO **only attenuates ambient/indirect light** while direct key highlights stay crisp and luminous:
+
 ```js
-import { MeshPhysicalNodeMaterial } from "three/webgpu";
-import { Fn, uv, time, positionLocal, normalView, positionViewDirection, sin, cos, dot, pow, mix, vec3, float, uniform } from "three/tsl";
+import { RenderPipeline } from "three/webgpu";
+import { pass, context, builtinAOContext } from "three/tsl";
+import { xeGTAO } from "three-advanced-techniques/rendering/ambient-occlusion/XeGTAONode.js";
 
-export function createLiquidGlassMaterial() {
-  const uRipple = uniform(0.045);
-  const uTint = uniform(vec3(0.76, 0.90, 1.0));
+export async function createStudioXeGTAOPipeline(renderer, scene, camera) {
+  const prePass = pass(scene, camera);
+  prePass.contextNode = context({ getAO: null }); // prepass never reads AO it feeds
 
-  const mat = new MeshPhysicalNodeMaterial({
-    transmission: 0.96,
-    thickness: 1.4,
-    ior: 1.48,
-    roughness: 0.06,
-    metalness: 0.0,
-    dispersion: 0.35,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.05,
+  const occlusion = xeGTAO(prePass.getTextureNode("depth"), camera, {
+    radius: 0.55,
+    resolutionScale: 0.5, // quarter-pixel count + SVGF temporal denoising
   });
 
-  // Subtle capillary liquid surface ripple in object space
-  mat.positionNode = Fn(() => {
-    const p = positionLocal.toVar();
-    const wave = sin(p.x.mul(3.4).add(time.mul(1.8)))
-      .mul(cos(p.y.mul(3.1).sub(time.mul(1.4))))
-      .mul(uRipple);
-    p.z.addAssign(wave);
-    return p;
-  })();
-
-  // Chromatic rim edge boost
-  const fresnel = pow(float(1.0).sub(dot(normalView, positionViewDirection).clamp(0.0, 1.0)), 3.2);
-  mat.emissiveNode = mix(vec3(0.0), uTint, fresnel.mul(0.32));
-  return { material: mat, uniforms: { uRipple, uTint } };
-}
-```
-
-### Recipe 2 — Fast GTAO Contact Shadows (`@motion3d/tsl-fast-gtao`)
-Grounds floating hardware and glass silhouettes into studio plinths without heavy raytraced shadow maps:
-```js
-import { PostProcessing } from "three/webgpu";
-import { pass, mrt, output, normalView } from "three/tsl";
-import { ao } from "three/addons/tsl/display/GTAONode.js";
-
-export function createFastGTAOPipeline(renderer, scene, camera) {
   const scenePass = pass(scene, camera);
-  scenePass.setMRT(mrt({ output, normal: normalView }));
+  scenePass.contextNode = builtinAOContext(occlusion.getMaterialAONode());
 
-  const beauty = scenePass.getTextureNode("output");
-  const depth = scenePass.getTextureNode("depth");
-  const normal = scenePass.getTextureNode("normal");
-
-  const gtaoPass = ao(depth, normal, camera);
-  gtaoPass.radius.value = 0.42;
-  gtaoPass.thickness.value = 0.85;
-  gtaoPass.resolutionScale = 0.5; // Half-res GTAO hits <= 1.2ms on mobile GPUs
-
-  const post = new PostProcessing(renderer);
-  post.outputNode = beauty.mul(gtaoPass.getTextureNode().r.clamp(0.28, 1.0));
-  return { post, gtaoPass };
+  const pipeline = new RenderPipeline(renderer);
+  pipeline.outputNode = scenePass.getTextureNode("output");
+  await occlusion.compileAsync(renderer);
+  await renderer.compileAsync(scene, camera);
+  return { pipeline, occlusion };
 }
 ```
 
-### Recipe 3 — Selective HDR Bloom (`@motion3d/tsl-selective-bloom`)
-Separates glowing accent filaments via Multiple Render Targets (`mrt`) so hero headlines and studio whites never halo:
-```js
-import { PostProcessing } from "three/webgpu";
-import { pass, mrt, output, emissive } from "three/tsl";
-import { bloom } from "three/addons/tsl/display/BloomNode.js";
+### Recipe 2 (Upgraded) — 8-Pass Selective HDR Bloom (`@motion3d/tsl-chromatic-bloom-hero`)
+Replaces legacy 12-pass Unreal Bloom with an **8-Pass `BloomNode`** (threshold extraction fused into first blur + quarter-res wide mip chain = **~33% less memory bandwidth** on mobile and 4K displays):
 
-export function createSelectiveBloomPipeline(renderer, scene, camera) {
+```js
+import { RenderPipeline } from "three/webgpu";
+import { pass, mrt, output, emissive } from "three/tsl";
+import { bloom } from "three-advanced-techniques/rendering/bloom/BloomNode.js";
+
+export async function create8PassSelectiveBloom(renderer, scene, camera) {
   const scenePass = pass(scene, camera);
   scenePass.setMRT(mrt({ output, emissive }));
 
   const colorNode = scenePass.getTextureNode("output");
   const emissiveNode = scenePass.getTextureNode("emissive");
-  const selectiveBloom = bloom(emissiveNode, 0.72, 0.45, 0.08);
+  const bloomNode = bloom(emissiveNode, { strength: 0.88, radius: 0.52, threshold: 0.14 });
 
-  const post = new PostProcessing(renderer);
-  post.outputNode = colorNode.add(selectiveBloom);
-  return { post, selectiveBloom };
+  const pipeline = new RenderPipeline(renderer);
+  pipeline.outputNode = colorNode.add(bloomNode);
+  await bloomNode.compileAsync(renderer);
+  return { pipeline, bloomNode };
 }
 ```
 
-### Recipe 4 — Curl-Noise Compute Particles (`@motion3d/tsl-curl-particles`)
-Drives `32,768+` divergence-free fluid particles in a single WGSL compute pass on WebGPU, with an explicit WebGL2 fallback:
-```js
-import { StorageBufferAttribute } from "three/webgpu";
-import { Fn, storage, instanceIndex, time, sin, cos, vec3, float } from "three/tsl";
+### Recipe 3 (New) — Apple-Style Softbox Area Light Soft Shadows (`@motion3d/tsl-softbox-shadow` · Compute/Storage)
+True variable-penumbra shadows from `THREE.RectAreaLight` (sharp at contact, silky soft with distance), strictly guarded for WebGPU with a calibrated studio directional PCF fallback on WebGL2:
 
-export function createCurlComputeParticles(renderer, count = 32768) {
+```js
+import { RectAreaLight, DirectionalLight } from "three/webgpu";
+import { RectAreaLightShadow } from "three-advanced-techniques/rendering/area-light/RectAreaLightShadow.js";
+
+export async function createSoftboxRig(renderer, scene, camera) {
   const isWebGPU = Boolean(renderer.backend?.isWebGPUBackend);
-  const posArray = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    const a = i * 2.39996;
-    const r = 0.35 + ((i % 997) / 997) * 2.1;
-    posArray[i * 3] = Math.cos(a) * r;
-    posArray[i * 3 + 1] = (((i * 73) % 1000) / 1000 - 0.5) * 1.4;
-    posArray[i * 3 + 2] = Math.sin(a) * r;
+  const softbox = new RectAreaLight(0xfff6ea, 5.5, 4.2, 2.6);
+  softbox.position.set(1.6, 4.4, 2.2);
+  softbox.lookAt(0, 0.5, 0);
+  scene.add(softbox);
+
+  if (isWebGPU) {
+    const areaShadow = new RectAreaLightShadow(softbox, { rayLength: 5.5, mapSize: 1024 });
+    await areaShadow.compileAsync(renderer, scene, camera);
+    return {
+      mode: "webgpu-rect-shadow",
+      renderFrame: () => {
+        areaShadow.render(renderer, scene, camera);
+        renderer.render(scene, camera);
+      },
+      dispose: () => areaShadow.dispose(),
+    };
   }
 
-  if (!isWebGPU) {
-    // Mandatory WebGL2 fallback: bounded zero-GC CPU step on reduced mobile count (e.g., 4096)
-    return { mode: "webgl2-fallback", positions: posArray.subarray(0, Math.min(count, 4096) * 3) };
-  }
-
-  const posAttr = new StorageBufferAttribute(posArray, 3);
-  const posStorage = storage(posAttr, "vec3", count);
-
-  const computeStep = Fn(() => {
-    const p = posStorage.element(instanceIndex);
-    const curl = vec3(
-      sin(p.y.mul(1.7).add(time.mul(0.8))),
-      cos(p.z.mul(1.5).sub(time.mul(0.6))),
-      sin(p.x.mul(1.9).add(time.mul(0.7)))
-    );
-    p.addAssign(curl.mul(float(0.0045)));
-    // Soft spherical boundary return
-    const dist = p.length();
-    p.assign(p.mul(dist.greaterThan(2.6).select(float(0.35), float(1.0))));
-  })().compute(count);
-
-  return { mode: "webgpu-compute", posAttr, posStorage, computeStep };
+  // Mandatory WebGL2 fallback: studio soft PCF key light matched to softbox angle
+  const key = new DirectionalLight(0xfff6ea, 2.35);
+  key.position.copy(softbox.position);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 4.5;
+  scene.add(key);
+  return {
+    mode: "webgl2-pcf-fallback",
+    renderFrame: () => renderer.render(scene, camera),
+    dispose: () => key.dispose(),
+  };
 }
 ```
 
-### Recipe 5 — Thin-Film Holographic Foil (`@motion3d/tsl-holo-foil`)
-View-dependent spectral interference (`cos(phase + vec3(0, 2.09, 4.18))`) for luxury packaging, metallic badges, and fintech cards:
+### Recipe 4 (New) — 2026 Newton-Method Screen-Space Reflections (`@motion3d/tsl-newton-ssr` · Fragment-Safe)
+Solves depth-buffer reflection intersections via Newton's method (JCGT 2026) instead of brute-force ray marching, with glossy `smear` wet-floor reflections:
+
 ```js
-import { MeshPhysicalNodeMaterial } from "three/webgpu";
-import { Fn, normalView, positionViewDirection, positionLocal, time, dot, cos, vec3, float, mix } from "three/tsl";
+import { RenderPipeline } from "three/webgpu";
+import { pass, mrt, output, velocity } from "three/tsl";
+import { ssr, ssrGBuffer, ssrComposite } from "three-advanced-techniques/rendering/screen-space-reflections/SSRNode.js";
 
-export function createHoloFoilMaterial() {
-  const mat = new MeshPhysicalNodeMaterial({ metalness: 0.92, roughness: 0.16, clearcoat: 0.9 });
-  mat.colorNode = Fn(() => {
-    const ndotv = dot(normalView, positionViewDirection).clamp(0.0, 1.0);
-    const phase = float(1.0).sub(ndotv).mul(7.2).add(positionLocal.y.mul(2.1)).add(time.mul(0.75));
-    const spectrum = cos(phase.add(vec3(0.0, 2.094, 4.188))).mul(0.5).add(0.5);
-    return mix(vec3(0.10, 0.12, 0.16), spectrum, float(0.72));
-  })();
-  return mat;
+export async function createNewtonSSRPipeline(renderer, scene, camera) {
+  const scenePass = pass(scene, camera, { samples: 0 });
+  scenePass.setMRT(mrt({ output, velocity, ...ssrGBuffer() }));
+  const color = scenePass.getTextureNode("output");
+  const reflections = ssr(color, scenePass, { thickness: 0.18, blurScale: 0.85, smear: 1.4 });
+
+  const pipeline = new RenderPipeline(renderer);
+  pipeline.outputNode = ssrComposite(color, reflections, scene.environment);
+  await reflections.compileAsync(renderer);
+  return { pipeline, reflections };
 }
 ```
 
-### Recipe 6 — Noise Dissolve / Phase Reveal (`@motion3d/tsl-noise-dissolve`)
-Procedural 3D FBM threshold dissolve with an incandescent edge filament (`uProgress` from `0.0` to `1.0`):
+### Recipe 5 (New) — 0.5× Temporal Anti-Aliasing Upscaler (`@motion3d/tsl-taau-upscaler` · Fragment-Safe)
+Shades only **25% of pixels** (`setResolutionScale(0.5)`) on mobile GPUs and reconstructs MSAA-grade crisp edges with Halton subpixel jitter + YCoCg variance clamping:
+
 ```js
-import { MeshStandardNodeMaterial } from "three/webgpu";
-import { Fn, positionLocal, sin, cos, dot, vec3, float, smoothstep, uniform, Discard } from "three/tsl";
+import { RenderPipeline } from "three/webgpu";
+import { pass, mrt, output, velocity, renderOutput } from "three/tsl";
+import { taau } from "three-advanced-techniques/rendering/taau/TAAUNode.js";
 
-export function createNoiseDissolveMaterial() {
-  const uProgress = uniform(0.35);
-  const uEdgeColor = uniform(vec3(0.85, 0.97, 0.42));
+export async function createTAAUPipeline(renderer, scene, camera, scale = 0.5) {
+  const scenePass = pass(scene, camera, { samples: 0 });
+  scenePass.setMRT(mrt({ output, velocity }));
+  scenePass.setResolutionScale(scale);
 
-  const mat = new MeshStandardNodeMaterial({ color: 0x161b26, metalness: 0.68, roughness: 0.28 });
-
-  const noiseField = Fn(() => {
-    const p = positionLocal.mul(3.2);
-    const n1 = sin(p.x).mul(cos(p.y)).mul(sin(p.z));
-    const n2 = sin(dot(p, vec3(2.1, -1.7, 2.4))).mul(0.5);
-    return n1.add(n2).mul(0.35).add(0.5);
-  });
-
-  mat.opacityNode = Fn(() => {
-    const n = noiseField();
-    Discard(n.lessThan(uProgress));
-    return float(1.0);
-  })();
-
-  mat.emissiveNode = Fn(() => {
-    const n = noiseField();
-    const rim = float(1.0).sub(smoothstep(uProgress, uProgress.add(0.085), n));
-    return uEdgeColor.mul(rim.mul(3.2));
-  })();
-
-  return { material: mat, uniforms: { uProgress, uEdgeColor } };
+  const taauNode = taau(
+    scenePass.getTextureNode("output"),
+    scenePass.getTextureNode("depth"),
+    scenePass.getTextureNode("velocity"),
+    camera,
+    { maxAccumulation: 24 }
+  );
+  const pipeline = new RenderPipeline(renderer);
+  pipeline.outputNode = renderOutput(taauNode.getTextureNode());
+  await taauNode.compileAsync(renderer);
+  return { pipeline, taauNode };
 }
 ```
+
+### Recipe 6 (New) — Depth-Aware Artifact-Free Motion Blur (`@motion3d/tsl-motion-blur` · Compute)
+Tile-max (`32×32`) McGuire/CoD:AW reconstruction filter: zero cost on static tiles, zero foreground bleed into static sky/background. Guarded with `isWebGPUBackend` + depth-weighted WebGL2 fallback.
+
+### Recipe 7 (New) — Anti-Interpenetration Soft Strand/Cable Physics (`@motion3d/tsl-strand-physics` · Compute)
+`NoodleSimulation` (XPBD + Discrete Elastic Rods + Offset Geometric Contact) on WebGPU; deterministic zero-GC XPBD Verlet tube fallback on WebGL2.
+
+### Recipe 8 (New) — Interactive 3D Surface Reaction-Diffusion Relief (`@motion3d/tsl-reaction-diffusion` · Compute)
+`ReactionDiffusionSimulation2D` (Gray-Scott PDE directly on any indexed triangle mesh surface with raycast brush painting) on WebGPU; multi-octave procedural TSL/GLSL gold-glaze coral relief fallback on WebGL2.
 
 ---
 
-## 3. GLSL → TSL Migration Cheatsheet
+## 3. Quick-Install All 14 Free MIT `@motion3d/tsl-*` Shadcn Blocks
 
-| Legacy GLSL / WebGL2 Pattern | Three.js r187+ TSL (`three/tsl`) Equivalent | Notes |
-|---|---|---|
-| `varying vec2 vUv;` | `uv()` | Zero boilerplate; works in vertex & fragment |
-| `uniform float uTime;` + manual tick | `time` (built-in) or `uniform(0)` | `time` updates automatically on `WebGPURenderer` |
-| `attribute vec3 position;` | `positionLocal` / `positionWorld` / `positionView` | Space-explicit, prevents transform bugs |
-| `vNormal`, `cameraPosition` | `normalLocal`, `normalWorld`, `normalView`, `cameraPosition` | Normalized view/world normals built in |
-| `texture2D(uMap, vUv)` | `texture(threeTexture, uv())` | Auto-handles WebGPU sampler binding |
-| `mix(a, b, k)` / `smoothstep(e0, e1, x)` | `mix(a, b, k)` / `smoothstep(e0, e1, x)` or `a.mix(b, k)` | Both functional and method-chaining forms work |
-| `material.onBeforeCompile = (s) => ...` | `mat.positionNode`, `mat.colorNode`, `mat.roughnessNode`, `mat.emissiveNode` | Survives Three.js upgrades with zero string fragility |
-| `discard;` | `Discard(cond)` | Clean conditional fragment discard in TSL |
-| FBO ping-pong `DataTexture` for particles | `storage(StorageBufferAttribute, "vec3", count)` + `Fn().compute(count)` | Native WGSL compute; guard with `isWebGPUBackend` |
-| `EffectComposer` + `UnrealBloomPass` | `new PostProcessing(renderer)` + `pass(scene, camera)` + `mrt()` + `bloom()` | Single unified node graph, zero extra render copies |
-
----
-
-## 4. Quick-Install All 8 Free `@motion3d/tsl-*` Shadcn Blocks
-
-Install any of Motion3D's **8 free MIT WebGPU/TSL shader blocks** directly into React / Next.js / Vite apps (zero API key, zero login):
+All **14 permanently free MIT WebGPU/TSL blocks** live in `https://motion3d.dev/r/registry.json` (zero API key, zero login) and are discoverable live via `motion3d-mcp` (`get_shadcn_tsl_block(filter="tsl")`):
 
 ```bash
-npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass.json
-npx shadcn@latest add https://motion3d.dev/r/tsl-fast-gtao.json
-npx shadcn@latest add https://motion3d.dev/r/tsl-selective-bloom.json
-npx shadcn@latest add https://motion3d.dev/r/tsl-curl-particles.json
-npx shadcn@latest add https://motion3d.dev/r/tsl-holo-foil.json
+# Zone A — 0-Compute Fragment-Safe (WebGPU + Auto-WebGL2)
+npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
+npx shadcn@latest add https://motion3d.dev/r/tsl-fast-gtao-stage.json          # v3.1 Upgraded: XeGTAO + builtinAOContext
+npx shadcn@latest add https://motion3d.dev/r/tsl-chromatic-bloom-hero.json     # v3.1 Upgraded: 8-Pass BloomNode
+npx shadcn@latest add https://motion3d.dev/r/tsl-newton-ssr.json               # NEW: 2026 Newton-method SSR
+npx shadcn@latest add https://motion3d.dev/r/tsl-taau-upscaler.json            # NEW: 0.5x Temporal Upscaling
+npx shadcn@latest add https://motion3d.dev/r/tsl-holographic-foil.json
 npx shadcn@latest add https://motion3d.dev/r/tsl-noise-dissolve.json
-npx shadcn@latest add https://motion3d.dev/r/tsl-anisotropic-brushed.json
-npx shadcn@latest add https://motion3d.dev/r/tsl-fresnel-caustics.json
-```
+npx shadcn@latest add https://motion3d.dev/r/tsl-volumetric-godrays.json
+npx shadcn@latest add https://motion3d.dev/r/tsl-ripple-refraction.json
 
-*(Also searchable live via `motion3d-mcp@2.0.0` → `search_motion3d_works(query="tsl", tier="free")`.)*
+# Zone B — WebGPU Compute / Storage (Mandatory isWebGPUBackend Guard + WebGL2 Fallback + compileAsync Veil)
+npx shadcn@latest add https://motion3d.dev/r/tsl-softbox-shadow.json           # NEW: RectAreaLightShadow Softbox
+npx shadcn@latest add https://motion3d.dev/r/tsl-motion-blur.json              # NEW: Depth-Aware Tile Motion Blur
+npx shadcn@latest add https://motion3d.dev/r/tsl-curl-fluid-compute.json
+npx shadcn@latest add https://motion3d.dev/r/tsl-strand-physics.json           # NEW: NoodleSimulation Soft Cables
+npx shadcn@latest add https://motion3d.dev/r/tsl-reaction-diffusion.json       # NEW: 3D Mesh Gray-Scott Relief
+```
 
 ---
 
-## 5. Runnable Reference Module
+## 4. Reference & Attribution Files
 
-- [`references/tsl-starter-scene.mjs`](references/tsl-starter-scene.mjs) — Complete drop-in ES module for local Vite / Next.js projects (`three >= 0.187.0`, zero external CDN links) bundling 4 switchable TSL materials (`liquid-glass`, `holo-foil`, `noise-dissolve`, `studio-obsidian`), `await renderer.init()` unmount-race safety, procedural `PMREMGenerator` 85/15 studio lighting, `document.hidden` & `kino:pause` hard suspension, and paired `dispose()`.
+- [`references/tsl-starter-scene.mjs`](references/tsl-starter-scene.mjs) — Local offline Three.js r187+ starter with `GPUTierDetector` auto-tiering, `compileAsync()` veil, and clean `dispose()`.
+- [`references/THIRD_PARTY_NOTICE.txt`](references/THIRD_PARTY_NOTICE.txt) — Full MIT notices including `three-advanced-techniques` (`Copyright (c) 2026 Marco Fugaro`), `three` (`r187`), and `three-mesh-bvh`.

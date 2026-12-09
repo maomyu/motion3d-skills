@@ -4,7 +4,8 @@
  * with strict named tree-shaking to keep initial JS <= 220 KB gz.
  *
  * Features:
- *   - Async `await renderer.init()` with unmount-race disposal guard
+ *   - Hardware-tier auto-scaling via MIT GPUTierDetector (`desktop` / `mobile` / `weak` / `fallback`)
+ *   - Async `await renderer.init()` + `await renderer.compileAsync(scene, camera)` with unmount-race disposal guard
  *   - Automatic WebGPU (WGSL) -> WebGL2 (GLSL) surface compilation + backend telemetry
  *   - 4 switchable TSL node materials: liquid-glass, holo-foil, noise-dissolve, studio-obsidian
  *   - ACESFilmicToneMapping + 85/15 cool-warm procedural PMREM studio softbox (zero .hdr fetch)
@@ -156,7 +157,33 @@ export function createTslMaterialPresets() {
 }
 
 export async function mountTslStarterScene(container, options = {}) {
-  const { preset = "liquid-glass", forceWebGL = false } = options;
+  const { preset = "liquid-glass", forceWebGL = false, tierOverride = "auto", GPUTierDetectorClass = null } = options;
+
+  // Hardware tier classification via zero-Three GPUTierDetector (MIT, Marco Fugaro)
+  let detectedTier = tierOverride !== "auto" ? tierOverride : "desktop";
+  if (tierOverride === "auto") {
+    let Det = GPUTierDetectorClass;
+    if (!Det) {
+      try {
+        const mod = await import("../../threejs-60fps-craft/references/gpu-tier-detector.js");
+        Det = mod.GPUTierDetector;
+      } catch {
+        Det = null;
+      }
+    }
+    if (Det) {
+      try {
+        const res = await new Det(["fallback", "weak", "mobile", "desktop"]).detect();
+        if (res?.deviceClass) detectedTier = res.deviceClass;
+      } catch {
+        detectedTier = typeof navigator !== "undefined" && navigator.gpu ? "desktop" : "fallback";
+      }
+    } else {
+      detectedTier = typeof navigator !== "undefined" && navigator.gpu ? "desktop" : "fallback";
+    }
+  }
+  const useForceWebGL = forceWebGL || detectedTier === "weak" || detectedTier === "fallback";
+
   let disposed = false;
   let initialized = false;
   let paused = false;
@@ -165,8 +192,9 @@ export async function mountTslStarterScene(container, options = {}) {
   const width = Math.max(1, container.clientWidth || window.innerWidth);
   const height = Math.max(1, container.clientHeight || window.innerHeight);
 
-  const renderer = new WebGPURenderer({ antialias: true, alpha: true, forceWebGL, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const renderer = new WebGPURenderer({ antialias: detectedTier !== "weak", alpha: true, forceWebGL: useForceWebGL, powerPreference: "high-performance" });
+  const dprCap = detectedTier === "mobile" ? 1.5 : detectedTier === "weak" ? 1.25 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
   renderer.setSize(width, height, false);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -203,6 +231,19 @@ export async function mountTslStarterScene(container, options = {}) {
   const { materials, uniforms } = createTslMaterialPresets();
   const heroMesh = new Mesh(geometry, materials[preset] || materials["liquid-glass"]);
   scene.add(heroMesh);
+
+  // Compile WGSL/GLSL pipelines ahead of first visible frame (Poster-First zero-flash boot)
+  if (typeof renderer.compileAsync === "function") {
+    await renderer.compileAsync(scene, camera);
+    if (disposed) {
+      geometry.dispose();
+      for (const m of Object.values(materials)) m.dispose();
+      envRT.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
+      return { backend: isWebGPU ? "webgpu" : "webgl2", tier: detectedTier, setPreset() {}, setDissolve() {}, dispose() {} };
+    }
+  }
 
   let targetRotY = 0;
   let targetRotX = 0;
@@ -269,6 +310,7 @@ export async function mountTslStarterScene(container, options = {}) {
 
   return {
     backend: isWebGPU ? "webgpu" : "webgl2",
+    tier: detectedTier,
     setPreset(name) {
       if (materials[name]) heroMesh.material = materials[name];
     },

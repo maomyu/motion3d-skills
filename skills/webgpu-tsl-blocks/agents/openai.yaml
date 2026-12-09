@@ -1,4 +1,4 @@
 interface:
-  display_name: "webgpu-tsl-blocks（Three.js r187+ WebGPU 与 TSL 节点着色器实战库）"
-  short_description: "Production Three.js r187+ WebGPURenderer & TSL shader blocks: Liquid Glass, Fast GTAO, Selective Bloom, Curl Compute Particles, Holo Foil, Noise Dissolve + GLSL-to-TSL cheatsheet."
-  default_prompt: "Use $webgpu-tsl-blocks to build or migrate a Three.js r187+ WebGPURenderer + TSL (three/tsl) shader scene (Liquid Glass, Fast GTAO, Selective HDR Bloom, Curl-Noise Compute Particles, Holographic Foil, or Noise Dissolve) with tree-shaken <=220KB gz bundles, await renderer.init(), and WebGL2 fallback."
+  display_name: "webgpu-tsl-blocks（Three.js r187+ WebGPU 影棚渲染核与 14 套 TSL 区块 v3.1）"
+  short_description: "Production Three.js r187+ WebGPURenderer & TSL studio kernel blocks (14 MIT blocks): XeGTAO (builtinAOContext), 8-Pass Bloom, RectAreaLightShadow Softbox, 2026 Newton SSR, 0.5x TAAU, Tile Motion Blur, Strand Physics, 3D Reaction-Diffusion + GPUTierDetector & WebGL2 fallback."
+  default_prompt: "Use $webgpu-tsl-blocks to build or upgrade a Three.js r187+ WebGPURenderer + TSL (three/tsl) studio scene using our 14 MIT @motion3d/tsl-* blocks (XeGTAO via builtinAOContext, 8-Pass Bloom, RectAreaLightShadow softbox, Newton SSR, 0.5x TAAU, depth-aware Motion Blur, NoodleSimulation strands, Reaction-Diffusion, Liquid Glass, Curl Compute, Holo Foil, Noise Dissolve) with GPUTierDetector, await compileAsync() veil, <=220KB gz budget, and zero-warning WebGL2 fallback."

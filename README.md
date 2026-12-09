@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-# Motion3D Skills v3.0 (`motion3d-skills`)
+# Motion3D Skills v3.2 (`motion3d-skills`)
 
 **Next-Gen WebGPU + TSL + Neural Cloth Physics + 3DGS Portal + Dual-Output 4K 60fps Cinema for AI Coding Agents — build 60fps 3D landing pages, optimize 40MB AI GLBs to ~1MB, and render $0 4K/1080p launch MP4s from plain English or Chinese with zero external CDNs and zero API key required.**
 
@@ -21,9 +21,9 @@ Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · 
 
 ---
 
-## What's New in Motion3D Skills v3.0 (The 4 Next-Gen WebGPU Frontiers)
+## What's New in Motion3D Skills v3.2 (WebGPU/TSL + AI-Video Tri-Delivery)
 
-Motion3D v3.0 upgrades the open-source 3D Agent Skill pack from `v2.3.0` → **`v3.0.0`** with **4 brand-new production MIT skills** + **Dual-Stack WebGPU/TSL 60fps craft rules**, **20 free `@motion3d` Shadcn blocks** (`12` works + `8` TSL blocks), **9 free browser 3D tools** (including GLB Compressor & 3DGS Splat Portal), and **`417+` live catalog assets** via **`motion3d-mcp@2.0.0`**:
+Motion3D v3.2 expands the open-source 3D Agent Skill pack with **Tri-Delivery `--pass beauty|clay|depth|normal`**, **26 free `@motion3d` Shadcn blocks** (`12` works + `14` TSL blocks), **11 free browser 3D tools** (including 3D Camera Pre-vis Generator for Seedance/ComfyUI/Kling, 4K Cinema Recorder, GLB Compressor & 3DGS Splat Portal), and **`417+` live catalog assets** via **`motion3d-mcp` (7 tools)**:
 
 | Frontier | New / Upgraded MIT Skill | What It Unlocks (100% Offline Starters Included) |
 |---|---|---|
@@ -123,7 +123,7 @@ Run `npm run verify` anytime to verify all 12 skills, 8 craft/pipeline skills, o
 
 ---
 
-## 20 Free `@motion3d` Shadcn Blocks (`12` Works + `8` TSL Blocks)
+## 26 Free `@motion3d` Shadcn Blocks (`12` Works + `8` TSL Blocks)
 
 Install any of Motion3D's **20 permanently free MIT `@motion3d` blocks** straight into React / Next.js / Vite with zero login and zero API key:
 
@@ -134,7 +134,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass.json
 ```
 
 - **12 Free 3D / WebGL Works:** `stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`, `stride-carbon-runner`, `tactile-3d-dock`, + v3.0 free hero drop ([browse free gallery](https://motion3d.dev/free/)).
-- **8 Free WebGPU + TSL Shader Blocks:** `tsl-liquid-glass`, `tsl-fast-gtao`, `tsl-selective-bloom`, `tsl-curl-particles`, `tsl-holo-foil`, `tsl-noise-dissolve`, `tsl-anisotropic-brushed`, `tsl-fresnel-caustics`.
+- **14 Free WebGPU + TSL Shader Blocks:** `tsl-liquid-glass`, `tsl-fast-gtao`, `tsl-selective-bloom`, `tsl-curl-particles`, `tsl-holo-foil`, `tsl-noise-dissolve`, `tsl-anisotropic-brushed`, `tsl-fresnel-caustics`.
 
 ---
 
@@ -145,7 +145,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass.json
 | **3D Websites & Sections & UI & Shaders** (`work`) | **12 Works + 8 TSL Blocks** | **108+** | `websites` · `sections` · `components` · `scenes-shaders` (WebGL2 + WebGPU/TSL + 3DGS) | [motion3d.dev/templates](https://motion3d.dev/templates/) |
 | **Visual Video Skills** (`video-skills`) | **41+** | **309** | `commercial` (`launch-film`, `ui-demo`, `brand-ident`, `social-short`) & `editorial-craft` (`explainer`, `motion-craft`, `shot-pack`) | [motion3d.dev/skills](https://motion3d.dev/skills/) |
 | **MIT Craft & Pipeline Skills** (`agent-skills-other`) | **8 Skills** *(100% Free)* | **8** | `threejs-60fps-craft` v3.0 · `threejs-dual-cinema` · `webgpu-tsl-blocks` · `ai-glb-to-webgpu` · `neural-cloth-physics` · `extract-design-md` · `web-taste-100-audit` · `image-to-3d-hero` | [motion3d.dev/assets/agent-skills](https://motion3d.dev/assets/agent-skills/) |
-| **Free Browser 3D Tools** (`browser-tools`) | **9 Tools** *(100% Free)* | **9** | [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook](https://motion3d.dev/tools/vfx-flipbook-generator/) · [3D Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify 3D Embed](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3D TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · + v3.0 WebGPU TSL Lab & 3DGS Splat Portal | [motion3d.dev/tools](https://motion3d.dev/tools/) |
+| **Free Browser 3D Tools** (`browser-tools`) | **11 Tools** *(100% Free)* | **11** | [3D Camera Pre-vis Generator](https://motion3d.dev/tools/3d-camera-previs/) · [4K Cinema Recorder](https://motion3d.dev/tools/4k-cinema-recorder/) · [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook](https://motion3d.dev/tools/vfx-flipbook-generator/) · [3D Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify 3D Embed](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3D TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · [Neural Cloth Lab](https://motion3d.dev/tools/neural-cloth-hero-lab/) · [3DGS Splat Portal](https://motion3d.dev/tools/3dgs-portal-hero-builder/) | [motion3d.dev/tools](https://motion3d.dev/tools/) |
 
 ---
 
@@ -155,7 +155,7 @@ Every skill directory is **100% self-contained** with its own MIT `LICENSE`, `SK
 
 | Skill Directory | Role | Format / Stack | Offline Ready? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.0** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 8 MIT craft skills, 20 Shadcn blocks, 9 tools & `417+` live assets via `motion3d-mcp@2.0.0` | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.2** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 8 MIT craft skills, 26 Shadcn blocks, 11 tools, 18 ComfyUI scripts & `417+` live assets via `motion3d-mcp` | Yes |
 | [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) | **Craft #1 (v3.0)** — WebGL2 & WebGPU/TSL dual-stack 60fps law | DPR `<=2`, hard pause, `<=220KB gz` WebGPU budget, `await renderer.init()`, Compute fallback | Yes |
 | [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) | **Pipeline #2 (NEW)** — One Codebase → 4K 60fps MP4 + Interactive 3D Hero | `dual-cinema-starter.html` (`max_diff === 0` + Take Control) + `render-4k-mp4.mjs` | Yes |
 | [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) | **Craft #3 (NEW)** — Three.js r187+ `WebGPURenderer` & `three/tsl` shader library | Liquid Glass, Fast GTAO, Selective Bloom, Curl Particles, Holo Foil, Dissolve + `tsl-starter-scene.mjs` | Yes |
@@ -197,7 +197,7 @@ Run `npm run doctor` (or `node skills/threejs-dual-cinema/references/render-4k-m
 <details>
 <summary><b>4. Why did a template ask for <code>MOTION3D_API_KEY</code>?</b></summary>
 
-That asset belongs to the Pro catalog. Ask your agent for **"free MIT assets only"** to use all 12 bundled skills, 20 free `@motion3d` Shadcn blocks, 41+ free video skills, and 9 free browser 3D tools with zero key.
+That asset belongs to the Pro catalog. Ask your agent for **"free MIT assets only"** to use all 12 bundled skills, 26 free `@motion3d` Shadcn blocks, 41+ free video skills, and 11 free browser 3D tools with zero key.
 </details>
 
 ---
@@ -206,5 +206,5 @@ That asset belongs to the Pro catalog. Ask your agent for **"free MIT assets onl
 
 | Tier | License | Edit & Self-Host | Paid Client Repo Handoff | Resell Raw Templates |
 |---|---|---|---|---|
-| **This Repo (All 12 Skills, 8 Craft/Pipeline Skills, 20 Free Shadcn Blocks & Free Starter Assets)** | **[MIT License](LICENSE)** *(+ Apache-2.0 NOTICE for NeDO pattern in `neural-cloth-physics`)* | Yes (unlimited) | Yes | Permitted under MIT / Apache-2.0 notices |
+| **This Repo (All 12 Skills, 8 Craft/Pipeline Skills, 26 Free Shadcn Blocks & Free Starter Assets)** | **[MIT License](LICENSE)** *(+ Apache-2.0 NOTICE for NeDO pattern in `neural-cloth-physics`)* | Yes (unlimited) | Yes | Permitted under MIT / Apache-2.0 notices |
 | **Full Pro Catalog (`417+` Assets: `108` Works & `309` Video Skills)** | **[Motion3D Commercial License](https://motion3d.dev/licensing/)** | Yes (unlimited) | Yes (finished client sites & MP4s, zero attribution) | No (cannot redistribute raw ZIPs / prompt packs) |

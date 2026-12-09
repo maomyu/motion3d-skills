@@ -620,7 +620,7 @@ function buildIndexHtml(envInfo) {
   const ENV = ${envJson};
   const COPY = {
     zh: {
-      pill: "Motion3D v3.0 本地体验馆 · 8 套 MIT 3D/WebGPU 工艺 Skills + 20 个免费 Shadcn 区块 · 零 Key",
+      pill: "Motion3D v3.1 本地体验馆 · 8 套 MIT 3D/WebGPU 工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key",
       title: "Motion3D 已跑通！先看全场最震撼的 3 套免费效果",
       lead: "顶部流动的背景是内置 60fps WebGL2 着色器实时渲染出来的。下面先挑了全库最出片的 3 套永久免费 MIT 王牌（3D 水晶官网首屏 + 3D 硬件爆炸图大片 + 3D 体素星系视觉片），复制 1 句话发给你的 AI 就能在 60 秒内改出你自己的版本。",
       secTopTitle: "精选 Top 3 最具视觉冲击力的免费 MIT 王牌（免登录 · 一句话装到你项目）",
@@ -674,7 +674,7 @@ function buildIndexHtml(envInfo) {
       envFfmpegWarn: "未装 FFmpeg（点此复制安装命令：" + ENV.ffmpegInstall + "）",
     },
     en: {
-      pill: "Motion3D v3.0 Local Studio · 8 MIT 3D/WebGPU Craft Skills + 20 Free Shadcn Blocks · Zero Key",
+      pill: "Motion3D v3.1 Local Studio · 8 MIT 3D/WebGPU Craft Skills + 26 Free Shadcn Blocks · Zero Key",
       title: "Motion3D is live! Start with our 3 most jaw-dropping free MIT effects",
       lead: "The moving fluid backdrop above is rendered live at 60fps by our built-in WebGL2 shader. Below are our 3 most eye-catching free MIT highlights (3D Crystal Hero + 3D Hardware Exploded Cutaway + 3D Voxel Galaxy) — copy any 1-sentence prompt into your AI to customize it in 60 seconds.",
       secTopTitle: "Top 3 Most Eye-Catching Free MIT Showcases (Zero Key · 1-Prompt Install)",

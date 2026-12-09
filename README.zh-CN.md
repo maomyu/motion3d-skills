@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-# Motion3D Skills v3.0（`motion3d-skills`）
+# Motion3D Skills v3.2（`motion3d-skills`）
 
 **面向 AI 编程助手的新一代 WebGPU + TSL + 神经布料物理 + 3DGS 空间门户 + 双端 4K 60fps 预告片开源技能库——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文即可落地 60fps 3D 首屏、把 40MB AI 模型压成 1MB、零费用直出 4K/1080p MP4（零外链 CDN、无需 API Key）。**
 
@@ -13,15 +13,15 @@
 [![Shadcn Blocks](https://img.shields.io/badge/免费_Shadcn_区块-20_个_%40motion3d-16a34a.svg)](#20-个永久免费-motion3d-shadcn-区块12-套作品--8-套-tsl-区块)
 [![Live Catalog](https://img.shields.io/badge/实时全库-417%2B_套资产-7c3aed.svg)](https://motion3d.dev/zh/)
 
-[观看 20 秒 1080p 60fps 示范片](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [中文官网](https://motion3d.dev/zh/) · [免费画廊](https://motion3d.dev/zh/free/) · [309 套视频技能](https://motion3d.dev/zh/skills/) · [8 套免费 3D 工艺 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [9 款免费在线 3D 工具](https://motion3d.dev/zh/tools/)
+[观看 20 秒 1080p 60fps 示范片](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [中文官网](https://motion3d.dev/zh/) · [免费画廊](https://motion3d.dev/zh/free/) · [309 套视频技能](https://motion3d.dev/zh/skills/) · [8 套免费 3D 工艺 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [11 款免费在线 3D 工具](https://motion3d.dev/zh/tools/)
 
 </div>
 
 ---
 
-## Motion3D Skills v3.0 核心升级（四大 WebGPU 工程前沿）
+## Motion3D Skills v3.2 核心升级（WebGPU/TSL + AI 视频一码三端交付）
 
-v3.0 从 `v2.3.0` 全面跃升至 **`v3.0.0`**，新增 **4 套生产级 MIT 技能** + **WebGPU/TSL 双栈 60fps 铁律**，配套 **20 个免费 `@motion3d` Shadcn 区块**（12 套作品 + 8 套 TSL 着色器）、**9 款免费在线 3D 工具**（含 GLB 压缩审计器与 3DGS 高斯泼溅门户）及 **`motion3d-mcp@2.0.0`** 实时检索全库 **`417+` 套资产**：
+v3.2 在四大 WebGPU 工程技能基础上新增 **`--pass beauty|clay|depth|normal` 一码三端交付**，配套 **26 个免费 `@motion3d` Shadcn 区块**（12 套作品 + 14 套 TSL 着色器）、**11 款免费在线 3D 工具**（含 AI 视频 3D 运镜预演生成器、4K 电影录制器、GLB 压缩影棚与 3DGS 传送门）及 **`motion3d-mcp`（7 大工具）** 实时检索全库 **`417+` 套资产**：
 
 | 技术前沿 | 新增 / 升级技能 | 解决的核心工程痛点（均附 100% 离线可运行源码） |
 |---|---|---|
@@ -89,7 +89,7 @@ git clone https://github.com/maomyu/motion3d-skills.git && cd motion3d-skills &&
 
 ---
 
-## 20 个永久免费 `@motion3d` Shadcn 区块（12 套作品 + 8 套 TSL 区块）
+## 26 个永久免费 `@motion3d` Shadcn 区块（12 套作品 + 14 套 TSL 区块）
 
 React / Next.js / Vite 项目一行命令直接安装（免登录、免 API Key）：
 
@@ -99,7 +99,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass.json
 ```
 
 - **12 套免费 3D / WebGL 作品**：`stratum-echo`、`dither-tide`、`halftone-swell`、`pelagic-glass`、`noctis-loom`、`nocturne-veil`、`solaia-louvre`、`cairn-seal`、`maren-desk`、`stride-carbon-runner`、`tactile-3d-dock` 及 v3.0 免费首屏上新。
-- **8 套免费 WebGPU + TSL 着色器区块**：`tsl-liquid-glass`、`tsl-fast-gtao`、`tsl-selective-bloom`、`tsl-curl-particles`、`tsl-holo-foil`、`tsl-noise-dissolve`、`tsl-anisotropic-brushed`、`tsl-fresnel-caustics`。
+- **14 套免费 WebGPU + TSL 影棚区块**：`tsl-liquid-glass-card`、`tsl-fast-gtao-stage`（XeGTAO）、`tsl-chromatic-bloom-hero`（8-Pass Bloom）、`tsl-softbox-shadow`、`tsl-newton-ssr`、`tsl-taau-upscaler`、`tsl-motion-blur`、`tsl-strand-physics`、`tsl-reaction-diffusion`、`tsl-curl-fluid-compute`、`tsl-holo-foil`、`tsl-noise-dissolve`、`tsl-anisotropic-brushed`、`tsl-fresnel-caustics`。
 
 ---
 
@@ -107,10 +107,10 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass.json
 
 | 分类 | 永久免费 MIT（免登录） | 全库总数 | 覆盖范围 | 在线入口 |
 |---|---:|---:|---|---|
-| **3D 网站 / 首屏 / 组件 / 着色器** (`work`) | **12 套作品 + 8 套 TSL** | **108+** | 3D 整站、首屏、交互组件、WebGL2/WebGPU/TSL 着色器与 3DGS | [作品画廊](https://motion3d.dev/zh/templates/) |
+| **3D 网站 / 首屏 / 组件 / 着色器** (`work`) | **12 套作品 + 14 套 TSL** | **108+** | 3D 整站、首屏、交互组件、WebGL2/WebGPU/TSL 着色器与 3DGS | [作品画廊](https://motion3d.dev/zh/templates/) |
 | **视觉视频技能** (`video-skills`) | **41+ 套免费** | **309** | 商业发布片 / UI 演示 / 品牌片头 / 9:16 竖屏短视频 / 科普解说 / 镜头包 | [视频技能库](https://motion3d.dev/zh/skills/) |
-| **MIT 3D 与 WebGPU 工艺技能** (`agent-skills-other`) | **8 套全免费** | **8** | `threejs-60fps-craft` v3.0 · `threejs-dual-cinema` · `webgpu-tsl-blocks` · `ai-glb-to-webgpu` · `neural-cloth-physics` · `extract-design-md` · `web-taste-100-audit` · `image-to-3d-hero` | [Agent Skills](https://motion3d.dev/zh/assets/agent-skills/) |
-| **免费在线 3D 工具** (`browser-tools`) | **9 款全免费** | **9** | [GLB 预览与压缩器](https://motion3d.dev/tools/glb-viewer-and-compressor/)、[WebGL 首屏生成](https://motion3d.dev/tools/webgl-hero-generator/)、[3D 展台](https://motion3d.dev/tools/3d-showcase-mockup/)、[VFX 序列帧](https://motion3d.dev/tools/vfx-flipbook-generator/)、[3D 配置器](https://motion3d.dev/tools/3d-product-configurator-builder/)、[Shopify 3D 嵌入](https://motion3d.dev/tools/shopify-3d-embed-generator/)、[3D 电商 TCO 计算器](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) + v3.0 WebGPU TSL 实验室与 3DGS 空间门户 | [在线工具箱](https://motion3d.dev/zh/tools/) |
+| **MIT 3D 与 WebGPU 工艺技能** (`agent-skills-other`) | **8 套全免费** | **8** | `threejs-60fps-craft` v3.1 · `threejs-dual-cinema` v3.2（一码三端 `--pass`） · `webgpu-tsl-blocks` · `ai-glb-to-webgpu` · `neural-cloth-physics` · `extract-design-md` · `web-taste-100-audit` · `image-to-3d-hero` | [Agent Skills](https://motion3d.dev/zh/assets/agent-skills/) |
+| **免费在线 3D 工具** (`browser-tools`) | **11 款全免费** | **11** | [AI 视频 3D 运镜生成器](https://motion3d.dev/zh/tools/3d-camera-previs/)、[4K 电影录制器](https://motion3d.dev/zh/tools/4k-cinema-recorder/)、[GLB 预览与压缩器](https://motion3d.dev/zh/tools/glb-viewer-and-compressor/)、[WebGL 首屏生成](https://motion3d.dev/zh/tools/webgl-hero-generator/)、[3D 展台](https://motion3d.dev/zh/tools/3d-showcase-mockup/)、[VFX 序列帧](https://motion3d.dev/zh/tools/vfx-flipbook-generator/)、[3D 配置器](https://motion3d.dev/zh/tools/3d-product-configurator-builder/)、[Shopify 3D 嵌入](https://motion3d.dev/zh/tools/shopify-3d-embed-generator/)、[3D 电商 TCO 计算器](https://motion3d.dev/zh/tools/3d-ecommerce-tco-calculator/)、[神经布料实验室](https://motion3d.dev/zh/tools/neural-cloth-hero-lab/)、[3DGS 空间门户](https://motion3d.dev/zh/tools/3dgs-portal-hero-builder/) | [在线工具箱](https://motion3d.dev/zh/tools/) |
 
 ---
 

@@ -109,4 +109,52 @@ node scripts/render_video.mjs composition.html --config brand.json --out out/lau
 
 # 3. Export specific still keyframes (works even without FFmpeg)
 node scripts/render_video.mjs composition.html --stills-dir out/stills --still-times 0,4.5,11.5
+
+# 4. Temporal Flicker Regression Gate (NEW in v3.1 — catches single-frame flashes, specular fireflies & motion ghosting)
+# Steps 24-48 consecutive frames across the high-motion segment, computes 2nd-order temporal luminance acceleration
+# |I(t+1) - 2*I(t) + I(t-1)| / 2, outputs an Inferno flicker heatmap PNG + quantified JSON verdict (PASS / WARN / FAIL).
+node scripts/render_video.mjs composition.html \
+  --flicker-audit out/flicker_heatmap.png --flicker-frames 32
 ```
+
+---
+
+## 4. Temporal Flicker Regression Gate (`--flicker-audit`)
+
+Static 6-frame QA contact sheets (`--qa-sheet`) verify layout and typography, but cannot catch **dynamic temporal artifacts** (1-pixel specular fireflies, single-frame white flashes, z-fighting chatter, or unstable temporal denoiser trails).
+
+Run `--flicker-audit <heatmap.png>` before shipping any Video Skill or Dual-Cinema scene:
+- **`--flicker-frames <24..48>`**: Number of consecutive frames stepped during the fastest camera segment (default `32`).
+- **`--flicker-start <sec>`**: Optional start timestamp (defaults to `duration * 0.28`).
+- **`--flicker-threshold <0..255>`**: Per-pixel second-order temporal acceleration threshold in Rec.709 luma (default `28`).
+- **Verdict Rules:** `PASS` when `single_frame_flash_detected === false` and `hot_pixel_ratio_pct <= 0.6%`; `FAIL` (exit code `4`) on any single-frame scene flash or severe flicker storm (`hot_pixel_ratio_pct > 2.5%`).
+
+---
+
+## 5. One Codebase, Three Deliverables — AI-Video Multi-Pass Control (`--pass beauty|clay|depth|normal`)
+
+Motion3D Video Skills and `threejs-dual-cinema` (v3.2+) extend `window.__KINO_RENDER__` so **one deterministic Three.js / WebGL2 codebase** delivers three production outputs without drift:
+1. **Interactive 60fps 3D Web Hero** (with optional Take Control orbit unlock)
+2. **4K / 1080p Deterministic Final Trailer** (`--pass beauty`, default)
+3. **Zero-Drop AI-Video 3D Camera Control Master** (`--pass clay | depth | normal`) ready for **Seedance 2.5/2.0**, **ComfyUI ControlNet / Three.js Nodes**, **Kling**, and **Runway**.
+
+### Pass Contract Globals & Methods
+When `--pass <beauty|clay|depth|normal>` is supplied to `scripts/render_video.mjs`, `scripts/render_video.py`, or `render-4k-mp4.mjs`:
+- `window.__KINO_PASS__` is injected before page load (`"beauty" | "clay" | "depth" | "normal"`).
+- `window.__KINO_CONFIG_OVERRIDE__.renderPass` and URL query `?pass=<mode>` carry the same mode.
+- If the scene exposes `window.__KINO_RENDER__.setPass(passName)`, the renderer calls it prior to stepping `seek(t)`.
+- For all non-beauty passes (`clay`, `depth`, `normal`), hide DOM typography/HUD overlays so downstream video diffusion models never hallucinate baked text boxes.
+
+### Anti-Bleed Render Pass Semantics (Three.js `scene.overrideMaterial`)
+- **`clay` (`Clean Clay`, recommended default for Seedance / Kling):** Uniform matte diffuse alabaster override material (`roughness: 0.92, metalness: 0.0`) with soft neutral 3-point fill and gentle mist fog — physically strips high-contrast painted patterns (zebra crosswalk stripes, checkerboards, decals) that otherwise bleed through into AI video repaints.
+- **`depth` (`Linear Depth`):** Linear view-space depth shader (`1.0 - clamp((-mvPos.z - near) / (far - near), 0.0, 1.0)`), `THREE.NoToneMapping`, black sky (`#000000`) — matches ControlNet Depth / Depth-Anything near=white, far=black convention.
+- **`normal` (`View Normal`):** View-space RGB surface normal (`normalize(normalMatrix * normal) * 0.5 + 0.5`), `THREE.NoToneMapping`, neutral `#8080ff` sky — locks hard-surface bevels and architecture.
+
+```bash
+# Export Clean Clay, Linear Depth & View Normal AI-video control masters (deterministic max_diff === 0)
+node scripts/render_video.mjs composition.html --pass clay --fps 24 --out out/control_clay.mp4
+node scripts/render_video.mjs composition.html --pass depth --fps 24 --out out/control_depth.mp4
+node scripts/render_video.mjs composition.html --pass normal --fps 24 --out out/control_normal.mp4
+```
+
+Zero-CLI Browser Generator: [`https://motion3d.dev/tools/3d-camera-previs/`](https://motion3d.dev/tools/3d-camera-previs/) (18 collision-free cinema camera presets, local `.glb` drop-in, 6-camera batch ZIP, and runnable ComfyUI Three.js r180+ scripts).
