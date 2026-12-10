@@ -117,7 +117,7 @@ node skills/threejs-dual-cinema/references/render-4k-mp4.mjs \
 ```
 
 ### Zero-CLI Browser Options — 4K Cinema Recorder & 3D Camera Pre-vis Generator
-- **Final 4K Launch Trailer (`/tools/4k-cinema-recorder/`)**: Render deterministic `seek(t)` frames with **4×/8× sub-frame true motion blur** via **WebCodecs VP9/H.264 + vendored MIT `webm-muxer` + File System Access API** straight to local disk *(keep the browser tab in the foreground to prevent 20× background timer throttling)*.
+- **Final 4K Launch Trailer (`/tools/4k-cinema-recorder/`)**: Render deterministic `seek(t)` frames with **4×/8× sub-frame true motion blur** — defaults to **Universal CFR H.264 MP4** (pure-JS `+faststart` MP4 muxer compatible with QuickTime, iOS, WeChat, Xiaohongshu & Premiere) with **WebM (VP9)** via vendored MIT `webm-muxer` as an optional fallback, plus File System Access API disk streaming *(keep the browser tab in the foreground to prevent 20× background timer throttling)*.
 - **AI-Video 3D Camera Control Source (`/tools/3d-camera-previs/`)**: Drop any local `.glb` or pick 4 anti-bleed graybox scenes, choose from **18 collision-free cinema camera moves**, toggle **Clean Clay / Linear Depth / View Normal / Spatial Grid**, and export zero-drop `24fps` MP4/WebM, 6-camera batch ZIP packs, or runnable **ComfyUI Three.js r180+** camera scripts.
 
 ---

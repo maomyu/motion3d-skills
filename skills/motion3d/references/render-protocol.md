@@ -1,6 +1,6 @@
 # Motion3D Deterministic Video Render Protocol (`window.__KINO_RENDER__`)
 
-All Motion3D HTML-to-MP4 Visual Video Skills render **frame-by-frame deterministically** in headless Chromium via [`scripts/render_video.py`](../scripts/render_video.py) and pipe lossless PNG frames directly into FFmpeg.
+All Motion3D HTML-to-MP4 Visual Video Skills render **frame-by-frame deterministically** in headless Chromium via the preferred zero-Python [`scripts/render_video.mjs`](../scripts/render_video.mjs) (or the Python fallback [`scripts/render_video.py`](../scripts/render_video.py)) and pipe lossless PNG frames directly into FFmpeg.
 
 Instead of relying on flaky `requestAnimationFrame` real-time screen capture, every composition exposes a pure deterministic timeline controller on `window.__KINO_RENDER__`.
 
@@ -8,7 +8,7 @@ Instead of relying on flaky `requestAnimationFrame` real-time screen capture, ev
 
 ## 1. Required Global Contract
 
-Any standalone HTML composition rendered with `render_video.py` MUST expose:
+Any standalone HTML composition rendered with `render_video.mjs` or `render_video.py` MUST expose:
 
 ```js
 window.__KINO_RENDER__ = {
@@ -25,7 +25,7 @@ window.__KINO_RENDER__ = {
 
 ### Capture-Mode & Config-Override Globals
 
-When driven by `scripts/render_video.py`, two globals are injected via `page.add_init_script(...)` before page load:
+When driven by `scripts/render_video.mjs` or `scripts/render_video.py`, two globals are injected before page load (`Page.addScriptToEvaluateOnNewDocument` / `page.add_init_script`):
 
 - `window.__HEADLESS_CAPTURE__ === true`: Hide any interactive playback/scrubbing toolbar HUD so rendered frames stay 100% clean.
 - `window.__KINO_CONFIG_OVERRIDE__`: Optional JSON object loaded from `--config brand.json`. Merge it into your composition's `CONFIG` object at startup so users can rebrand copy, handles, metrics, and palette presets without editing HTML.
@@ -89,10 +89,10 @@ When driven by `scripts/render_video.py`, two globals are injected via `page.add
 
 ## 3. CLI Rendering, Preflight & QA Verification Commands
 
-Two identical renderers ship in `scripts/` so both JavaScript/TypeScript and Python environments work out of the box:
+Two renderers ship in `scripts/` so both JavaScript/TypeScript and Python environments work out of the box (prefer `scripts/render_video.mjs` for full feature coverage):
 
-- **Option A — Zero-Python Node.js (`scripts/render_video.mjs`)**: Works on Node 22+ with your existing Google Chrome / Edge / Brave via built-in Chrome DevTools Protocol (**zero `npm install` and zero Python**), or via `playwright` / `playwright-core` on Node 18+. Requires `ffmpeg` in `PATH` for MP4/WebM/GIF/QA sheets (`--stills-dir` works even without FFmpeg).
-- **Option B — Python (`scripts/render_video.py`)**: Uses Python 3 + Playwright (`pip install playwright && python3 -m playwright install chromium`) with automatic fallback to local Chrome/Edge if Chromium is not downloaded, plus Pillow fallback for `--qa-sheet` if FFmpeg is missing.
+- **Option A — Zero-Python Node.js (`scripts/render_video.mjs`, Preferred / Full Feature Set)**: Works on Node 22+ with your existing Google Chrome / Edge / Brave via built-in Chrome DevTools Protocol (**zero `npm install` and zero Python**), or via `playwright` / `playwright-core` on Node 18+. Supports **all flags**, including `--check-env`, `--config`, `--qa-sheet`, `--stills-dir`, `--pass beauty|clay|depth|normal`, and `--flicker-audit` (`--flicker-frames`, `--flicker-start`, `--flicker-threshold`). Requires `ffmpeg` in `PATH` for MP4/WebM/GIF/QA sheets (`--stills-dir` works even without FFmpeg).
+- **Option B — Python (`scripts/render_video.py`, Core Fallback)**: Uses Python 3 + Playwright (`pip install playwright && python3 -m playwright install chromium`) with automatic fallback to local Chrome/Edge if Chromium is not downloaded, plus Pillow fallback for `--qa-sheet` if FFmpeg is missing. Supports core MP4/WebM/GIF rendering, `--check-env`, `--config`, `--qa-sheet`, `--stills-dir`, and `--pass beauty|clay|depth|normal` (**does NOT implement `--flicker-audit`**; use `scripts/render_video.mjs` or `threejs-dual-cinema/references/render-4k-mp4.mjs` for temporal flicker audits).
 
 ```bash
 # 0. Preflight check (fast, <1s — prints exact install commands if anything is missing)
@@ -110,7 +110,7 @@ node scripts/render_video.mjs composition.html --config brand.json --out out/lau
 # 3. Export specific still keyframes (works even without FFmpeg)
 node scripts/render_video.mjs composition.html --stills-dir out/stills --still-times 0,4.5,11.5
 
-# 4. Temporal Flicker Regression Gate (NEW in v3.1 — catches single-frame flashes, specular fireflies & motion ghosting)
+# 4. Temporal Flicker Regression Gate (Node-only: render_video.mjs or render-4k-mp4.mjs; not supported in render_video.py)
 # Steps 24-48 consecutive frames across the high-motion segment, computes 2nd-order temporal luminance acceleration
 # |I(t+1) - 2*I(t) + I(t-1)| / 2, outputs an Inferno flicker heatmap PNG + quantified JSON verdict (PASS / WARN / FAIL).
 node scripts/render_video.mjs composition.html \
@@ -123,7 +123,7 @@ node scripts/render_video.mjs composition.html \
 
 Static 6-frame QA contact sheets (`--qa-sheet`) verify layout and typography, but cannot catch **dynamic temporal artifacts** (1-pixel specular fireflies, single-frame white flashes, z-fighting chatter, or unstable temporal denoiser trails).
 
-Run `--flicker-audit <heatmap.png>` before shipping any Video Skill or Dual-Cinema scene:
+Run `--flicker-audit <heatmap.png>` with **`scripts/render_video.mjs`** (or `skills/threejs-dual-cinema/references/render-4k-mp4.mjs`; not available in `render_video.py`) before shipping any Video Skill or Dual-Cinema scene:
 - **`--flicker-frames <24..48>`**: Number of consecutive frames stepped during the fastest camera segment (default `32`).
 - **`--flicker-start <sec>`**: Optional start timestamp (defaults to `duration * 0.28`).
 - **`--flicker-threshold <0..255>`**: Per-pixel second-order temporal acceleration threshold in Rec.709 luma (default `28`).

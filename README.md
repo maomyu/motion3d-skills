@@ -6,16 +6,16 @@
 
 **Next-Gen WebGPU + TSL + Neural Cloth Physics + 3DGS Portal + Dual-Output 4K 60fps Cinema for AI Coding Agents — build 60fps 3D landing pages, optimize 40MB AI GLBs to ~1MB, and render $0 4K/1080p launch MP4s from plain English or Chinese with zero external CDNs and zero API key required.**
 
-[![Version](https://img.shields.io/badge/Version-3.0.0-0ea5e9.svg)](package.json)
+[![Version](https://img.shields.io/badge/Version-3.2.0-0ea5e9.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0284c7.svg)](https://mcp.motion3d.dev/)
 [![Offline Skills](https://img.shields.io/badge/Offline_MIT_Skills-12_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo-12-self-contained-mit-skills)
-[![Shadcn Registry](https://img.shields.io/badge/Free_%40motion3d_Blocks-20_Shadcn_Blocks-16a34a.svg)](#20-free-motion3d-shadcn-blocks-12-works--8-tsl-blocks)
+[![Shadcn Registry](https://img.shields.io/badge/Free_%40motion3d_Blocks-26_Shadcn_Blocks-16a34a.svg)](#26-free-motion3d-shadcn-blocks-12-works--14-tsl-blocks)
 [![Live MCP Catalog](https://img.shields.io/badge/Live_MCP_Catalog-417%2B_Assets-7c3aed.svg)](https://motion3d.dev/)
 
 Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · DeepSeek (Cherry Studio / Harness) · Trae · Windsurf · Cline**
 
-[Watch 20s 1080p 60fps Film](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [简体中文指南](README.zh-CN.md) · [Free MIT Gallery](https://motion3d.dev/free/) · [309 Video Skills](https://motion3d.dev/skills/) · [8 MIT Craft Skills](https://motion3d.dev/assets/agent-skills/) · [9 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.0 Setup](https://motion3d.dev/mcp/)
+[Watch 20s 1080p 60fps Film](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [简体中文指南](README.zh-CN.md) · [Unified Studio & AI Connect](https://motion3d.dev/studio/?mode=ai) · [Free MIT Gallery](https://motion3d.dev/free/) · [309 Video Skills](https://motion3d.dev/skills/) · [8 MIT Craft Skills](https://motion3d.dev/assets/agent-skills/) · [11 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.2 Setup](https://motion3d.dev/mcp/)
 
 </div>
 
@@ -23,15 +23,15 @@ Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · 
 
 ## What's New in Motion3D Skills v3.2 (WebGPU/TSL + AI-Video Tri-Delivery)
 
-Motion3D v3.2 expands the open-source 3D Agent Skill pack with **Tri-Delivery `--pass beauty|clay|depth|normal`**, **26 free `@motion3d` Shadcn blocks** (`12` works + `14` TSL blocks), **11 free browser 3D tools** (including 3D Camera Pre-vis Generator for Seedance/ComfyUI/Kling, 4K Cinema Recorder, GLB Compressor & 3DGS Splat Portal), and **`417+` live catalog assets** via **`motion3d-mcp` (7 tools)**:
+Motion3D v3.2 (Taxonomy `v2.1.0`) expands the open-source 3D Agent Skill pack with **Tri-Delivery `--pass beauty|clay|depth|normal` + `--flicker-audit`**, **26 free `@motion3d` Shadcn blocks** (`12` works + `14` TSL blocks), unified **`/studio/`** + **2-step AI Connect (`/studio/?mode=ai`)** + **11 free browser 3D tools** (including 3D Camera Pre-vis Generator for Seedance/ComfyUI/Kling, 4K Cinema Recorder with default CFR H.264 MP4, GLB Compressor & 3DGS Splat Portal), **32 open watermark-free fullscreen live previews** (`/preview/<slug>/?clean=1`), and **`417+` live catalog assets** via **`motion3d-mcp@2.2.1` (11 composable tools + 5 CLI commands)**:
 
 | Frontier | New / Upgraded MIT Skill | What It Unlocks (100% Offline Starters Included) |
 |---|---|---|
-| **1. Dual-Output 4K Cinema** | [`threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) *(NEW)* | **One Codebase, Dual Delivery:** Author ONE deterministic Three.js/WebGPU/WebGL2 scene (`window.__KINO_RENDER__.seek(t)`, `max_diff === 0`) for **$0 4K/1080p 60fps Playwright+FFmpeg trailers** (volumetric cones, DoF rack focus, beat-synced cuts, zero AI video warping) AND seamless **"Take Control"** unlock into an interactive 60fps 3D hero. |
-| **2. WebGPU + TSL Shaders** | [`webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) *(NEW)* | Production **Three.js r187+ `WebGPURenderer` + `three/tsl`** craft replacing fragile GLSL strings & `onBeforeCompile` hacks: Liquid Glass, Fast GTAO, Selective HDR Bloom, Curl-Noise Compute Particles, Holo Foil, Noise Dissolve + GLSL→TSL cheatsheet + 8 `@motion3d/tsl-*` Shadcn installs. |
-| **3. AI 3D → ~1MB Mobile Hero** | [`ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) *(NEW)* | Compress raw 15–40MB **Tripo, Meshy, Hunyuan3D, and Rodin** GLBs down to **`~1.0 MB`** 60fps mobile heroes (`gltf-transform` Meshopt + 1024px WebP/KTX2 CLI, A–D mobile budget auditor, center/ground normalization, 5 studio light-tent presets, + [online GLB tool](https://motion3d.dev/tools/glb-viewer-and-compressor/)). |
-| **4. Neural Cloth Physics** | [`neural-cloth-physics`](skills/neural-cloth-physics/SKILL.md) *(NEW)* | Browser-native 60fps silk, couture & inflatable-packaging heroes combining **Apache-2.0 NeDO (`~26 KB` FP16 WebGPU WGSL Compute)** potential-solver patterns with a zero-dependency **`24×24` WebGL2 XPBD fallback** + sphere/cursor collision truncation (`THIRD_PARTY_NOTICE.txt` included). |
-| **5. Dual-Stack 60fps Law** | [`threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) *(v3.0)* | Keeps all 7 proven WebGL2 laws + adds the **WebGPU + TSL Dual-Stack Contract**: measured payload budgets (`three.module.js` `126.4 KB gz` vs `three.webgpu.js` `258.5 KB gz` vs un-treeshaken `three.webgpu.nodes.js` **`458.6 KB gz`** → enforce tree-shaking or Poster-First dynamic import `<= 220 KB gz`), `await renderer.init()` safety, and Compute→WebGL2 fallback rules. |
+| **1. Tri-Delivery 4K Cinema** | [`threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) *(v3.2)* | **One Codebase, Three Deliverables:** Author ONE deterministic Three.js r187+ WebGPU/TSL or WebGL2 scene (`window.__KINO_RENDER__.seek(t)`, `max_diff === 0`) + `--pass beauty\|clay\|depth\|normal` + `--flicker-audit` + optional pure-MIT `animejs@^5.0.1` clock for **$0 4K/1080p 60fps H.264 MP4 trailers**, anti-bleed AI-video 3D camera control masters, AND seamless **"Take Control"** unlock into an interactive 60fps 3D hero. |
+| **2. WebGPU + TSL Shaders** | [`webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) *(v3.1)* | Production **Three.js r187+ `WebGPURenderer` + `three/tsl`** craft replacing fragile GLSL strings & `onBeforeCompile` hacks: **14 free MIT `@motion3d/tsl-*` Shadcn blocks** across Zone A (Fragment-Safe: Liquid Glass Card, XeGTAO + `builtinAOContext`, 8-Pass Bloom, Newton SSR, TAAU, Holo Foil, Dissolve, Volumetric Godrays, Ripple Refraction) & Zone B (Compute: RectAreaLightShadow Softbox, Motion Blur, Curl Fluid, Strand Physics, Reaction-Diffusion) + optional pure-MIT `animejs@^5.0.1` + GLSL→TSL cheatsheet. |
+| **3. AI 3D → ~1MB + `.bake`** | [`ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) *(v3.1)* | Compress raw 15–40MB **Tripo, Meshy, Hunyuan3D, and Rodin** GLBs down to **`~1.0 MB`** 60fps mobile heroes (`gltf-transform` Meshopt + 1024px WebP/KTX2 CLI, A–D mobile budget auditor, center/ground normalization, rigid-body `.bake` precomputed multi-bounce radiosity & contact shadow cache, 5 studio light-tent presets, + [online GLB tool](https://motion3d.dev/tools/glb-viewer-and-compressor/)). |
+| **4. Neural Cloth Physics** | [`neural-cloth-physics`](skills/neural-cloth-physics/SKILL.md) *(v3.0)* | Browser-native 60fps silk, couture & inflatable-packaging heroes combining **Apache-2.0 NeDO (`~26 KB` FP16 WebGPU WGSL Compute)** potential-solver patterns with a zero-dependency **`24×24` WebGL2 XPBD fallback** + sphere/cursor collision truncation (`THIRD_PARTY_NOTICE.txt` included). |
+| **5. Dual-Stack 60fps Law** | [`threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) *(v3.1 · 40-Point)* | Keeps all 7 proven WebGL2 laws + adds **`GPUTierDetector` 4-tier hardware auto-scaling** (`desktop`/`mobile`/`weak`/`fallback` via real `onSubmittedWorkDone()` queue timing) & the **WebGPU + TSL Dual-Stack Contract**: measured payload budgets (`three.module.js` `126.4 KB gz` vs `three.webgpu.js` `258.5 KB gz` vs un-treeshaken `three.webgpu.js + three.tsl.js` **`464.8 KB gz`** → enforce tree-shaking or Poster-First dynamic import `<= 220 KB gz`), `await renderer.init()` + `await renderer.compileAsync()` zero-flash veil, and Compute→WebGL2 fallback rules. |
 
 <p align="center">
   <a href="https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4">
@@ -60,14 +60,15 @@ Motion3D v3.2 expands the open-source 3D Agent Skill pack with **Tri-Delivery `-
 # Option 1 — Install all 12 self-contained MIT skills (router + 3 starters + 8 WebGPU/3D craft skills)
 npx skills add maomyu/motion3d-skills
 
-# Option 2 — Local stdio MCP (motion3d-mcp@2.0.0) in Claude Code
-claude mcp add motion3d -- npx -y motion3d-mcp
+# Option 2 — 1-line MCP setup (motion3d-mcp@2.2.1 · 11 tools · auto-merges with .bak backup)
+npx motion3d-mcp setup claude-code   # or: cursor | codex | windsurf | antigravity | cline
 
-# Option 3 — Zero-install Remote HTTP MCP (ChatGPT Web, or quick 417+ catalog browsing)
+# Option 3 — Direct Claude Code Stdio or Zero-Install Remote HTTP MCP
+claude mcp add motion3d -- npx -y motion3d-mcp
 claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 ```
 
-Using **Cursor, Cherry Studio (DeepSeek), Trae, Windsurf, or Antigravity**? Open **Settings → MCP → Add / Import JSON** and paste these 7 lines as-is (no API key needed):
+Prefer a visual 2-step wizard? Open **[motion3d.dev/studio/?mode=ai](https://motion3d.dev/studio/?mode=ai)** to copy your agent's exact config and starter prompt. Using **Cursor, Cherry Studio (DeepSeek), Trae, Windsurf, or Antigravity** manually? Open **Settings → MCP → Add / Import JSON** and paste these 7 lines as-is (no API key needed):
 
 ```json
 {
@@ -81,10 +82,14 @@ Using **Cursor, Cherry Studio (DeepSeek), Trae, Windsurf, or Antigravity**? Open
 ```
 
 <details>
-<summary>🔓 Have a Motion3D Pro / Lifetime account and want to unlock all 417+ catalog assets? Click to add your API key</summary>
+<summary>🔓 Have a Motion3D Pro / Lifetime account and want to unlock all 417+ catalog assets? Click to activate your API key</summary>
 
-1. Sign in at [motion3d.dev](https://motion3d.dev) → Account avatar → **API Token (MCP / CLI)** → **Generate API Token**.
-2. Add `"env": { "MOTION3D_API_KEY": "m3d_your_token_here" }` inside the `"motion3d"` block above, or run:
+1. Sign in at [motion3d.dev](https://motion3d.dev) → Account avatar → **API Token (MCP / CLI)** → **Generate API Token** (or open [motion3d.dev/studio/?mode=ai](https://motion3d.dev/studio/?mode=ai)).
+2. **Recommended 1-line CLI activation** (verifies token & writes `~/.motion3d/config.json` with mode `0600`; inspect with `npx motion3d-mcp status` or clear with `npx motion3d-mcp logout`):
+   ```bash
+   npx motion3d-mcp activate m3d_your_token_here
+   ```
+3. Or add `"env": { "MOTION3D_API_KEY": "m3d_your_token_here" }` inside the `"motion3d"` block above, or run:
    ```bash
    claude mcp add motion3d -e MOTION3D_API_KEY=m3d_your_token_here -- npx -y motion3d-mcp
    ```
@@ -123,29 +128,29 @@ Run `npm run verify` anytime to verify all 12 skills, 8 craft/pipeline skills, o
 
 ---
 
-## 26 Free `@motion3d` Shadcn Blocks (`12` Works + `8` TSL Blocks)
+## 26 Free `@motion3d` Shadcn Blocks (`12` Works + `14` TSL Blocks)
 
-Install any of Motion3D's **20 permanently free MIT `@motion3d` blocks** straight into React / Next.js / Vite with zero login and zero API key:
+Install any of Motion3D's **26 permanently free MIT `@motion3d` blocks** straight into React / Next.js / Vite with zero login and zero API key:
 
 ```bash
-# Example: Install a 3D Hero or WebGPU TSL Liquid Glass block
+# Example: Install a 3D Hero or WebGPU TSL Liquid Glass Card block
 npx shadcn@latest add https://motion3d.dev/r/stratum-echo.json
-npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass.json
+npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 ```
 
-- **12 Free 3D / WebGL Works:** `stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`, `stride-carbon-runner`, `tactile-3d-dock`, + v3.0 free hero drop ([browse free gallery](https://motion3d.dev/free/)).
-- **14 Free WebGPU + TSL Shader Blocks:** `tsl-liquid-glass`, `tsl-fast-gtao`, `tsl-selective-bloom`, `tsl-curl-particles`, `tsl-holo-foil`, `tsl-noise-dissolve`, `tsl-anisotropic-brushed`, `tsl-fresnel-caustics`.
+- **12 Free 3D / WebGL Works:** `neural-silk-hero`, `stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`, `stride-carbon-runner`, `tactile-3d-dock` ([browse free gallery](https://motion3d.dev/free/)).
+- **14 Free WebGPU + TSL Shader Blocks:** `tsl-liquid-glass-card`, `tsl-fast-gtao-stage`, `tsl-chromatic-bloom-hero`, `tsl-curl-fluid-compute`, `tsl-holographic-foil`, `tsl-noise-dissolve`, `tsl-volumetric-godrays`, `tsl-ripple-refraction`, `tsl-softbox-shadow`, `tsl-newton-ssr`, `tsl-taau-upscaler`, `tsl-motion-blur`, `tsl-strand-physics`, `tsl-reaction-diffusion`.
 
 ---
 
-## What's Free (MIT) vs Full Live Catalog (`417+` Assets via `motion3d-mcp@2.0.0`)
+## What's Free (MIT) vs Full Live Catalog (`417+` Assets via `motion3d-mcp@2.2.1` · 11 Tools)
 
 | Pillar | Free (MIT · Zero Key) | Full Live Catalog | What It Covers | Live Hub |
 |---|---:|---:|---|---|
-| **3D Websites & Sections & UI & Shaders** (`work`) | **12 Works + 8 TSL Blocks** | **108+** | `websites` · `sections` · `components` · `scenes-shaders` (WebGL2 + WebGPU/TSL + 3DGS) | [motion3d.dev/templates](https://motion3d.dev/templates/) |
-| **Visual Video Skills** (`video-skills`) | **41+** | **309** | `commercial` (`launch-film`, `ui-demo`, `brand-ident`, `social-short`) & `editorial-craft` (`explainer`, `motion-craft`, `shot-pack`) | [motion3d.dev/skills](https://motion3d.dev/skills/) |
-| **MIT Craft & Pipeline Skills** (`agent-skills-other`) | **8 Skills** *(100% Free)* | **8** | `threejs-60fps-craft` v3.0 · `threejs-dual-cinema` · `webgpu-tsl-blocks` · `ai-glb-to-webgpu` · `neural-cloth-physics` · `extract-design-md` · `web-taste-100-audit` · `image-to-3d-hero` | [motion3d.dev/assets/agent-skills](https://motion3d.dev/assets/agent-skills/) |
-| **Free Browser 3D Tools** (`browser-tools`) | **11 Tools** *(100% Free)* | **11** | [3D Camera Pre-vis Generator](https://motion3d.dev/tools/3d-camera-previs/) · [4K Cinema Recorder](https://motion3d.dev/tools/4k-cinema-recorder/) · [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook](https://motion3d.dev/tools/vfx-flipbook-generator/) · [3D Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify 3D Embed](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3D TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · [Neural Cloth Lab](https://motion3d.dev/tools/neural-cloth-hero-lab/) · [3DGS Splat Portal](https://motion3d.dev/tools/3dgs-portal-hero-builder/) | [motion3d.dev/tools](https://motion3d.dev/tools/) |
+| **3D Websites & Sections & UI & Shaders** (`work`) | **12 Works + 14 TSL Blocks** | **108** | `websites` (`38`) · `sections` (`33`) · `components` (`16`) · `scenes-shaders` (`21`) · **32 open watermark-free previews** (`/preview/<slug>/?clean=1`) · Taxonomy v2.1 (9 capabilities + `renderer`) | [motion3d.dev/templates](https://motion3d.dev/templates/) |
+| **Visual Video Skills** (`video-skills`) | **41** | **309** | `commercial` (`208`: `launch-film`, `ui-demo`, `brand-ident`, `social-short`) & `editorial-craft` (`101`: `explainer`, `motion-craft`, `shot-pack`) | [motion3d.dev/skills](https://motion3d.dev/skills/) |
+| **MIT Craft & Pipeline Skills** (`agent-skills-other`) | **8 Skills** *(100% Free)* | **8** | `threejs-60fps-craft` v3.1 · `threejs-dual-cinema` v3.2 · `webgpu-tsl-blocks` v3.1 · `ai-glb-to-webgpu` v3.1 · `neural-cloth-physics` v3.0 · `extract-design-md` v2.0 · `web-taste-100-audit` v2.0 · `image-to-3d-hero` v2.0 | [motion3d.dev/assets/agent-skills](https://motion3d.dev/assets/agent-skills/) |
+| **Unified Studio & Free Browser 3D Tools** (`browser-tools`) | **11 Tools + `/studio/`** *(100% Free)* | **11** | [Unified Studio & AI Connect](https://motion3d.dev/studio/?mode=ai) · [3D Camera Pre-vis Generator](https://motion3d.dev/tools/3d-camera-previs/) · [4K Cinema Recorder](https://motion3d.dev/tools/4k-cinema-recorder/) · [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook](https://motion3d.dev/tools/vfx-flipbook-generator/) · [3D Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify 3D Embed](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3D TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · [Neural Cloth Lab](https://motion3d.dev/tools/neural-cloth-hero-lab/) · [3DGS Splat Portal](https://motion3d.dev/tools/3dgs-portal-hero-builder/) | [motion3d.dev/studio](https://motion3d.dev/studio/) · [motion3d.dev/tools](https://motion3d.dev/tools/) |
 
 ---
 
@@ -155,12 +160,12 @@ Every skill directory is **100% self-contained** with its own MIT `LICENSE`, `SK
 
 | Skill Directory | Role | Format / Stack | Offline Ready? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.2** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 8 MIT craft skills, 26 Shadcn blocks, 11 tools, 18 ComfyUI scripts & `417+` live assets via `motion3d-mcp` | Yes |
-| [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) | **Craft #1 (v3.0)** — WebGL2 & WebGPU/TSL dual-stack 60fps law | DPR `<=2`, hard pause, `<=220KB gz` WebGPU budget, `await renderer.init()`, Compute fallback | Yes |
-| [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) | **Pipeline #2 (NEW)** — One Codebase → 4K 60fps MP4 + Interactive 3D Hero | `dual-cinema-starter.html` (`max_diff === 0` + Take Control) + `render-4k-mp4.mjs` | Yes |
-| [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) | **Craft #3 (NEW)** — Three.js r187+ `WebGPURenderer` & `three/tsl` shader library | Liquid Glass, Fast GTAO, Selective Bloom, Curl Particles, Holo Foil, Dissolve + `tsl-starter-scene.mjs` | Yes |
-| [`skills/ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) | **Pipeline #4 (NEW)** — 15–40MB AI GLB → `~1.0 MB` 60fps Mobile Hero | `optimize-ai-glb.sh` (Meshopt+WebP/KTX2) + `webgpu-glb-hero.html` (A–D auditor + 5 light tents) | Yes |
-| [`skills/neural-cloth-physics`](skills/neural-cloth-physics/SKILL.md) | **Physics #5 (NEW)** — NeDO (~26KB FP16 WGSL) + `24×24` WebGL2 XPBD Dual Solver | `cloth-dual-solver.js` + `cloth-preview.html` + Apache-2.0 `THIRD_PARTY_NOTICE.txt` | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.2** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 8 MIT craft skills, 26 Shadcn blocks, `/studio/?mode=ai`, 11 tools, 32 open previews (`?clean=1`), 18 ComfyUI scripts & `417+` live assets via `motion3d-mcp@2.2.1` (11 tools) | Yes |
+| [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) | **Craft #1 (v3.1 · 40-Point)** — WebGL2 & WebGPU/TSL dual-stack + `GPUTierDetector` | `GPUTierDetector` 4-tier scaling, DPR `<=2`, hard pause, `<=220KB gz` budget (vs `464.8KB gz` un-treeshaken `three.webgpu.js + three.tsl.js`), `await renderer.init()` + `compileAsync()`, Compute fallback | Yes |
+| [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) | **Pipeline #2 (v3.2 Tri-Delivery)** — Interactive Hero + 4K MP4 + AI-Video Passes | `dual-cinema-starter.html` (`max_diff === 0` + Take Control + `--pass beauty\|clay\|depth\|normal`) + `render-4k-mp4.mjs` (`--flicker-audit`) + optional pure-MIT `animejs@^5.0.1` | Yes |
+| [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) | **Craft #3 (v3.1)** — Three.js r187+ `WebGPURenderer` & `three/tsl` shader library | 14 free MIT `@motion3d/tsl-*` blocks (Zone A/B, XeGTAO, 8-Pass Bloom, Softbox Shadow, Newton SSR, TAAU, Motion Blur, Strand Physics, Reaction-Diffusion) + `animejs@^5.0.1` + `tsl-starter-scene.mjs` | Yes |
+| [`skills/ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) | **Pipeline #4 (v3.1)** — 15–40MB AI GLB → `~1.0 MB` + `.bake` Studio Radiosity | `optimize-ai-glb.sh` (Meshopt+WebP/KTX2) + rigid-body `.bake` precomputed lighting + `webgpu-glb-hero.html` (A–D auditor + 5 light tents) | Yes |
+| [`skills/neural-cloth-physics`](skills/neural-cloth-physics/SKILL.md) | **Physics #5 (v3.0)** — NeDO (~26KB FP16 WGSL) + `24×24` WebGL2 XPBD Dual Solver | `cloth-dual-solver.js` + `cloth-preview.html` + Apache-2.0 `THIRD_PARTY_NOTICE.txt` | Yes |
 | [`skills/extract-design-md`](skills/extract-design-md/SKILL.md) | **Craft #6** — Reference URL / screenshot → strict `DESIGN.md` tokens | WCAG contrast, type scale, radii, motion tokens | Yes |
 | [`skills/web-taste-100-audit`](skills/web-taste-100-audit/SKILL.md) | **Craft #7** — 100-point Anti-AI-Slop & Mobile 390px overflow audit | Quantified P0/P1/P2 line-level fixes | Yes |
 | [`skills/image-to-3d-hero`](skills/image-to-3d-hero/SKILL.md) | **Craft #8** — Single image → 60fps offline WebGL2 2.5D depth parallax hero | Runnable `depth-parallax-hero-template.html` + 4 lighting recipes | Yes |
@@ -185,7 +190,7 @@ npm run dev
 <details>
 <summary><b>2. My WebGPU scene balloons initial JS above 220 KB gz on mobile?</b></summary>
 
-Never import un-treeshaken `three.webgpu.nodes.js` (`458.6 KB gz`) eagerly. Follow `skills/threejs-60fps-craft/SKILL.md` v3.0: use named tree-shaken imports from `"three/webgpu"` + `"three/tsl"` or Poster-First dynamic `import("three/webgpu")`.
+Never import un-treeshaken `three.webgpu.js + three.tsl.js` (`464.8 KB gz`) eagerly. Follow `skills/threejs-60fps-craft/SKILL.md` v3.1: use `GPUTierDetector`, named tree-shaken imports from `"three/webgpu"` + `"three/tsl"`, or Poster-First dynamic `import("three/webgpu")` behind `await renderer.compileAsync()`.
 </details>
 
 <details>

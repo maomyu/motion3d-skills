@@ -460,7 +460,7 @@ function buildIndexHtml(envInfo) {
     <iframe class="hero-bg" src="/dither-tide/" title="Live Dither Tide WebGL2 Backdrop" loading="eager"></iframe>
     <div class="hero-scrim">
       <div class="hero-bar">
-        <span class="brand-pill"><span class="pulse-dot"></span><span data-i18n="pill">Motion3D 本地新手体验馆 · 49 套免费 MIT + 4 套设计 Skills 零 API Key</span></span>
+        <span class="brand-pill"><span class="pulse-dot"></span><span data-i18n="pill">Motion3D v3.2 本地体验馆 · 53 套免费 MIT + 8 套工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key</span></span>
         <button class="lang-btn" id="langToggle" type="button">Switch to English</button>
       </div>
       <h1 data-i18n="title">Motion3D 已跑通！先看全场最震撼的 3 套免费效果</h1>
@@ -486,7 +486,7 @@ function buildIndexHtml(envInfo) {
         <p data-i18n="f1Desc">深海暗黑 Three.js 3D 水晶核心 + 右下实时点云球 + 交互预约弹窗。AI / 硬科技产品直接换上中文名和标语就是旗舰官网。</p>
         <div class="prompt-preview" id="prompt-f1"></div>
         <div class="actions">
-          <a class="btn primary" href="https://motion3d.dev/preview/stratum-echo/index.html" target="_blank" rel="noopener" data-i18n="live60">60fps 在线体验 ↗</a>
+          <a class="btn primary" href="https://motion3d.dev/preview/stratum-echo/?clean=1" target="_blank" rel="noopener" data-i18n="live60">60fps 在线体验 ↗</a>
           <button class="btn copy-btn" data-copy-id="prompt-f1" type="button" data-i18n="copyPrompt">复制给 AI 立刻安装</button>
         </div>
       </div>
@@ -528,8 +528,8 @@ function buildIndexHtml(envInfo) {
   </section>
 
   <div class="sec-title">
-    <h2 data-i18n="secOffTitle">本仓库已内置：3 套 100% 离线实时互动模板（零联网立刻拖动体验）</h2>
-    <span data-i18n="secOffSub">已自动定格在每套模板的高潮画面 · 点开即可全屏互动或拖动时间轴</span>
+    <h2 data-i18n="secOffTitle">本仓库已内置：7 条 100% 离线实时互动路由（零联网立刻体验）</h2>
+    <span data-i18n="secOffSub">已自动定格高潮画面 · 支持直接打开 /dual-cinema/、/ai-glb-hero/、/neural-cloth/、/image-to-3d-hero/</span>
   </div>
 
   <section class="offline-grid">
@@ -582,9 +582,16 @@ function buildIndexHtml(envInfo) {
     </article>
   </section>
 
+  <div class="actions" style="margin:-10px 0 24px;">
+    <a class="btn" href="/dual-cinema/" target="_blank">/dual-cinema/ · 4K 影院 + Take Control ↗</a>
+    <a class="btn" href="/ai-glb-hero/" target="_blank">/ai-glb-hero/ · AI GLB 审计影棚 ↗</a>
+    <a class="btn" href="/neural-cloth/" target="_blank">/neural-cloth/ · 60fps 神经布料 ↗</a>
+    <a class="btn" href="/image-to-3d-hero/" target="_blank">/image-to-3d-hero/ · 2.5D 深度视差 ↗</a>
+  </div>
+
   <div class="sec-title">
-    <h2 data-i18n="sec2Title">下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁全部 49 套免费 MIT）</h2>
-    <span data-i18n="sec2Sub">接完后直接输入 /motion3d:quickstart_demo 或粘贴上面复制的任意提示词</span>
+    <h2 data-i18n="sec2Title">下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁 53 套免费 MIT + 8 套工艺 Skills + 26 个 Shadcn 区块）</h2>
+    <span data-i18n="sec2Sub">接完后直接输入 /motion3d:quickstart_demo，或访问 motion3d.dev/studio/?mode=ai</span>
   </div>
 
   <section class="next-grid">
@@ -608,6 +615,7 @@ function buildIndexHtml(envInfo) {
       <pre id="qaCmd">node skills/vertical-velocity-sting/scripts/render_video.mjs skills/vertical-velocity-sting/references/starter-template.html --qa-sheet out/demo_qa.png</pre>
       <div class="actions">
         <button class="btn copy-btn" data-copy-id="qaCmd" type="button" data-i18n="copyQa">复制 3 秒试跑命令</button>
+        <button class="btn copy-btn" data-copy-text="npx motion3d-mcp setup claude-code" type="button" data-i18n="copySetup">复制一行 MCP Setup</button>
         <button class="btn copy-btn" data-copy-text="claude mcp add motion3d -- npx -y motion3d-mcp" type="button" data-i18n="copyClaude">复制 Claude Code 命令</button>
       </div>
       <p class="tip" style="margin-top:10px" data-i18n="audioTip">提示：本地导出 MP4 默认为静音高清母版，方便发抖音/小红书直接叠热门音乐；下载的 3D 网页请勿直接双击 index.html，使用本地预览打开。</p>
@@ -620,7 +628,7 @@ function buildIndexHtml(envInfo) {
   const ENV = ${envJson};
   const COPY = {
     zh: {
-      pill: "Motion3D v3.1 本地体验馆 · 8 套 MIT 3D/WebGPU 工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key",
+      pill: "Motion3D v3.2 本地体验馆 · 53 套免费 MIT + 8 套 MIT 3D/WebGPU 工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key",
       title: "Motion3D 已跑通！先看全场最震撼的 3 套免费效果",
       lead: "顶部流动的背景是内置 60fps WebGL2 着色器实时渲染出来的。下面先挑了全库最出片的 3 套永久免费 MIT 王牌（3D 水晶官网首屏 + 3D 硬件爆炸图大片 + 3D 体素星系视觉片），复制 1 句话发给你的 AI 就能在 60 秒内改出你自己的版本。",
       secTopTitle: "精选 Top 3 最具视觉冲击力的免费 MIT 王牌（免登录 · 一句话装到你项目）",
@@ -640,8 +648,8 @@ function buildIndexHtml(envInfo) {
       live60: "60fps 在线体验 ↗",
       previewFilm: "预览动态成片 ↗",
       copyPrompt: "复制给 AI 立刻安装",
-      secOffTitle: "本仓库已内置：3 套 100% 离线实时互动模板（零联网立刻拖动体验）",
-      secOffSub: "已自动定格在每套模板的高潮画面 · 点开即可全屏互动或拖动时间轴",
+      secOffTitle: "本仓库已内置：7 条 100% 离线实时互动路由（零联网立刻体验）",
+      secOffSub: "已自动定格高潮画面 · 下方按钮还可直达 /dual-cinema/、/ai-glb-hero/、/neural-cloth/、/image-to-3d-hero/",
       o1Title: "Dither Tide 四色流体着色器（鼠标可互动）",
       o1Desc: "在预览窗里滑动鼠标或点击看实时波纹，自带零依赖 React / Next.js 组件。",
       o1Prompt: "帮我用 motion3d 的 dither-tide-shader，把 60fps 交互式流体着色器作为背景接入我的首页（React / Next.js 或纯 HTML）。",
@@ -656,14 +664,15 @@ function buildIndexHtml(envInfo) {
       openScrub: "拖动时间轴 ↗",
       copyShort: "复制提示词",
       copied: "已复制 ✓",
-      sec2Title: "下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁全部 49 套免费 MIT）",
-      sec2Sub: "接完后直接输入 /motion3d:quickstart_demo 或粘贴上面复制的任意提示词",
+      sec2Title: "下一步：接入你的 AI 工具（免注册 · 零 API Key 解锁 53 套免费 MIT + 8 套工艺 Skills + 26 个 Shadcn 区块）",
+      sec2Sub: "支持 npx motion3d-mcp setup <agent> 一行接入，或打开 motion3d.dev/zh/studio/?mode=ai",
       mcpCardTitle: "Cursor / Cherry Studio (DeepSeek) / Trae / Antigravity",
-      mcpCardDesc: "打开软件「设置 → MCP → 添加 / 导入 JSON」，原样粘贴下面 7 行即可（不需要 API Key）：",
+      mcpCardDesc: "打开软件「设置 → MCP → 添加 / 导入 JSON」，原样粘贴下面 7 行即可（或运行 npx motion3d-mcp setup cursor）：",
       copyJson: "一键复制 MCP JSON",
-      cmdCardTitle: "Claude Code 一行接入 & 3 秒生成首张视频分镜图",
+      cmdCardTitle: "一行 MCP Setup & 3 秒生成首张视频分镜图",
       cmdCardDesc: "想立刻实测本地离线渲染？复制下方单行命令，3–8 秒就在当前目录生成一张 6 格预览图：",
       copyQa: "复制 3 秒试跑命令",
+      copySetup: "复制一行 MCP Setup",
       copyClaude: "复制 Claude Code 命令",
       audioTip: "提示：本地导出 MP4 默认为静音高清母版，方便发抖音/小红书直接叠热门音乐；下载的 3D 网页请勿直接双击 index.html，使用本地预览打开。",
       envNodeOk: "Node " + ENV.node + " ✔（支持免 Python 渲染）",
@@ -674,7 +683,7 @@ function buildIndexHtml(envInfo) {
       envFfmpegWarn: "未装 FFmpeg（点此复制安装命令：" + ENV.ffmpegInstall + "）",
     },
     en: {
-      pill: "Motion3D v3.1 Local Studio · 8 MIT 3D/WebGPU Craft Skills + 26 Free Shadcn Blocks · Zero Key",
+      pill: "Motion3D v3.2 Local Studio · 53 Free MIT Assets + 8 Craft Skills + 26 Free Shadcn Blocks · Zero Key",
       title: "Motion3D is live! Start with our 3 most jaw-dropping free MIT effects",
       lead: "The moving fluid backdrop above is rendered live at 60fps by our built-in WebGL2 shader. Below are our 3 most eye-catching free MIT highlights (3D Crystal Hero + 3D Hardware Exploded Cutaway + 3D Voxel Galaxy) — copy any 1-sentence prompt into your AI to customize it in 60 seconds.",
       secTopTitle: "Top 3 Most Eye-Catching Free MIT Showcases (Zero Key · 1-Prompt Install)",
@@ -694,8 +703,8 @@ function buildIndexHtml(envInfo) {
       live60: "Live 60fps Demo ↗",
       previewFilm: "Preview Film ↗",
       copyPrompt: "Copy Prompt to Install",
-      secOffTitle: "Bundled 100% Offline Interactive Starters (Scrub & Play With Zero Network)",
-      secOffSub: "Auto-staged at each template's peak visual frame — open fullscreen to scrub live",
+      secOffTitle: "Bundled 100% Offline Interactive Routes (7 Live Starters, Zero Network)",
+      secOffSub: "Auto-staged at peak frames — plus quick links below to /dual-cinema/, /ai-glb-hero/, /neural-cloth/, /image-to-3d-hero/",
       o1Title: "Dither Tide 60fps Fluid Shader (Interactive)",
       o1Desc: "Move your mouse or click inside the card for live ripples; includes zero-dep React/Next.js component.",
       o1Prompt: "Use motion3d's dither-tide-shader to add an interactive 60fps WebGL2 fluid background to my homepage (React/Next.js or HTML).",
@@ -710,14 +719,15 @@ function buildIndexHtml(envInfo) {
       openScrub: "Scrub Timeline ↗",
       copyShort: "Copy Prompt",
       copied: "Copied ✓",
-      sec2Title: "Next Step: Connect Your AI Tool (Zero Login · Zero API Key for All 49 Free MIT)",
-      sec2Sub: "After connecting, run /motion3d:quickstart_demo or paste any prompt above",
+      sec2Title: "Next Step: Connect Your AI Tool (Zero Key for 53 Free MIT + 8 Craft Skills + 26 Shadcn Blocks)",
+      sec2Sub: "Run npx motion3d-mcp setup <agent> or open motion3d.dev/studio/?mode=ai",
       mcpCardTitle: "Cursor / Cherry Studio / Trae / Antigravity",
-      mcpCardDesc: "Open Settings → MCP → Add / Import JSON and paste these 7 lines as-is (no API key needed):",
+      mcpCardDesc: "Open Settings → MCP → Add / Import JSON and paste these 7 lines (or run npx motion3d-mcp setup cursor):",
       copyJson: "Copy MCP JSON",
-      cmdCardTitle: "Claude Code 1-Liner & 3-Second Storyboard Test",
+      cmdCardTitle: "1-Line MCP Setup & 3-Second Storyboard Test",
       cmdCardDesc: "Test local video rendering right now — run this single line to render a 6-frame storyboard in ~5s:",
       copyQa: "Copy 3s QA Command",
+      copySetup: "Copy 1-Line MCP Setup",
       copyClaude: "Copy Claude Code Cmd",
       audioTip: "Tip: Local MP4 renders are silent visual masters by default so you can add trending music in Reels/TikTok/CapCut. Never double-click downloaded 3D index.html files — always serve over HTTP.",
       envNodeOk: "Node " + ENV.node + " ✔ (Zero-Python CDP ready)",
@@ -948,7 +958,7 @@ function listenWithFallback(port, retriesLeft) {
   server.listen(port, "127.0.0.1", () => {
     const actualPort = server.address().port;
     const baseUrl = `http://127.0.0.1:${actualPort}`;
-    console.log(`\n  Motion3D Skills v3.0 Welcome Studio running at ${baseUrl}\n`);
+    console.log(`\n  Motion3D Skills v3.2 Welcome Studio running at ${baseUrl}\n`);
     console.log(`  - Interactive Welcome Studio: ${baseUrl}/`);
     console.log(`  - WebGL2 60fps Shader:        ${baseUrl}/dither-tide/`);
     console.log(`  - Dual Cinema (4K + Hero):    ${baseUrl}/dual-cinema/`);

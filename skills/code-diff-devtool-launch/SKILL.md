@@ -141,7 +141,7 @@ node scripts/render_video.mjs \
   --out out/launch_1080p.mp4
 ```
 
-*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — all flags are identical. Local MP4 exports are **silent visual masters by default** so you can add music or voiceover cleanly in post; use Section 5's cue sheet if mixing custom audio. You can also open `references/starter-template.html` directly in any browser to scrub the timeline live.)*
+*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — core rendering, `--config`, `--qa-sheet`, `--stills-dir`, and `--pass` flags are identical; note that `--flicker-audit` is exclusive to `scripts/render_video.mjs`. Local MP4 exports are **silent visual masters by default** so you can add music or voiceover cleanly in post; use Section 5's cue sheet if mixing custom audio. You can also open `references/starter-template.html` directly in any browser to scrub the timeline live.)*
 
 ---
 

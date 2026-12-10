@@ -1,4 +1,4 @@
 interface:
-  display_name: "motion3d（Motion3D v3.1 3D 网站、WebGPU 影棚核与电影级拍片总调度）"
-  short_description: "Master router for Motion3D v3.1: 108 3D blueprints, 309 Video Skills, 26 free MIT @motion3d Shadcn blocks (14 WebGPU+TSL), 10 browser 3D tools (incl. 4K Cinema Recorder & .bake), and 8 MIT Craft Skills."
-  default_prompt: "Use $motion3d to route my 3D website, WebGPU/TSL shader, AI GLB .bake optimization, or deterministic 4K trailer request across Motion3D v3.1's 26 MIT Shadcn blocks, 10 browser-local tools, 8 craft skills, and live MCP catalog."
+  display_name: "motion3d（Motion3D v3.2 3D 网站、WebGPU 影棚核与一码三端拍片总调度）"
+  short_description: "Master router for Motion3D v3.2 (Taxonomy v2.1): 108 3D blueprints (32 open watermark-free previews), 309 Video Skills, 26 free MIT @motion3d Shadcn blocks (14 WebGPU+TSL), /studio/?mode=ai + 11 browser 3D tools (incl. 3D Camera Pre-vis & 4K Cinema Recorder), 8 MIT Craft Skills, and motion3d-mcp@2.2.1 (11 tools)."
+  default_prompt: "Use $motion3d to route my 3D website, WebGPU/TSL shader, AI GLB .bake optimization, AI-video 3D camera pre-vis, or deterministic 4K Tri-Delivery (--pass) trailer request across Motion3D v3.2's 26 MIT Shadcn blocks, 11 browser-local tools, 8 craft skills, and motion3d-mcp@2.2.1 (11 tools)."

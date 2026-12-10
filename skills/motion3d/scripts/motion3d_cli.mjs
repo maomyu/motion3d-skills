@@ -54,7 +54,7 @@ async function fetchSafe(initialUrl, extraHeaders = {}) {
     }
     currentUrl = parsed.toString();
     const headers = {
-      "User-Agent": "motion3d-skills-cli/3.0.0 (+https://motion3d.dev)",
+      "User-Agent": "motion3d-skills-cli/3.2.0 (+https://motion3d.dev)",
       "X-Motion3D-Client": "skills-cli",
       Accept: "application/json",
       ...extraHeaders,
@@ -88,7 +88,43 @@ async function requestJson(routePath) {
   return data;
 }
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.0.0) ---------- */
+/* ---------- Open Watermark-Free Live Preview Whitelist (32 works: 12 Free MIT + 20 Flagship Pro) ---------- */
+const OPEN_LIVE_PREVIEW_SET = new Set([
+  "neural-silk-hero",
+  "nocturne-veil",
+  "cairn-seal",
+  "halftone-swell",
+  "maren-desk",
+  "noctis-loom",
+  "solaia-louvre",
+  "tactile-3d-dock",
+  "stride-carbon-runner",
+  "pelagic-glass",
+  "stratum-echo",
+  "dither-tide",
+  "chronos-atelier-film",
+  "atelier-drape-couture",
+  "kyoto-pavilion-splat",
+  "monolith-cinema-launch",
+  "plush-foil-packaging",
+  "obsidian-mirror-gallery",
+  "aero-titanium-card",
+  "arc-folio",
+  "birch-treasury",
+  "circadian-smart-ring",
+  "cyclorama-hall",
+  "pluvia-station",
+  "prisma-eyewear-lens",
+  "scroll-deck-3d",
+  "kronos-macropad-3d",
+  "breva",
+  "caldera-foundry",
+  "caldern",
+  "gauge-lidar",
+  "heliomesh",
+]);
+
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.2.1) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",
@@ -473,7 +509,9 @@ async function cmdSearch(flags) {
   }
 
   const data = await requestJson("/api/catalog");
-  let items = Array.isArray(data.items) ? data.items : [];
+  const allItems = Array.isArray(data.items) ? data.items : [];
+  const allFreeCount = allItems.filter((w) => w.tier === "free").length;
+  let items = allItems;
   if (onlyFree) items = items.filter((w) => w.tier === "free");
   if (flags.pillar) items = items.filter((w) => w.pillar === flags.pillar);
   if (flags.category) items = items.filter((w) => w.category === flags.category);
@@ -492,23 +530,29 @@ async function cmdSearch(flags) {
       ...(w.capabilities || []), ...(w.tags || []), ...(w.tech_stack || []), ...(w.interactions || []),
     ]
   );
-  const out = ranked.slice(0, limit).map((w) => ({
-    slug: w.slug,
-    type: "work",
-    title_en: w.title_en,
-    title_zh: w.title_zh,
-    is_free: w.tier === "free",
-    pillar: w.pillar,
-    category: w.category,
-    industry: w.industry || w.industry_key,
-    theme: w.theme,
-    tech_stack: w.tech_stack || [],
-    live_preview_url: `${BASE_URL}${w.live_demo_url || `/preview/${w.slug}/`}`,
-    page_url: `${BASE_URL}/works/${w.slug}/`,
-  }));
+  const out = ranked.slice(0, limit).map((w) => {
+    const slugLower = String(w.slug || "").toLowerCase();
+    const hasOpenPreview = OPEN_LIVE_PREVIEW_SET.has(slugLower);
+    return {
+      slug: w.slug,
+      type: "work",
+      title_en: w.title_en,
+      title_zh: w.title_zh,
+      is_free: w.tier === "free",
+      pillar: w.pillar,
+      category: w.category,
+      industry: w.industry || w.industry_key,
+      theme: w.theme,
+      tech_stack: w.tech_stack || [],
+      has_open_live_preview: hasOpenPreview,
+      live_preview_url: hasOpenPreview ? `${BASE_URL}/preview/${w.slug}/` : `${BASE_URL}/works/${w.slug}/`,
+      clean_preview_url: hasOpenPreview ? `${BASE_URL}/preview/${w.slug}/?clean=1` : null,
+      page_url: `${BASE_URL}/works/${w.slug}/`,
+    };
+  });
   const hint =
-    ranked.length === 0 && flags.pillar === "websites" && onlyFree
-      ? "All 9 free MIT 3D works are under sections, components, and scenes-shaders. Omit --free to browse Pro 3D websites or omit --pillar to search all 9 free works."
+    ranked.length === 0 && onlyFree
+      ? `No free MIT 3D works matched those filters (${allFreeCount} free MIT works exist across all 4 pillars, including stride-carbon-runner under websites/ecommerce-store). Omit --free to browse Pro works or broaden filters.`
       : undefined;
   console.log(
     JSON.stringify({ ok: true, type: "work", search_mode: mode, total_matched: ranked.length, ...(hint ? { hint } : {}), results: out }, null, 2)

@@ -159,18 +159,11 @@ export function createTslMaterialPresets() {
 export async function mountTslStarterScene(container, options = {}) {
   const { preset = "liquid-glass", forceWebGL = false, tierOverride = "auto", GPUTierDetectorClass = null } = options;
 
-  // Hardware tier classification via zero-Three GPUTierDetector (MIT, Marco Fugaro)
+  // Hardware tier classification via injected GPUTierDetector (from threejs-60fps-craft)
+  // or lightweight standalone WebGPU / mobile probe (avoids cross-skill relative imports when installed standalone)
   let detectedTier = tierOverride !== "auto" ? tierOverride : "desktop";
   if (tierOverride === "auto") {
-    let Det = GPUTierDetectorClass;
-    if (!Det) {
-      try {
-        const mod = await import("../../threejs-60fps-craft/references/gpu-tier-detector.js");
-        Det = mod.GPUTierDetector;
-      } catch {
-        Det = null;
-      }
-    }
+    const Det = GPUTierDetectorClass;
     if (Det) {
       try {
         const res = await new Det(["fallback", "weak", "mobile", "desktop"]).detect();
@@ -178,8 +171,12 @@ export async function mountTslStarterScene(container, options = {}) {
       } catch {
         detectedTier = typeof navigator !== "undefined" && navigator.gpu ? "desktop" : "fallback";
       }
+    } else if (typeof navigator === "undefined" || !navigator.gpu) {
+      detectedTier = "fallback";
     } else {
-      detectedTier = typeof navigator !== "undefined" && navigator.gpu ? "desktop" : "fallback";
+      const ua = String(navigator.userAgent || "");
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      detectedTier = isMobile ? "mobile" : "desktop";
     }
   }
   const useForceWebGL = forceWebGL || detectedTier === "weak" || detectedTier === "fallback";

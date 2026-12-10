@@ -131,7 +131,7 @@ node scripts/render_video.mjs \
   --out out/vertical_9x16.mp4
 ```
 
-*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — all flags are identical. Local MP4 exports are **silent visual masters by default** so you can drop platform music in TikTok/Reels/Shorts without copyright issues; use Section 5's cue sheet if mixing custom audio. You can also open `references/starter-template.html` directly in a browser to preview and scrub frames live.)*
+*(Prefer Python? Replace `node scripts/render_video.mjs` with `python3 scripts/render_video.py` — core rendering, `--config`, `--qa-sheet`, `--stills-dir`, and `--pass` flags are identical; note that `--flicker-audit` is exclusive to `scripts/render_video.mjs`. Local MP4 exports are **silent visual masters by default** so you can drop platform music in TikTok/Reels/Shorts without copyright issues; use Section 5's cue sheet if mixing custom audio. You can also open `references/starter-template.html` directly in a browser to preview and scrub frames live.)*
 
 ---
 
