@@ -183,6 +183,39 @@ export async function bindDualCinema({ canvas, scene, camera, applyDirectorShot,
 }
 ```
 
+### 5B. Optional Pure-MIT `animejs@5` (`animejs/adapters/three`) External Deterministic Clock
+
+For multi-object 3D choreography, thousands of staggered `InstancedMesh` elements, or WebGPU TSL `UniformNode` springs, you may **optionally** inject the pure MIT `animejs@^5.0.1` core engine (`animejs/adapters/three`) without coupling every template to it.
+
+> **License Compliance Guardrail:** Use **ONLY** pure MIT `animejs` (`^5.0.1`) and `animejs/adapters/three`. **NEVER** install, bundle, or reference `@animatorkit/editor` (commercial non-MIT license).
+
+```js
+import { createTimeline, stagger, engine } from "animejs";
+import { getInstances, commitChanges } from "animejs/adapters/three";
+
+export function createDeterministicAnimeRig({ heroMesh, instancedMesh, uGlowNode, durationSec = 12.0 }) {
+  // Hand clock ownership strictly to window.__KINO_RENDER__.seek(t) for max_diff === 0
+  engine.useDefaultMainLoop = false;
+
+  const tl = createTimeline({ autoplay: false, defaults: { ease: "outExpo" } })
+    .add(heroMesh, { y: [-0.35, 0.2], rotateY: [0, 90], duration: durationSec * 1000 }, 0)
+    .add(getInstances(instancedMesh), { y: [0, 1.4], scale: [0.4, 1.15], delay: stagger(24), duration: 3600 }, 200)
+    .add(uGlowNode, { value: [0, 1], duration: 2400 }, 1800);
+
+  return {
+    applyAt(tSec) {
+      const ms = Math.max(0, Math.min(durationSec * 1000, tSec * 1000));
+      tl.seek(ms);
+      engine.update(ms);
+      commitChanges(instancedMesh); // zero-allocation dirty-flag matrix flush
+    },
+    dispose() {
+      tl.revert();
+    },
+  };
+}
+```
+
 ---
 
 ## 6. Reference Files

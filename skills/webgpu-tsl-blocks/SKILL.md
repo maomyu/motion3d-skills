@@ -198,6 +198,28 @@ Tile-max (`32×32`) McGuire/CoD:AW reconstruction filter: zero cost on static ti
 ### Recipe 8 (New) — Interactive 3D Surface Reaction-Diffusion Relief (`@motion3d/tsl-reaction-diffusion` · Compute)
 `ReactionDiffusionSimulation2D` (Gray-Scott PDE directly on any indexed triangle mesh surface with raycast brush painting) on WebGPU; multi-octave procedural TSL/GLSL gold-glaze coral relief fallback on WebGL2.
 
+### Recipe 9 (Optional) — Driving TSL `UniformNode` & `InstancedMesh` with Pure-MIT `animejs@5`
+When orchestrating multi-phase shader uniform transitions (dissolve progress, bloom surge, glass distortion) or staggered `InstancedMesh` arrays, you may optionally inject pure MIT `animejs@^5.0.1` (`animejs/adapters/three`) — **never** commercial `@animatorkit/editor`:
+
+```js
+import { uniform } from "three/tsl";
+import { createTimeline, stagger, engine } from "animejs";
+import { getInstances, commitChanges } from "animejs/adapters/three";
+
+engine.useDefaultMainLoop = false; // deterministic external clock
+const uDissolve = uniform(0);
+const tl = createTimeline({ autoplay: false })
+  .add(uDissolve, { value: [0, 1], duration: 1600, ease: "inOutQuad" }, 0)
+  .add(getInstances(instancedMesh), { scale: [0.2, 1], delay: stagger(18), duration: 900 }, 120);
+
+export function updateAt(tSec) {
+  const ms = tSec * 1000;
+  tl.seek(ms);
+  engine.update(ms);
+  commitChanges(instancedMesh);
+}
+```
+
 ---
 
 ## 3. Quick-Install All 14 Free MIT `@motion3d/tsl-*` Shadcn Blocks
