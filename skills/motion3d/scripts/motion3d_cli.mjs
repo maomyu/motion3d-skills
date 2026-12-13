@@ -42,6 +42,9 @@ function isSameOrigin(base, target) {
 }
 
 async function fetchSafe(initialUrl, extraHeaders = {}) {
+  if (API_KEY && !API_KEY.startsWith("m3d_")) {
+    throw new Error("MOTION3D_API_KEY accepts a legacy personal token. Use OAuth through the official MCP client.");
+  }
   let currentUrl = /^https?:\/\//i.test(initialUrl)
     ? initialUrl
     : `${BASE_URL}${initialUrl.startsWith("/") ? initialUrl : `/${initialUrl}`}`;
@@ -54,7 +57,7 @@ async function fetchSafe(initialUrl, extraHeaders = {}) {
     }
     currentUrl = parsed.toString();
     const headers = {
-      "User-Agent": "motion3d-skills-cli/3.2.0 (+https://motion3d.dev)",
+      "User-Agent": "motion3d-skills-cli/3.3.0 (+https://motion3d.dev)",
       "X-Motion3D-Client": "skills-cli",
       Accept: "application/json",
       ...extraHeaders,
@@ -79,52 +82,24 @@ async function requestJson(routePath) {
   const res = await fetchSafe(routePath);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const msg = data.error_en || data.error || `HTTP ${res.status}`;
+    const msg = data.error?.message || data.error_en || (typeof data.error === "string" && data.error) || `HTTP ${res.status}`;
     const err = new Error(msg);
-    err.code = data.code || data.reason || `HTTP_${res.status}`;
-    err.payload = data;
+    err.code = data.error?.code || data.code || data.reason || `HTTP_${res.status}`;
     throw err;
   }
   return data;
 }
 
 /* ---------- Open Watermark-Free Live Preview Whitelist (32 works: 12 Free MIT + 20 Flagship Pro) ---------- */
-const OPEN_LIVE_PREVIEW_SET = new Set([
-  "neural-silk-hero",
-  "nocturne-veil",
-  "cairn-seal",
-  "halftone-swell",
-  "maren-desk",
-  "noctis-loom",
-  "solaia-louvre",
-  "tactile-3d-dock",
-  "stride-carbon-runner",
-  "pelagic-glass",
-  "stratum-echo",
-  "dither-tide",
-  "chronos-atelier-film",
-  "atelier-drape-couture",
-  "kyoto-pavilion-splat",
-  "monolith-cinema-launch",
-  "plush-foil-packaging",
-  "obsidian-mirror-gallery",
-  "aero-titanium-card",
-  "arc-folio",
-  "birch-treasury",
-  "circadian-smart-ring",
-  "cyclorama-hall",
-  "pluvia-station",
-  "prisma-eyewear-lens",
-  "scroll-deck-3d",
-  "kronos-macropad-3d",
-  "breva",
-  "caldera-foundry",
-  "caldern",
-  "gauge-lidar",
-  "heliomesh",
-]);
+const INDEX = JSON.parse(fs.readFileSync(new URL("../references/catalog-index.json", import.meta.url), "utf8"));
+const OPEN_LIVE_PREVIEW_SET = new Set(INDEX.open_live_previews.items.map((asset) => asset.slug));
+const FREE_MIT = {
+  work: new Set(INDEX.free_works.map((asset) => asset.slug)),
+  skill: new Set(INDEX.free_skills.map((asset) => asset.slug)),
+};
+const WORK_OFFERS = new Map(INDEX.pro_works.map((asset) => [asset.slug, asset]));
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.2.1) ---------- */
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.3.0) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",
@@ -498,6 +473,7 @@ async function cmdSearch(flags) {
       name_en: s.name_en,
       name_zh: s.name_zh,
       is_free: s.access_level === "free" || s.tier === "free",
+      single_buy: false,
       skill_group: s.skill_group,
       category: s.category,
       aspect_ratio: s.aspect_ratio || "16:9",
@@ -533,19 +509,26 @@ async function cmdSearch(flags) {
   const out = ranked.slice(0, limit).map((w) => {
     const slugLower = String(w.slug || "").toLowerCase();
     const hasOpenPreview = OPEN_LIVE_PREVIEW_SET.has(slugLower);
+    const knownOffer = WORK_OFFERS.get(w.slug);
+    const liveOffer = ["standard", "featured"].includes(w.tier) && w.pricing?.usd === 7.2 &&
+      w.pricing.cny === 49.9 && w.pricing.price_tier === "single_49";
+    const singleBuy = w.tier !== "free" && (Boolean(knownOffer) || liveOffer);
     return {
       slug: w.slug,
       type: "work",
       title_en: w.title_en,
       title_zh: w.title_zh,
       is_free: w.tier === "free",
+      single_buy: singleBuy,
+      buy_url: singleBuy ? `https://motion3d.dev/buy/work/${encodeURIComponent(w.slug)}/` : null,
+      pricing: singleBuy ? (knownOffer?.pricing || {usd: 7.2, cny: 49.9, price_tier: "single_49", sku_key: "single_49", single_buy: true}) : null,
       pillar: w.pillar,
       category: w.category,
       industry: w.industry || w.industry_key,
       theme: w.theme,
       tech_stack: w.tech_stack || [],
       has_open_live_preview: hasOpenPreview,
-      live_preview_url: hasOpenPreview ? `${BASE_URL}/preview/${w.slug}/` : `${BASE_URL}/works/${w.slug}/`,
+      live_preview_url: hasOpenPreview ? `${BASE_URL}/preview/${w.slug}/` : null,
       clean_preview_url: hasOpenPreview ? `${BASE_URL}/preview/${w.slug}/?clean=1` : null,
       page_url: `${BASE_URL}/works/${w.slug}/`,
     };
@@ -567,10 +550,66 @@ async function resolveType(slug, requested = "auto") {
   return null;
 }
 
+async function showLockedPreview(type, slug, { install = false } = {}) {
+  if (FREE_MIT[type].has(slug)) return false;
+  const asset = await requestJson(`/api/v2/assets/${type}/${encodeURIComponent(slug)}/public`);
+  if (asset.type !== type || asset.slug !== slug || !["free", "standard", "featured"].includes(asset.tier)) {
+    throw new Error("Unexpected public asset identity or tier.");
+  }
+  if (asset.tier === "free") return false;
+
+  let decision = { type, slug, may_read_now: false, may_claim_now: false, entitlement_basis: "none",
+    reason: "LOGIN_REQUIRED", policy_version: 3 };
+  if (API_KEY) {
+    const account = await requestJson(`/api/v2/me/entitlements?${new URLSearchParams({type, slug})}`);
+    decision = account.asset;
+    if (account.policy_version !== 3 || decision?.policy_version !== 3 || decision.type !== type || decision.slug !== slug ||
+        typeof decision.may_read_now !== "boolean" || typeof decision.may_claim_now !== "boolean") {
+      throw new Error("Unable to verify current account entitlements.");
+    }
+    if (decision.may_read_now || (install && decision.may_claim_now)) return false;
+  }
+
+  // Shape every nested field explicitly so future API additions stay out of the public card.
+  const title = ({en, zh}) => ({en, zh});
+  const outline = ({id, label}) => ({id, label: title(label)});
+  let offer = null;
+  if (type === "work") {
+    if (asset.offer?.sku_key !== "single_49" || asset.offer.usd_minor !== 720 || asset.offer.cny_minor !== 4990 ||
+        asset.offer.buy_url !== `https://motion3d.dev/buy/work/${slug}/`) throw new Error("Unexpected work offer.");
+    offer = {sku_key: "single_49", usd_minor: 720, cny_minor: 4990, buy_url: asset.offer.buy_url};
+  }
+  const unit = type === "work" ? asset.trial_unit : null;
+  const card = {
+    type, slug, tier: asset.tier, title: title(asset.title), version: asset.version,
+    modules: asset.modules.map(outline), slots: asset.slots.map(outline),
+    palette: asset.palette.map(({hex, name}) => ({hex, name})),
+    page_url: asset.page_url, live_preview_url: asset.live_preview_url, clean_preview_url: asset.clean_preview_url,
+    membership_url: asset.membership_url, offer,
+    trial_url: unit ? asset.trial_url : null,
+    trial_unit: unit ? {slug: unit.slug, slice_id: unit.slice_id, version: unit.version} : null,
+  };
+  console.log(JSON.stringify({
+    state: "locked_preview", fulfillment: "not_delivered", authorized: false, source_bytes: 0,
+    asset: card, entitlement: {type, slug, may_read_now: decision.may_read_now, may_claim_now: decision.may_claim_now,
+      entitlement_basis: decision.entitlement_basis, reason: decision.reason, policy_version: 3},
+  }, null, 2));
+  return true;
+}
+
+async function cmdReleases(flags) {
+  const query = new URLSearchParams();
+  for (const key of ["type", "industry", "since", "limit", "cursor"]) {
+    if (flags[key] !== undefined) query.set(key, flags[key]);
+  }
+  console.log(JSON.stringify(await requestJson(`/api/v2/releases/whats-new?${query}`), null, 2));
+}
+
 async function cmdDetail(slug, flags) {
   if (!slug) throw new Error("Missing <slug>");
   const resolved = await resolveType(slug, flags.type || "auto");
   if (!resolved) throw new Error(`Asset "${slug}" not found in live Motion3D catalog.`);
+  if (await showLockedPreview(resolved, slug)) return;
   const data = await requestJson(
     resolved === "skill" ? `/api/skills/${encodeURIComponent(slug)}` : `/api/works/${encodeURIComponent(slug)}`
   );
@@ -584,6 +623,7 @@ async function cmdInstall(slug, flags) {
   if (!slug) throw new Error("Missing <slug>");
   const resolved = await resolveType(slug, flags.type || "auto");
   if (!resolved) throw new Error(`Asset "${slug}" not found in live Motion3D catalog.`);
+  if (await showLockedPreview(resolved, slug, {install: true})) return;
 
   const rawDir = flags.dir ? expandHome(flags.dir) : resolved === "skill" ? `./motion3d-skill-${slug}` : `./motion3d-${slug}`;
   const destAbs = path.resolve(process.cwd(), rawDir);
@@ -593,6 +633,9 @@ async function cmdInstall(slug, flags) {
   }
 
   const manifest = await requestJson(`/api/download/${resolved}/${encodeURIComponent(slug)}?format=json`);
+  if (typeof manifest.download_url !== "string" || !manifest.download_url) {
+    throw new Error("The account has no downloadable package.");
+  }
   const zipRes = await fetchSafe(manifest.download_url, { Accept: "application/zip, application/octet-stream, */*" });
   if (!zipRes.ok) throw new Error(`Failed to download ZIP (HTTP ${zipRes.status})`);
   const zipBuf = Buffer.from(await zipRes.arrayBuffer());
@@ -753,7 +796,10 @@ async function main() {
   const { pos, flags } = parseFlags(rest);
   if (!cmd || cmd === "-h" || cmd === "--help") {
     console.log(
-      "Motion3D Zero-Dependency CLI\n" +
+      "Motion3D Skills 3.3.0 | Remote and Stdio MCP 2.3.0 each expose 12 tools.\n" +
+        "  Account access: npx motion3d-mcp login (or login --device); use get_account_entitlements in MCP.\n" +
+        "  This standalone CLI uses anonymous access or a legacy MOTION3D_API_KEY. Pro works: $7.20 / ¥49.90.\n" +
+        "  releases [--type work|skill] [--industry ...] [--since UTC] [--limit 20] [--cursor ...]\n" +
         "  search  [--type work|skill] [--pillar ...] [--category ...] [--industry ...] [--capability ...] [--theme ...] [--aspect 16:9|9:16] [--free] [--query \"...\"] [--limit 10]\n" +
         "  detail  <slug> [--type auto|work|skill]\n" +
         "  install <slug> [--type auto|work|skill] [--dir ./out] [--overwrite]\n" +
@@ -761,7 +807,8 @@ async function main() {
     );
     return;
   }
-  if (cmd === "search") await cmdSearch(flags);
+  if (cmd === "releases") await cmdReleases(flags);
+  else if (cmd === "search") await cmdSearch(flags);
   else if (cmd === "detail") await cmdDetail(pos[0], flags);
   else if (cmd === "install") await cmdInstall(pos[0], flags);
   else if (cmd === "preview") await cmdPreview(pos[0] || flags.dir || ".", flags);
@@ -775,7 +822,6 @@ main().catch((err) => {
         ok: false,
         code: err.code || "CLI_ERROR",
         error: err.message || String(err),
-        ...(err.payload ? { details: err.payload } : {}),
       },
       null,
       2

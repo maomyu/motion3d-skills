@@ -1,9 +1,9 @@
 {
   "name": "motion3d-skills",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
   "type": "module",
-  "description": "Self-contained MIT Agent Skills v3.2 for Three.js WebGPU/TSL 3D websites (GPUTierDetector + 40-point craft), Tri-Delivery 4K 60fps HTML-to-MP4 launch cinema (--pass beauty|clay|depth|normal, --flicker-audit, animejs@5), AI GLB compression + .bake radiosity, Neural Cloth Physics, 26 free Shadcn blocks, 11 free browser tools, and motion3d-mcp@2.2.1.",
+  "description": "MIT Motion3D Skills 3.3.0 for 3D websites and video, with motion3d-mcp@2.3.0, OAuth account access, 12 tools and 417 catalog assets.",
   "scripts": {
     "dev": "node scripts/dev-preview.mjs",
     "doctor": "node skills/code-diff-devtool-launch/scripts/render_video.mjs --check-env",

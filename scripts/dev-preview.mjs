@@ -9,6 +9,7 @@
  *   node scripts/dev-preview.mjs --check
  */
 
+import assert from "node:assert/strict";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -73,6 +74,62 @@ const MIME = {
 };
 
 if (process.argv.includes("--check")) {
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, "skills/motion3d/references/catalog-index.json"), "utf8"));
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  assert.equal(index.schema_version, pkg.version);
+  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.3.0");
+  assert.equal(index.mcp_tools_count, 12);
+  assert.ok(index.mcp_cli_commands.includes("login"));
+  const toolSet = (transport) => new Set(index.mcp_tools[transport]);
+  for (const transport of ["stdio", "remote"]) {
+    assert.equal(index.mcp_tools[transport].length, 12);
+    assert.equal(toolSet(transport).size, 12);
+    assert.ok(toolSet(transport).has("get_account_entitlements"));
+  }
+  const shared = index.mcp_tools.stdio.filter(name => name !== "install_motion3d_asset");
+  assert.equal(shared.length, 11);
+  assert.deepEqual(toolSet("remote"), new Set([...shared, "get_motion3d_install_package"]));
+
+  const bySlug = rows => new Set(rows.map(row => row.slug));
+  const workSlugs = bySlug([...index.free_works, ...index.pro_works]);
+  assert.equal(workSlugs.size, 108);
+  assert.equal(index.pro_works.length, 96);
+  assert.equal(index.free_works.length, 12);
+  for (const item of [...index.free_works, ...index.pro_works]) {
+    const paid = index.pro_works.includes(item);
+    assert.equal(item.single_buy, paid);
+    assert.equal(item.allow_single_buy, paid);
+    assert.equal(item.sku_key, paid ? "single_49" : null);
+    assert.equal(item.price_tier, paid ? "single_49" : "free");
+    assert.deepEqual(item.pricing, {cny: paid ? 49.9 : 0, usd: paid ? 7.2 : 0,
+      price_tier: item.price_tier, sku_key: item.sku_key, single_buy: paid});
+    if (paid) assert.equal(item.buy_url, `https://motion3d.dev/buy/work/${item.slug}/`);
+  }
+  assert.deepEqual(new Set(index.open_live_previews.free_mit_slugs), bySlug(index.free_works));
+  const flagships = new Set(index.open_live_previews.pro_flagship_slugs);
+  assert.equal(flagships.size, 20);
+  for (const slug of flagships) assert.ok(workSlugs.has(slug));
+  assert.deepEqual(bySlug(index.open_live_previews.items), new Set([...flagships, ...bySlug(index.free_works)]));
+  assert.equal(bySlug(index.open_live_previews.items).size, 32);
+  assert.deepEqual(index.video_skill_purchase, {single_buy: false, free: 41, membership_only: 268});
+  assert.equal(index.free_skills.length, 41);
+  assert.ok(index.free_skills.every(s => s.single_buy === false));
+  assert.equal(index.tsl_blocks.length, 14);
+  assert.equal(index.free_design_skills.length, 8);
+  assert.deepEqual(new Set(Object.keys(index.public_palettes.work)), workSlugs);
+  assert.equal(Object.keys(index.public_palettes.skill).length, 309);
+  for (const group of Object.values(index.public_palettes)) {
+    for (const swatches of Object.values(group)) {
+      assert.ok(swatches.length <= 8);
+      assert.equal(swatches.length, new Set(swatches.map(s => s.hex)).size);
+      for (const swatch of swatches) {
+        assert.deepEqual(Object.keys(swatch).sort(), ["hex", "name"]);
+        assert.match(swatch.hex, /^#[0-9A-F]{6}$/);
+        assert.ok(swatch.name === null || (typeof swatch.name === "string" && swatch.name.length <= 80));
+      }
+    }
+  }
+  console.log("[verify] Catalog v3.3.0: 108 works, 309 skills, 96 single-work offers, 32 open previews, 12 MCP tools per transport.");
   for (const [route, target] of Object.entries(ROUTES)) {
     if (!fs.existsSync(target)) {
       console.error(`[verify] Missing route target for ${route}: ${target}`);
@@ -86,11 +143,11 @@ if (process.argv.includes("--check")) {
       process.exit(1);
     }
   }
-  for (const slug of DESIGN_SKILLS_REQUIRED) {
+  for (const slug of ["motion3d", "dither-tide-shader", "code-diff-devtool-launch", "vertical-velocity-sting", ...DESIGN_SKILLS_REQUIRED]) {
     for (const rel of ["SKILL.md", "LICENSE", "agents/openai.yaml"]) {
       const fp = path.join(ROOT, "skills", slug, rel);
       if (!fs.existsSync(fp)) {
-        console.error(`[verify] Missing craft skill asset: ${fp}`);
+        console.error(`[verify] Missing MIT skill asset: ${fp}`);
         process.exit(1);
       }
     }
@@ -460,7 +517,7 @@ function buildIndexHtml(envInfo) {
     <iframe class="hero-bg" src="/dither-tide/" title="Live Dither Tide WebGL2 Backdrop" loading="eager"></iframe>
     <div class="hero-scrim">
       <div class="hero-bar">
-        <span class="brand-pill"><span class="pulse-dot"></span><span data-i18n="pill">Motion3D v3.2 本地体验馆 · 53 套免费 MIT + 8 套工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key</span></span>
+        <span class="brand-pill"><span class="pulse-dot"></span><span data-i18n="pill">Motion3D v3.3 本地体验馆 · 53 套免费 MIT + 8 套工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key</span></span>
         <button class="lang-btn" id="langToggle" type="button">Switch to English</button>
       </div>
       <h1 data-i18n="title">Motion3D 已跑通！先看全场最震撼的 3 套免费效果</h1>
@@ -628,7 +685,7 @@ function buildIndexHtml(envInfo) {
   const ENV = ${envJson};
   const COPY = {
     zh: {
-      pill: "Motion3D v3.2 本地体验馆 · 53 套免费 MIT + 8 套 MIT 3D/WebGPU 工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key",
+      pill: "Motion3D v3.3 本地体验馆 · 53 套免费 MIT + 8 套 MIT 3D/WebGPU 工艺 Skills + 26 个免费 Shadcn 区块 · 零 Key",
       title: "Motion3D 已跑通！先看全场最震撼的 3 套免费效果",
       lead: "顶部流动的背景是内置 60fps WebGL2 着色器实时渲染出来的。下面先挑了全库最出片的 3 套永久免费 MIT 王牌（3D 水晶官网首屏 + 3D 硬件爆炸图大片 + 3D 体素星系视觉片），复制 1 句话发给你的 AI 就能在 60 秒内改出你自己的版本。",
       secTopTitle: "精选 Top 3 最具视觉冲击力的免费 MIT 王牌（免登录 · 一句话装到你项目）",
@@ -683,7 +740,7 @@ function buildIndexHtml(envInfo) {
       envFfmpegWarn: "未装 FFmpeg（点此复制安装命令：" + ENV.ffmpegInstall + "）",
     },
     en: {
-      pill: "Motion3D v3.2 Local Studio · 53 Free MIT Assets + 8 Craft Skills + 26 Free Shadcn Blocks · Zero Key",
+      pill: "Motion3D v3.3 Local Studio · 53 Free MIT Assets + 8 Craft Skills + 26 Free Shadcn Blocks · Zero Key",
       title: "Motion3D is live! Start with our 3 most jaw-dropping free MIT effects",
       lead: "The moving fluid backdrop above is rendered live at 60fps by our built-in WebGL2 shader. Below are our 3 most eye-catching free MIT highlights (3D Crystal Hero + 3D Hardware Exploded Cutaway + 3D Voxel Galaxy) — copy any 1-sentence prompt into your AI to customize it in 60 seconds.",
       secTopTitle: "Top 3 Most Eye-Catching Free MIT Showcases (Zero Key · 1-Prompt Install)",
@@ -958,7 +1015,7 @@ function listenWithFallback(port, retriesLeft) {
   server.listen(port, "127.0.0.1", () => {
     const actualPort = server.address().port;
     const baseUrl = `http://127.0.0.1:${actualPort}`;
-    console.log(`\n  Motion3D Skills v3.2 Welcome Studio running at ${baseUrl}\n`);
+    console.log(`\n  Motion3D Skills v3.3 Welcome Studio running at ${baseUrl}\n`);
     console.log(`  - Interactive Welcome Studio: ${baseUrl}/`);
     console.log(`  - WebGL2 60fps Shader:        ${baseUrl}/dither-tide/`);
     console.log(`  - Dual Cinema (4K + Hero):    ${baseUrl}/dual-cinema/`);

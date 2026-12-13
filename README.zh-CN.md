@@ -2,26 +2,26 @@
 
 [English](README.md) · **简体中文**
 
-# Motion3D Skills v3.2（`motion3d-skills`）
+# Motion3D Skills v3.3（`motion3d-skills`）
 
 **面向 AI 编程助手的新一代 WebGPU + TSL + 神经布料物理 + 3DGS 空间门户 + 双端 4K 60fps 预告片开源技能库——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文即可落地 60fps 3D 首屏、把 40MB AI 模型压成 1MB、零费用直出 4K/1080p MP4（零外链 CDN、无需 API Key）。**
 
-[![Version](https://img.shields.io/badge/Version-3.2.0-0ea5e9.svg)](package.json)
+[![Version](https://img.shields.io/badge/Version-3.3.0-0ea5e9.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0284c7.svg)](https://mcp.motion3d.dev/)
 [![Offline Skills](https://img.shields.io/badge/离线_MIT_技能-12_套开箱即用-2563eb.svg)](#仓库内置-12-套离线-mit-技能清单)
 [![Shadcn Blocks](https://img.shields.io/badge/免费_Shadcn_区块-26_个_%40motion3d-16a34a.svg)](#26-个永久免费-motion3d-shadcn-区块12-套作品--14-套-tsl-区块)
 [![Live Catalog](https://img.shields.io/badge/实时全库-417%2B_套资产-7c3aed.svg)](https://motion3d.dev/zh/)
 
-[观看 20 秒 1080p 60fps 示范片](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [统一工作台 / AI 两步接入](https://motion3d.dev/zh/studio/?mode=ai) · [中文官网](https://motion3d.dev/zh/) · [免费画廊](https://motion3d.dev/zh/free/) · [309 套视频技能](https://motion3d.dev/zh/skills/) · [8 套免费 3D 工艺 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [11 款免费在线 3D 工具](https://motion3d.dev/zh/tools/) · [MCP v2.2 配置](https://motion3d.dev/zh/mcp/)
+[观看 20 秒 1080p 60fps 示范片](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [统一工作台 / AI 两步接入](https://motion3d.dev/zh/studio/?mode=ai) · [中文官网](https://motion3d.dev/zh/) · [免费画廊](https://motion3d.dev/zh/free/) · [309 套视频技能](https://motion3d.dev/zh/skills/) · [8 套免费 3D 工艺 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [11 款免费在线 3D 工具](https://motion3d.dev/zh/tools/) · [MCP v2.3 配置](https://motion3d.dev/zh/mcp/)
 
 </div>
 
 ---
 
-## Motion3D Skills v3.2 核心升级（WebGPU/TSL + AI 视频一码三端交付）
+## Motion3D Skills v3.3
 
-v3.2（Taxonomy `v2.1.0`）在四大 WebGPU 工程技能基础上新增 **`--pass beauty|clay|depth|normal` 一码三端交付与 `--flicker-audit` 防闪烁门禁**，配套 **26 个免费 `@motion3d` Shadcn 区块**（12 套作品 + 14 套 TSL 着色器）、统一 **`/zh/studio/` 工作台（含两步 AI 接入 `/zh/studio/?mode=ai`）+ 11 款免费在线 3D 工具**（含 AI 视频 3D 运镜预演生成器、4K 电影录制器默认通用 H.264 MP4、GLB 压缩影棚与 3DGS 传送门）、**32 套无水印全屏预览**（`/preview/<slug>/?clean=1`），以及 **`motion3d-mcp@2.2.1`（11 大可组合工具 + 5 条 CLI 命令）** 实时检索全库 **`417+` 套资产**：
+3.3.0 版新增 OAuth 2.1 账号接入、公开预览卡与按版本记录的商业上新。连接 **`motion3d-mcp@2.3.0`** 后，两种传输各提供 **12 个工具**，其中 `get_account_entitlements` 可查询本人权益。仓内的 12 套 MIT 技能覆盖以下制作流程。
 
 | 技术前沿 | 新增 / 升级技能 | 解决的核心工程痛点（均附 100% 离线可运行源码） |
 |---|---|---|
@@ -39,7 +39,7 @@ v3.2（Taxonomy `v2.1.0`）在四大 WebGPU 工程技能基础上新增 **`--pas
 # 方式 A：安装全部 12 套离线 MIT 技能（总路由 + 3 套起步模板 + 8 套 WebGPU/3D 工程技能）
 npx skills add maomyu/motion3d-skills
 
-# 方式 B：一行自动配置本地 MCP（motion3d-mcp@2.2.1 · 11 大工具 · 自动合并并生成 .bak 备份）
+# 方式 B：一行自动配置本地 MCP（motion3d-mcp@2.3.0 · 12 大工具 · 自动合并并生成 .bak 备份）
 npx motion3d-mcp setup claude-code   # 支持：claude-code | cursor | codex | windsurf | antigravity | cline
 
 # 方式 C：Claude Code 直连本地 Stdio 或免安装远程 HTTP MCP
@@ -61,19 +61,15 @@ claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 }
 ```
 
-<details>
-<summary>🔓 已有 Motion3D Pro / 终身版会员，想解锁全库 417+ 套资产？（点此展开激活 API Key）</summary>
+### 登录账号、确认权益与交付
 
-1. 登录 [motion3d.dev/zh/](https://motion3d.dev/zh/) → 头像 → **API Token（MCP / CLI）** → 生成 `m3d_...` 令牌（或在 [motion3d.dev/zh/studio/?mode=ai](https://motion3d.dev/zh/studio/?mode=ai) 一键获取）。
-2. **推荐一行命令激活**（自动校验并写入 `0600` 权限 `~/.motion3d/config.json`，支持 `npx motion3d-mcp status` / `logout` / `verify <dir>`）：
-   ```bash
-   npx motion3d-mcp activate m3d_你的真实令牌
-   ```
-3. 或在 `"motion3d"` 对象里补一行 `"env": { "MOTION3D_API_KEY": "m3d_你的真实令牌" }`，或在 Claude Code 中运行：
-   ```bash
-   claude mcp add motion3d -e MOTION3D_API_KEY=m3d_你的真实令牌 -- npx -y motion3d-mcp
-   ```
-</details>
+支持 OAuth 2.1 的远程客户端可直接连接，在 Motion3D 官网登录并同意授权。终端运行 `npx motion3d-mcp login`。没有本机浏览器时运行 `npx motion3d-mcp login --device`，在浏览器核对并确认设备码。旧个人令牌仍可通过 `activate` 使用。独立 Skills CLI 支持旧版 `MOTION3D_API_KEY`，OAuth 会话使用官方 MCP 客户端。
+
+在 AI 接入页按提示首次调用工具。带配对码的 `list_motion3d_tools` 或 `search_motion3d_works` 返回非空结果后，页面亮绿灯。调用 `get_account_entitlements` 可以查看会员计划和本月试读余量，同时传入 `type` 与 `slug` 可以查单项权益。查询本身不扣次数。
+
+未解锁时，预览卡会显示公开模块、可替换槽位、色板与可选动作。支持 MCP Apps 的宿主显示卡片，其他宿主显示等价文字。96 套 Pro 作品均可用 **$7.20 / ¥49.90** 单买，沿卡片的 `offer.buy_url` 结账，订单发权后可重新领取。268 套 Pro 视频技能由会员领取。免费登录账号在上海时区每个自然月可确认领取一次精选 Pro 作品的独立教学切片，当月重读同一单元免扣次数。
+
+商业上新 Feed 可按行业查看版本记录。单买用户或有效会员可以为甲方项目按作品版本和项目别名签发商用凭证。会员还能把渲染图或 MP4 做成具有到期时间、可撤销的私有品牌审片链接。[AI 接入](https://motion3d.dev/zh/studio/?mode=ai) · [单买示例](https://motion3d.dev/zh/buy/work/chronos-atelier-film/) · [商业上新 Feed](https://motion3d.dev/api/v2/releases/whats-new)
 
 ---
 
@@ -108,7 +104,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ---
 
-## 免费与付费透明清单（全库 `417+` 套实时资产 · `motion3d-mcp@2.2.1` · 11 大工具）
+## 免费与付费透明清单（全库 `417+` 套实时资产 · `motion3d-mcp@2.3.0` · 12 大工具）
 
 | 分类 | 永久免费 MIT（免登录） | 全库总数 | 覆盖范围 | 在线入口 |
 |---|---:|---:|---|---|
@@ -121,7 +117,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ## 仓库内置 12 套离线 MIT 技能清单
 
-1. [`skills/motion3d`](skills/motion3d/SKILL.md) — v3.2 总调度路由（Taxonomy `v2.1.0`）+ 本地索引 + 零 MCP CLI + `motion3d-mcp@2.2.1`（11 大工具）
+1. [`skills/motion3d`](skills/motion3d/SKILL.md) — v3.3 总调度路由（Taxonomy `v2.1.0`）+ 本地索引 + 零 MCP CLI + `motion3d-mcp@2.3.0`（12 大工具）
 2. [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) — WebGL2 & WebGPU/TSL 双栈 60fps 性能铁律（v3.1 · `GPUTierDetector` + 40 项清单）
 3. [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) — 一码三端交付（v3.2）：4K 60fps 预告片 + Take Control 交互首屏 + `--pass` AI 视频运镜母带 + `--flicker-audit` + `animejs@5`
 4. [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) — Three.js r187+ WebGPU & TSL 节点着色器实战库（v3.1 · 14 个区块 + `animejs@5`）
@@ -139,5 +135,5 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 ## 更多链接
 
 - **英文完整文档**：[README.md](README.md)
-- **官方 MCP 仓库**：[maomyu/motion3d-mcp](https://github.com/maomyu/motion3d-mcp)（v2.2.1 · 11 工具）
+- **官方 MCP 仓库**：[maomyu/motion3d-mcp](https://github.com/maomyu/motion3d-mcp)（v2.3.0 · 12 工具）
 - **开源协议**：[MIT License](LICENSE)（`neural-cloth-physics` 附带 Apache-2.0 `THIRD_PARTY_NOTICE.txt`）
