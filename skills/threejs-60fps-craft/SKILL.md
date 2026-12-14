@@ -1,6 +1,6 @@
 ---
 name: threejs-60fps-craft
-description: Enforce 60fps Three.js, WebGL2 & WebGPU/TSL craft rules (v3.1): GPUTierDetector 4-tier scaling, DPR <= 2, hard rAF pause, zero hot-loop GC, <= 220KB gz budget, compileAsync veil, WebGL2 fallback & offline bundling.
+description: "Enforce 60fps Three.js, WebGL2 & WebGPU/TSL craft rules (v3.1): GPUTierDetector 4-tier scaling, DPR <= 2, hard rAF pause, zero hot-loop GC, <= 220KB gz budget, compileAsync veil, WebGL2 fallback & offline bundling."
 license: MIT
 metadata:
   author: Motion3D
