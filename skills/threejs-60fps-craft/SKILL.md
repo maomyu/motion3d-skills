@@ -1,6 +1,6 @@
 ---
 name: threejs-60fps-craft
-description: Enforce production 60fps Three.js, WebGL2, and WebGPU/TSL dual-stack craft rules (v3.1): GPUTierDetector 4-tier hardware auto-scaling (desktop/mobile/weak/fallback via architecture signals + onSubmittedWorkDone wall-clock queue probe — never stats-gl timestamp summation), DPR <= 2 clamp, visibilitychange + kino:pause hard cancelAnimationFrame / setAnimationLoop(null) stop, zero GC allocations in rAF loops, ACESFilmicToneMapping with 85/15 lighting, spring damping, measured WebGPU payload budgets (<= 220 KB gz via tree-shaking or Poster-First dynamic import), async await renderer.init() + compileAsync() Poster-First veil, WebGPU-to-WebGL2 Compute fallback rules, and 100% offline local bundling with zero external CDNs. Use when writing, refactoring, or auditing interactive 3D web scenes; not for static server-side CRUD APIs.
+description: Enforce 60fps Three.js, WebGL2 & WebGPU/TSL craft rules (v3.1): GPUTierDetector 4-tier scaling, DPR <= 2, hard rAF pause, zero hot-loop GC, <= 220KB gz budget, compileAsync veil, WebGL2 fallback & offline bundling.
 license: MIT
 metadata:
   author: Motion3D
