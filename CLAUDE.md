@@ -1,6 +1,6 @@
 # CLAUDE.md — Motion3D Agent Skills v3.3 (WebGPU / TSL / Tri-Delivery Cinema / Neural Cloth)
 
-This repository contains **12 self-contained MIT Agent Skills** (master router + 3 offline starters + **8 MIT 3D/WebGPU craft & pipeline skills**) for Three.js WebGPU/TSL & WebGL2 3D websites, AI GLB optimization + `.bake` studio radiosity, neural cloth physics, and deterministic 4K/1080p 60fps HTML-to-MP4 Tri-Delivery cinema, plus a zero-dependency local preview server and live catalog routing across **`417+` assets** via **`motion3d-mcp@2.3.0` (12 tools)** and `/studio/?mode=ai`.
+This repository contains **12 self-contained MIT Agent Skills** (master router + 3 offline starters + **8 MIT 3D/WebGPU craft & pipeline skills**) for Three.js WebGPU/TSL & WebGL2 3D websites, AI GLB optimization + `.bake` studio radiosity, neural cloth physics, and deterministic 4K/1080p 60fps HTML-to-MP4 Tri-Delivery cinema, plus a zero-dependency local preview server and live catalog routing across **`417+` assets** via **`motion3d-mcp@2.3.2` (12 tools)** and `/studio/?mode=ai`.
 
 ## First-Run Onboarding (60-Second Wow Rule)
 
@@ -26,7 +26,7 @@ npx motion3d-mcp setup claude-code
 # Connect Remote Streamable HTTP MCP (zero install, zero API key for free MIT catalog)
 claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 
-# Or connect local auto-extract stdio MCP (motion3d-mcp@2.3.0 · 12 tools)
+# Or connect local auto-extract stdio MCP (motion3d-mcp@2.3.2 · 12 tools)
 claude mcp add motion3d -- npx -y motion3d-mcp
 
 # Authorize your account in a browser and inspect project readiness
@@ -45,7 +45,7 @@ Use the commercial releases feed for version and industry discovery. The owner's
 
 ## Repository Map (12 Self-Contained MIT Skills)
 
-- `skills/motion3d/` — Master v3.3 router (Taxonomy `v2.1.0`, 9 Capabilities + `renderer`) dispatching **8 MIT Craft/Pipeline Skills**, **26 free `@motion3d` Shadcn blocks** (12 free works + 14 free TSL blocks), unified **`/studio/`** + `/studio/?mode=ai` + **11 free browser 3D tools** (incl. `/tools/3d-camera-previs/` & `/tools/4k-cinema-recorder/`), **32 open watermark-free previews** (`/preview/<slug>/?clean=1`), **18 ComfyUI camera shot scripts**, and **`417+` live catalog assets** (`108` works: `38/33/16/21` + `309` video skills) via `motion3d-mcp@2.3.0` (12 tools) or zero-MCP CLI.
+- `skills/motion3d/` — Master v3.3 router (Taxonomy `v2.1.0`, 9 Capabilities + `renderer`) dispatching **8 MIT Craft/Pipeline Skills**, **26 free `@motion3d` Shadcn blocks** (12 free works + 14 free TSL blocks), unified **`/studio/`** + `/studio/?mode=ai` + **11 free browser 3D tools** (incl. `/tools/3d-camera-previs/` & `/tools/4k-cinema-recorder/`), **32 open watermark-free previews** (`/preview/<slug>/?clean=1`), **18 ComfyUI camera shot scripts**, and **`417+` live catalog assets** (`108` works: `38/33/16/21` + `309` video skills) via `motion3d-mcp@2.3.2` (12 tools) or zero-MCP CLI.
 - `skills/threejs-60fps-craft/` *(v3.1 · 40-Point)* — Dual-stack WebGL2 & WebGPU/TSL 60fps craft rules (`GPUTierDetector` 4-tier scaling, `<= 220KB gz` WebGPU payload budget vs un-treeshaken `three.webgpu.js + three.tsl.js = 464.8 KB gz`, `await renderer.init()` + `await renderer.compileAsync()`, Compute→WebGL2 fallback, DPR `<= 2`, hard `cancelAnimationFrame` / `setAnimationLoop(null)`, ACES 85/15).
 - `skills/threejs-dual-cinema/` *(v3.2 Tri-Delivery)* — One Codebase, Three Deliverables: `window.__KINO_RENDER__.seek(t)` (`max_diff === 0`) + `--pass beauty|clay|depth|normal` + `--flicker-audit` + optional pure-MIT `animejs@^5.0.1` clock delivering 60fps "Take Control" interactive 3D hero + 4K/1080p 60fps trailer MP4 + anti-bleed AI-video control masters (`references/dual-cinema-starter.html`, `references/threejs-pass-override.mjs`, `references/render-4k-mp4.mjs`).
 - `skills/webgpu-tsl-blocks/` *(v3.1)* — Three.js r187+ `WebGPURenderer` + `three/tsl` shader node guide (14 free MIT `@motion3d/tsl-*` Shadcn blocks across Zone A/B, XeGTAO + `builtinAOContext`, 8-Pass Bloom, RectAreaLightShadow, Newton SSR, TAAU, Motion Blur, Strand Physics, Reaction-Diffusion, optional pure-MIT `animejs@^5.0.1`, GLSL→TSL cheatsheet, `references/tsl-starter-scene.mjs`).

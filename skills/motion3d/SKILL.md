@@ -1,20 +1,20 @@
 ---
 name: motion3d
-description: "Master router for Motion3D v3.3 (Taxonomy v2.1 + WebGPU/TSL + AI-Video Tri-Delivery): dispatches 8 MIT 3D craft & pipeline skills (WebGL2/WebGPU 60fps v3.1, Tri-Delivery Cinema v3.2 --pass beauty|clay|depth|normal & --flicker-audit, TSL Shaders v3.1, AI-GLB-to-WebGPU v3.1 .bake, Neural Cloth Physics, DESIGN.md, Taste 100 Audit, Image-to-3D), 26 @motion3d Shadcn blocks (12 free works + 14 free TSL blocks), unified /studio/ (/studio/?mode=ai) + 11 free browser 3D tools, 32 open watermark-free live previews (?clean=1), and 417+ live catalog assets (108 3D works + 309 video skills) via motion3d-mcp@2.3.0 (12 tools + 6 CLI commands). Use when building 3D websites, WebGPU/TSL shaders, AI GLB heroes, cloth physics, 3D camera reference videos, or deterministic 4K/1080p launch videos; not for raw camera footage editing."
+description: "Master router for Motion3D v3.3 (Taxonomy v2.1 + WebGPU/TSL + AI-Video Tri-Delivery): dispatches 8 MIT 3D craft & pipeline skills (WebGL2/WebGPU 60fps v3.1, Tri-Delivery Cinema v3.2 --pass beauty|clay|depth|normal & --flicker-audit, TSL Shaders v3.1, AI-GLB-to-WebGPU v3.1 .bake, Neural Cloth Physics, DESIGN.md, Taste 100 Audit, Image-to-3D), 26 @motion3d Shadcn blocks (12 free works + 14 free TSL blocks), unified /studio/ (/studio/?mode=ai) + 11 free browser 3D tools, 32 open watermark-free live previews (?clean=1), and 417+ live catalog assets (108 3D works + 309 video skills) via motion3d-mcp@2.3.2 (12 tools + 6 CLI commands). Use when building 3D websites, WebGPU/TSL shaders, AI GLB heroes, cloth physics, 3D camera reference videos, or deterministic 4K/1080p launch videos; not for raw camera footage editing."
 license: MIT
 metadata:
   author: Motion3D
   version: "3.3.0"
   taxonomy_version: "2.1.0"
   homepage: "https://motion3d.dev"
-  mcp_server: "motion3d-mcp@2.3.0"
+  mcp_server: "motion3d-mcp@2.3.2"
 ---
 
 # Motion3D v3.3 — Master 3D Web, WebGPU/TSL & Tri-Delivery Cinema Router
 
-> **Self-Contained Router (`8` MIT Craft/Pipeline Skills · `26` Free `@motion3d` Shadcn Blocks · `11` Free Browser 3D Tools + `/studio/?mode=ai` · `32` Open Watermark-Free Previews · `417+` Live Catalog Assets via `motion3d-mcp@2.3.0` · 12 Tools)**
-> Routes interactive 3D/WebGPU/WebGL2 web builds, AI-3D GLB optimization + `.bake` radiosity, neural cloth physics, AI-video 3D camera pre-vis, and deterministic 4K/1080p HTML-to-MP4 videos to the cleanest verified asset — starting with **12 self-contained offline MIT skills** in this repo (router + 3 starters + **8 MIT Craft & Pipeline Skills**), **26 free `@motion3d` Shadcn blocks** (`12` free 3D works + `14` free TSL studio blocks), and unified **`/studio/`** (`/studio/?mode=ai`) + **11 zero-login browser 3D tools**, then querying all **`417+` verified live catalog assets** (`108` 3D works + `309` Visual Video Skills) + **18 ComfyUI camera scripts** via **`motion3d-mcp@2.3.0` (12 tools)**.
-> *中文触发提示：Motion3D v3.3 总调度（Taxonomy v2.1）——覆盖 8 套 MIT 3D 工程与 WebGPU/TSL 流水线技能（含 `threejs-dual-cinema` v3.2 一码三端交付 `--pass beauty|clay|depth|normal` & `--flicker-audit`、`threejs-60fps-craft` v3.1 `GPUTierDetector`、TSL 节点着色器 v3.1、AI GLB 压缩 + `.bake` v3.1、神经布料物理等）、26 个免费 `@motion3d` Shadcn 区块（12 套免费 3D 作品 + 14 套免费 TSL 区块）、统一工作台 `/zh/studio/`（含两步 AI 接入 `/zh/studio/?mode=ai`）+ 11 款零登录在线 3D 工具、32 套无水印全屏预览（`?clean=1`），以及经 `motion3d-mcp@2.3.0`（12 大工具 + 6 条 CLI 命令）实时检索的 417+ 套全库资产（108 套 3D 作品 + 309 套视频技能）。*
+> **Self-Contained Router (`8` MIT Craft/Pipeline Skills · `26` Free `@motion3d` Shadcn Blocks · `11` Free Browser 3D Tools + `/studio/?mode=ai` · `32` Open Watermark-Free Previews · `417+` Live Catalog Assets via `motion3d-mcp@2.3.2` · 12 Tools)**
+> Routes interactive 3D/WebGPU/WebGL2 web builds, AI-3D GLB optimization + `.bake` radiosity, neural cloth physics, AI-video 3D camera pre-vis, and deterministic 4K/1080p HTML-to-MP4 videos to the cleanest verified asset — starting with **12 self-contained offline MIT skills** in this repo (router + 3 starters + **8 MIT Craft & Pipeline Skills**), **26 free `@motion3d` Shadcn blocks** (`12` free 3D works + `14` free TSL studio blocks), and unified **`/studio/`** (`/studio/?mode=ai`) + **11 zero-login browser 3D tools**, then querying all **`417+` verified live catalog assets** (`108` 3D works + `309` Visual Video Skills) + **18 ComfyUI camera scripts** via **`motion3d-mcp@2.3.2` (12 tools)**.
+> *中文触发提示：Motion3D v3.3 总调度（Taxonomy v2.1）——覆盖 8 套 MIT 3D 工程与 WebGPU/TSL 流水线技能（含 `threejs-dual-cinema` v3.2 一码三端交付 `--pass beauty|clay|depth|normal` & `--flicker-audit`、`threejs-60fps-craft` v3.1 `GPUTierDetector`、TSL 节点着色器 v3.1、AI GLB 压缩 + `.bake` v3.1、神经布料物理等）、26 个免费 `@motion3d` Shadcn 区块（12 套免费 3D 作品 + 14 套免费 TSL 区块）、统一工作台 `/zh/studio/`（含两步 AI 接入 `/zh/studio/?mode=ai`）+ 11 款零登录在线 3D 工具、32 套无水印全屏预览（`?clean=1`），以及经 `motion3d-mcp@2.3.2`（12 大工具 + 6 条 CLI 命令）实时检索的 417+ 套全库资产（108 套 3D 作品 + 309 套视频技能）。*
 
 ---
 
@@ -101,11 +101,11 @@ npx shadcn@latest add https://motion3d.dev/r/<slug>.json
 
 - **12 Free 3D / WebGL Works (`12` blocks):** `neural-silk-hero`, `stratum-echo`, `dither-tide`, `halftone-swell`, `pelagic-glass`, `noctis-loom`, `nocturne-veil`, `solaia-louvre`, `cairn-seal`, `maren-desk`, `stride-carbon-runner`, `tactile-3d-dock`.
 - **14 Free WebGPU/TSL Shader Blocks (`14` blocks):** `tsl-liquid-glass-card`, `tsl-fast-gtao-stage`, `tsl-chromatic-bloom-hero`, `tsl-curl-fluid-compute`, `tsl-holographic-foil`, `tsl-noise-dissolve`, `tsl-volumetric-godrays`, `tsl-ripple-refraction`, `tsl-softbox-shadow`, `tsl-newton-ssr`, `tsl-taau-upscaler`, `tsl-motion-blur`, `tsl-strand-physics`, `tsl-reaction-diffusion`.
-- **Non-Shadcn / static HTML projects:** Prefer `motion3d-mcp@2.3.0` (`list_asset_files` + `read_asset_file` for selective reading, `compose_motion3d_plan`, or Local `install_motion3d_asset` / Remote `get_motion3d_install_package`) or the bundled zero-dependency CLI (`node scripts/motion3d_cli.mjs install <slug> --dir ./my-hero`).
+- **Non-Shadcn / static HTML projects:** Prefer `motion3d-mcp@2.3.2` (`list_asset_files` + `read_asset_file` for selective reading, `compose_motion3d_plan`, or Local `install_motion3d_asset` / Remote `get_motion3d_install_package`) or the bundled zero-dependency CLI (`node scripts/motion3d_cli.mjs install <slug> --dir ./my-hero`).
 
 ---
 
-## Step 4 — Install Free Assets or Query All `417+` Live Catalog Assets via `motion3d-mcp@2.3.0` (12 Tools)
+## Step 4 — Install Free Assets or Query All `417+` Live Catalog Assets via `motion3d-mcp@2.3.2` (12 Tools)
 
 ### Path 4A — Anonymous Zero-Key CLI (Skills-first Agents Without MCP)
 ```bash
@@ -121,11 +121,11 @@ node scripts/motion3d_cli.mjs install vertical-3d-map-route-reel --dir ./my-vide
 node scripts/motion3d_cli.mjs preview ./my-hero
 ```
 
-### Path 4B — Live MCP (`motion3d-mcp@2.3.0` · 12 Composable Tools + 6 CLI Commands)
+### Path 4B — Live MCP (`motion3d-mcp@2.3.2` · 12 Composable Tools + 6 CLI Commands)
 Connect in 1 line via **`npx motion3d-mcp setup <claude-code|cursor|codex|windsurf|antigravity|cline>`**, **`claude mcp add motion3d -- npx -y motion3d-mcp`**, Remote Streamable HTTP **`https://mcp.motion3d.dev/mcp`**, or the visual 2-step **AI Connect** wizard at **`https://motion3d.dev/studio/?mode=ai`**.
 **6 MCP CLI subcommands:** `setup`, `login [--device]`, `activate <m3d_token>` (saves `0600` to `~/.motion3d/config.json`), `status`, `logout`, `verify <dir>`.
 
-#### All 12 Composable Tools in `motion3d-mcp@2.3.0`
+#### All 12 Composable Tools in `motion3d-mcp@2.3.2`
 | # | Tool | Role |
 |---:|---|---|
 | 1 | `search_motion3d_works` | Search **108** live 3D works by `query`, `pillar`, `category`, `industry`, `capability` (9 Taxonomy v2.1 facets), `renderer` (`webgpu-tsl` \| `webgl2`), `theme`, `difficulty`, `tier`. |
@@ -191,7 +191,7 @@ Use the commercial releases feed for version and industry discovery. The owner's
 
 ## Hard Boundaries & Safety Rules
 
-- **Never fabricate previews or metrics:** Only output URLs, slugs, pillars, categories, and counts returned by [catalog-index.json](references/catalog-index.json), bundled sibling skills, or live `motion3d-mcp@2.3.0` responses. Never synthesize `/preview/<slug>/index.html` for non-whitelisted Pro works (`HTTP 403`).
+- **Never fabricate previews or metrics:** Only output URLs, slugs, pillars, categories, and counts returned by [catalog-index.json](references/catalog-index.json), bundled sibling skills, or live `motion3d-mcp@2.3.2` responses. Never synthesize `/preview/<slug>/index.html` for non-whitelisted Pro works (`HTTP 403`).
 - **Ask before writing heavy assets into git repos:** Confirm `target_dir` before extracting full 3D bundles or rendered 4K/1080p MP4 videos; recommend `.gitignore` or `./out/` for rendered MP4s.
 - **Zero credential leakage:** Never print, log, commit, or echo a user's real `MOTION3D_API_KEY` into files, prompts, or git history.
 - **Respect license tiers:** All 12 bundled skills, 26 `@motion3d` free Shadcn blocks, 41 free Video Skills, and 11 browser 3D tools are free under MIT (with Apache-2.0 NOTICE attribution for NeDO patterns inside `neural-cloth-physics`); never attempt to scrape or bypass authorization for Pro catalog packages, and never install commercial `@animatorkit/editor`.

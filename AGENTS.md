@@ -5,10 +5,10 @@ This repository ships **Motion3D Skills v3.3** (Taxonomy `v2.1.0`): **12 self-co
 ## Connection & Discovery
 
 - **Remote Streamable HTTP MCP (recommended, zero install)**: `https://mcp.motion3d.dev/mcp`
-  - Powered by **`motion3d-mcp@2.3.0` (12 composable tools)**: includes on-demand granular inspection (`list_asset_files`, `read_asset_file`), cross-framework planner (`compose_motion3d_plan`), 10-second verification (`get_verify_checklist`), and Remote `get_motion3d_install_package` (Local Stdio exposes `install_motion3d_asset`).
+  - Powered by **`motion3d-mcp@2.3.2` (12 composable tools)**: includes on-demand granular inspection (`list_asset_files`, `read_asset_file`), cross-framework planner (`compose_motion3d_plan`), 10-second verification (`get_verify_checklist`), and Remote `get_motion3d_install_package` (Local Stdio exposes `install_motion3d_asset`).
   - Anonymous access searches all **`417+` live assets** (`108` 3D web blueprints across `38 websites / 33 sections / 16 components / 21 scenes-shaders` + `309` Visual Video Skills) and retrieves free downloads for **26 free `@motion3d` Shadcn blocks** (`12` free works + `14` free TSL blocks), **8 MIT craft/pipeline skills**, unified **`/studio/`** + **2-step AI Connect (`/studio/?mode=ai`)** + **11 free browser 3D tools** (incl. `/tools/3d-camera-previs/` & `/tools/4k-cinema-recorder/` with default CFR H.264 MP4), **18 ComfyUI Three.js r180+ camera shot scripts**, and `41` free Video Skills.
   - Legacy personal token header: `Authorization: Bearer m3d_...`
-- **Local Stdio MCP (`motion3d-mcp@2.3.0`, auto-extracts ZIPs to disk)**: `npx -y motion3d-mcp`
+- **Local Stdio MCP (`motion3d-mcp@2.3.2`, auto-extracts ZIPs to disk)**: `npx -y motion3d-mcp`
   - **6 CLI subcommands**: `npx motion3d-mcp setup <agent>`, `login`, `activate <m3d_token>`, `status`, `logout`, `verify <dir>`.
 - **Zero-MCP Shadcn CLI (all 26 free `@motion3d` blocks)**: `npx shadcn@latest add https://motion3d.dev/r/<slug>.json`
 - **Live Preview URL Rule (Strict)**: Only the **32 open watermark-free previews** (12 free MIT + 20 flagship Pro) support fullscreen `https://motion3d.dev/preview/<slug>/?clean=1` (use `clean_preview_url` returned by MCP). The remaining 76 Pro works return `HTTP 403` on `/preview/<slug>/` — link exclusively to `https://motion3d.dev/works/<slug>/` and never blindly construct `/preview/<slug>/index.html`.

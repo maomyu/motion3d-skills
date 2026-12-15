@@ -21,7 +21,7 @@
 
 ## Motion3D Skills v3.3
 
-3.3.0 版新增 OAuth 2.1 账号接入、公开预览卡与按版本记录的商业上新。连接 **`motion3d-mcp@2.3.0`** 后，两种传输各提供 **12 个工具**，其中 `get_account_entitlements` 可查询本人权益。仓内的 12 套 MIT 技能覆盖以下制作流程。
+3.3.0 版新增 OAuth 2.1 账号接入、公开预览卡与按版本记录的商业上新。连接 **`motion3d-mcp@2.3.2`** 后，两种传输各提供 **12 个工具**，其中 `get_account_entitlements` 可查询本人权益。仓内的 12 套 MIT 技能覆盖以下制作流程。
 
 | 技术前沿 | 新增 / 升级技能 | 解决的核心工程痛点（均附 100% 离线可运行源码） |
 |---|---|---|
@@ -39,7 +39,11 @@
 # 方式 A：安装全部 12 套离线 MIT 技能（总路由 + 3 套起步模板 + 8 套 WebGPU/3D 工程技能）
 npx skills add maomyu/motion3d-skills
 
-# 方式 B：一行自动配置本地 MCP（motion3d-mcp@2.3.0 · 12 大工具 · 自动合并并生成 .bak 备份）
+# 方式 A2：原生 Claude Code Plugin 插件市场一键安装（在 Claude Code 会话内执行）
+/plugin marketplace add maomyu/motion3d-skills
+/plugin install motion3d-skills@motion3d-skills
+
+# 方式 B：一行自动配置本地 MCP（motion3d-mcp@2.3.2 · 12 大工具 · 自动合并并生成 .bak 备份）
 npx motion3d-mcp setup claude-code   # 支持：claude-code | cursor | codex | windsurf | antigravity | cline
 
 # 方式 C：Claude Code 直连本地 Stdio 或免安装远程 HTTP MCP
@@ -104,7 +108,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ---
 
-## 免费与付费透明清单（全库 `417+` 套实时资产 · `motion3d-mcp@2.3.0` · 12 大工具）
+## 免费与付费透明清单（全库 `417+` 套实时资产 · `motion3d-mcp@2.3.2` · 12 大工具）
 
 | 分类 | 永久免费 MIT（免登录） | 全库总数 | 覆盖范围 | 在线入口 |
 |---|---:|---:|---|---|
@@ -117,7 +121,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ## 仓库内置 12 套离线 MIT 技能清单
 
-1. [`skills/motion3d`](skills/motion3d/SKILL.md) — v3.3 总调度路由（Taxonomy `v2.1.0`）+ 本地索引 + 零 MCP CLI + `motion3d-mcp@2.3.0`（12 大工具）
+1. [`skills/motion3d`](skills/motion3d/SKILL.md) — v3.3 总调度路由（Taxonomy `v2.1.0`）+ 本地索引 + 零 MCP CLI + `motion3d-mcp@2.3.2`（12 大工具）
 2. [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) — WebGL2 & WebGPU/TSL 双栈 60fps 性能铁律（v3.1 · `GPUTierDetector` + 40 项清单）
 3. [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) — 一码三端交付（v3.2）：4K 60fps 预告片 + Take Control 交互首屏 + `--pass` AI 视频运镜母带 + `--flicker-audit` + `animejs@5`
 4. [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) — Three.js r187+ WebGPU & TSL 节点着色器实战库（v3.1 · 14 个区块 + `animejs@5`）
@@ -135,5 +139,5 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 ## 更多链接
 
 - **英文完整文档**：[README.md](README.md)
-- **官方 MCP 仓库**：[maomyu/motion3d-mcp](https://github.com/maomyu/motion3d-mcp)（v2.3.0 · 12 工具）
+- **官方 MCP 仓库**：[maomyu/motion3d-mcp](https://github.com/maomyu/motion3d-mcp)（v2.3.2 · 12 工具）
 - **开源协议**：[MIT License](LICENSE)（`neural-cloth-physics` 附带 Apache-2.0 `THIRD_PARTY_NOTICE.txt`）

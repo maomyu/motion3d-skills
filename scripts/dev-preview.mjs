@@ -77,7 +77,7 @@ if (process.argv.includes("--check")) {
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "skills/motion3d/references/catalog-index.json"), "utf8"));
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.equal(index.schema_version, pkg.version);
-  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.3.0");
+  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.3.2");
   assert.equal(index.mcp_tools_count, 12);
   assert.ok(index.mcp_cli_commands.includes("login"));
   const toolSet = (transport) => new Set(index.mcp_tools[transport]);

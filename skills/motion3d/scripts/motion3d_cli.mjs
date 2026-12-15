@@ -99,7 +99,7 @@ const FREE_MIT = {
 };
 const WORK_OFFERS = new Map(INDEX.pro_works.map((asset) => [asset.slug, asset]));
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.3.0) ---------- */
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.3.2) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",
@@ -796,7 +796,7 @@ async function main() {
   const { pos, flags } = parseFlags(rest);
   if (!cmd || cmd === "-h" || cmd === "--help") {
     console.log(
-      "Motion3D Skills 3.3.0 | Remote and Stdio MCP 2.3.0 each expose 12 tools.\n" +
+      "Motion3D Skills 3.3.0 | Remote and Stdio MCP 2.3.2 each expose 12 tools.\n" +
         "  Account access: npx motion3d-mcp login (or login --device); use get_account_entitlements in MCP.\n" +
         "  This standalone CLI uses anonymous access or a legacy MOTION3D_API_KEY. Pro works: $7.20 / ¥49.90.\n" +
         "  releases [--type work|skill] [--industry ...] [--since UTC] [--limit 20] [--cursor ...]\n" +

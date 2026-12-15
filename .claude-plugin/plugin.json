@@ -1,0 +1,21 @@
+{
+  "name": "motion3d-skills",
+  "version": "3.3.0",
+  "description": "12 self-contained MIT skills for Three.js r187+ WebGPU/TSL 3D websites, AI GLB 40MB-to-1MB compression with .bake radiosity, NeDO/XPBD cloth physics, and deterministic 4K/1080p 60fps HTML-to-MP4 launch videos, paired with motion3d-mcp@2.3.2.",
+  "author": {
+    "name": "Motion3D",
+    "url": "https://motion3d.dev"
+  },
+  "homepage": "https://motion3d.dev",
+  "repository": "https://github.com/maomyu/motion3d-skills",
+  "license": "MIT",
+  "keywords": [
+    "threejs",
+    "webgpu",
+    "tsl",
+    "3d",
+    "video-skills",
+    "mcp"
+  ],
+  "skills": "./skills"
+}

@@ -1,11 +1,11 @@
 {
   "schema_version": "3.3.0",
   "taxonomy_version": "2.1.0",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "source": "https://motion3d.dev/",
   "studio_url": "https://motion3d.dev/studio/",
   "studio_ai_connect_url": "https://motion3d.dev/studio/?mode=ai",
-  "mcp_server": "npx -y motion3d-mcp@2.3.0",
+  "mcp_server": "npx -y motion3d-mcp@2.3.2",
   "remote_mcp_url": "https://mcp.motion3d.dev/mcp",
   "mcp_tools_count": 12,
   "mcp_cli_commands": [

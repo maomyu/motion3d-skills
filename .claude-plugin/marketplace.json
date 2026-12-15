@@ -1,0 +1,37 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "motion3d-skills",
+  "owner": {
+    "name": "Motion3D",
+    "url": "https://motion3d.dev"
+  },
+  "version": "3.3.0",
+  "metadata": {
+    "description": "Official Motion3D MIT Skills Marketplace — 12 offline 3D WebGPU/TSL, AI GLB optimization, neural cloth physics, and deterministic 4K/1080p MP4 Video Skills for Claude Code.",
+    "version": "3.3.0"
+  },
+  "plugins": [
+    {
+      "name": "motion3d-skills",
+      "source": "./",
+      "description": "12 self-contained MIT skills for Three.js r187+ WebGPU/TSL 3D websites, AI GLB 40MB-to-1MB compression with .bake radiosity, NeDO/XPBD cloth physics, and deterministic 4K/1080p 60fps HTML-to-MP4 launch videos, paired with motion3d-mcp@2.3.2.",
+      "version": "3.3.0",
+      "author": {
+        "name": "Motion3D",
+        "url": "https://motion3d.dev"
+      },
+      "homepage": "https://motion3d.dev",
+      "repository": "https://github.com/maomyu/motion3d-skills",
+      "license": "MIT",
+      "category": "3d-web",
+      "tags": [
+        "threejs",
+        "webgpu",
+        "tsl",
+        "3d",
+        "video-skills",
+        "mcp"
+      ]
+    }
+  ]
+}

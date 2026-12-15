@@ -23,7 +23,7 @@ Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · 
 
 ## Motion3D Skills v3.3
 
-Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview cards and versioned catalog releases. Connect to **`motion3d-mcp@2.3.0`** for **12 tools** per transport, including `get_account_entitlements`. The 12 bundled MIT skills cover these production workflows.
+Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview cards and versioned catalog releases. Connect to **`motion3d-mcp@2.3.2`** for **12 tools** per transport, including `get_account_entitlements`. The 12 bundled MIT skills cover these production workflows.
 
 | Frontier | New / Upgraded MIT Skill | What It Unlocks (100% Offline Starters Included) |
 |---|---|---|
@@ -60,7 +60,11 @@ Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview 
 # Option 1 — Install all 12 self-contained MIT skills (router + 3 starters + 8 WebGPU/3D craft skills)
 npx skills add maomyu/motion3d-skills
 
-# Option 2 — 1-line MCP setup (motion3d-mcp@2.3.0 · 12 tools · auto-merges with .bak backup)
+# Option 1B — Native Claude Code Plugin Marketplace (zero-config 12 MIT skills inside Claude Code)
+/plugin marketplace add maomyu/motion3d-skills
+/plugin install motion3d-skills@motion3d-skills
+
+# Option 2 — 1-line MCP setup (motion3d-mcp@2.3.2 · 12 tools · auto-merges with .bak backup)
 npx motion3d-mcp setup claude-code   # or: cursor | codex | windsurf | antigravity | cline
 
 # Option 3 — Direct Claude Code Stdio or Zero-Install Remote HTTP MCP
@@ -139,7 +143,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ---
 
-## What's Free (MIT) vs Full Live Catalog (`417+` Assets via `motion3d-mcp@2.3.0` · 12 Tools)
+## What's Free (MIT) vs Full Live Catalog (`417+` Assets via `motion3d-mcp@2.3.2` · 12 Tools)
 
 | Pillar | Free (MIT · Zero Key) | Full Live Catalog | What It Covers | Live Hub |
 |---|---:|---:|---|---|
@@ -156,7 +160,7 @@ Every skill directory is **100% self-contained** with its own MIT `LICENSE`, `SK
 
 | Skill Directory | Role | Format / Stack | Offline Ready? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.3** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 8 MIT craft skills, 26 Shadcn blocks, `/studio/?mode=ai`, 11 tools, 32 open previews (`?clean=1`), 18 ComfyUI scripts & `417+` live assets via `motion3d-mcp@2.3.0` (12 tools) | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.3** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 8 MIT craft skills, 26 Shadcn blocks, `/studio/?mode=ai`, 11 tools, 32 open previews (`?clean=1`), 18 ComfyUI scripts & `417+` live assets via `motion3d-mcp@2.3.2` (12 tools) | Yes |
 | [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) | **Craft #1 (v3.1 · 40-Point)** — WebGL2 & WebGPU/TSL dual-stack + `GPUTierDetector` | `GPUTierDetector` 4-tier scaling, DPR `<=2`, hard pause, `<=220KB gz` budget (vs `464.8KB gz` un-treeshaken `three.webgpu.js + three.tsl.js`), `await renderer.init()` + `compileAsync()`, Compute fallback | Yes |
 | [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) | **Pipeline #2 (v3.2 Tri-Delivery)** — Interactive Hero + 4K MP4 + AI-Video Passes | `dual-cinema-starter.html` (`max_diff === 0` + Take Control + `--pass beauty\|clay\|depth\|normal`) + `render-4k-mp4.mjs` (`--flicker-audit`) + optional pure-MIT `animejs@^5.0.1` | Yes |
 | [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) | **Craft #3 (v3.1)** — Three.js r187+ `WebGPURenderer` & `three/tsl` shader library | 14 free MIT `@motion3d/tsl-*` blocks (Zone A/B, XeGTAO, 8-Pass Bloom, Softbox Shadow, Newton SSR, TAAU, Motion Blur, Strand Physics, Reaction-Diffusion) + `animejs@^5.0.1` + `tsl-starter-scene.mjs` | Yes |
