@@ -1,10 +1,10 @@
 ---
 name: web-taste-100-audit
-description: Audit any landing page, web app, or 3D interface against a quantified 100-point Anti-AI-Slop and Mobile Overflow rubric (10 dimensions x 10 verifiable items), catching generic purple-blue gradient cards, low-contrast gray-on-gray text, mobile sub-card/table truncation, decorative badge clutter, and missing interactive feedback, then emitting prioritized P0/P1/P2 line-level fixes. Use before shipping or polishing frontends; not for backend security pentests.
+description: "Audit any landing page, web app, or 3D interface against a quantified 100-point Anti-AI-Slop and Mobile Overflow rubric (10 dimensions x 10 verifiable items), including mandatory 390x844 touch-target >= 30px / zero-overlap checks and 180-degree rear-elevation 3D verification, emitting prioritized P0/P1/P2 line-level fixes. Use before shipping or polishing frontends; not for backend security pentests."
 license: MIT
 metadata:
   author: Motion3D
-  version: "2.0.0"
+  version: "2.1.0"
   pillar: assets-tools
   category: agent-skills-other
   difficulty: beginner
@@ -19,94 +19,62 @@ metadata:
     - ux-review
 ---
 
-# Web Taste 100 Audit — Quantified Anti-AI-Slop & Mobile Overflow Rubric
+# Web Taste 100 Audit
 
-> **Free MIT Frontend Design & QA Audit Skill (`Assets & Tools` / `agent-skills-other` · MIT)**
-> Replaces subjective *"make it look cleaner"* feedback with an objective **100-point (10 × 10) engineering rubric**. Catches generic AI-generated template clichés, low-contrast text, mobile `390×844` horizontal overflow and sub-card/table clipping, dead buttons, and visual clutter — outputting deterministic **P0 / P1 / P2 line-level patch directives**.
-> *中文触发提示：100 分制量化「去 AI 模板味（Anti-AI-Slop）」与移动端截断审计清单（10 大维度 × 10 条可核验检查项），输出按 P0/P1/P2 排序的逐行修改指令。*
+> **Outcome:** Replace vague *"make it cleaner"* feedback with an objective **100-point (`10 × 10`) engineering audit** that catches AI-template clichés, contrast failures, `390×844` mobile overflow/touch-target collisions, and hollow 3D facades—outputting deterministic **P0 / P1 / P2 line-level patch directives**.
+> **Out of Scope:** Backend security pentests, SEO keyword planning, or subjective art-direction debates without measurable failures.
 
 ---
 
-## 1. Grading Bands & Hard Ship Gates
+## 1. Grading Bands & Automatic P0 Ship Blockers
 
-Score every single one of the 100 binary (`1` = Pass, `0` = Fail) criteria in [`references/100-point-audit-rubric.md`](references/100-point-audit-rubric.md):
+Score all 100 binary (`1` Pass / `0` Fail) items in [`references/100-point-audit-rubric.md`](references/100-point-audit-rubric.md):
 
-| Score Band | Verdict | Action Required |
+| Score Band | Verdict | Required Action |
 |---|---|---|
-| `92 – 100` | **Flagship Ready** | Ship cleanly; address any optional P2 polish |
-| `80 – 91` | **Solid — Polish Needed** | Resolve all P0 + P1 items before public launch |
-| `65 – 79` | **Template Smell Detected** | Fix structural hierarchy, contrast, and mobile clipping first |
-| `< 65` | **Fail (AI-Slop / Broken Layout)** | Block release; execute full P0/P1 refactor pass |
+| `92 – 100` | **Flagship Ready** | Ship cleanly; address optional P2 polish |
+| `80 – 91` | **Solid — Polish Needed** | Resolve all P0 + P1 items before launch |
+| `65 – 79` | **Template Smell Detected** | Fix hierarchy, contrast, and mobile clipping first |
+| `< 65` | **Fail (AI-Slop / Broken)** | Block release; run full P0/P1 refactor |
 
-### Automatic P0 Release Blockers (Regardless of Total Score)
-Any failure on these items MUST be flagged **P0** and blocks ship approval:
-1. Horizontal page scroll or clipped sub-cards/tables at `390×844` mobile (`scrollWidth > innerWidth`).
-2. Body text or CTA label below `4.5:1` WCAG 2.1 contrast (especially gray-on-gray muted text).
-3. Dead or no-op primary CTA, broken nav link, or JS console error during real click/scroll interaction.
-4. Hero lacks a clear above-the-fold visual focal anchor or pushes the primary headline/CTA below `y = 844px` on mobile / `y = 900px` on desktop.
-
----
-
-## 2. Five-Step Audit Execution Protocol
-
-1. **Inspect Both Viewports First:** Evaluate the page (live via Playwright/browser or full HTML/CSS source) at **`1440×900` (desktop)** AND **`390×844` (mobile)**. Run the automated DOM overflow & contrast detector in [`references/100-point-audit-rubric.md`](references/100-point-audit-rubric.md) Section 3 whenever a live DOM is available.
-2. **Score All 10 Dimensions Explicitly (10 × 10 = 100):**
-   - **D1.** Visual Restraint & Anti-AI-Slop Signals (`0–10`)
-   - **D2.** Color Hierarchy & WCAG Contrast (`0–10`)
-   - **D3.** Typography Scale, Tracking & Line Measure (`0–10`)
-   - **D4.** Above-the-Fold Focal Anchor & Ratio (`0–10`)
-   - **D5.** Layout Rhythm, Alignment & Whitespace (`0–10`)
-   - **D6.** Mobile `390px` Overflow, Sub-Cards & Tables (`0–10`)
-   - **D7.** Interactive States & Real Feedback (`0–10`)
-   - **D8.** Motion Discipline & 60fps Frame Pacing (`0–10`)
-   - **D9.** Media, Icon & Surface Craft (`0–10`)
-   - **D10.** Copy Clarity & Signal-to-Noise Ratio (`0–10`)
-3. **Never Hand-Wave:** Every deducted point MUST cite the exact file, line number (or DOM selector), measured metric (e.g., `contrast 2.8:1`, `scrollWidth 438px > 390px`, `4 decorative pills in hero`), and the failing criterion ID (`D1.2`, `D6.4`, etc.).
-4. **Emit P0 / P1 / P2 Line-Level Fix Instructions:** Sort fixes strictly by severity (`P0` broken layout / contrast / dead CTA -> `P1` AI-slop visuals / hierarchy / mobile tightness -> `P2` micro-polish) using the exact patch output format in Section 3 below.
-5. **Re-Score After Patching:** When asked to fix, apply the P0 + P1 edits directly, re-run the `1440×900` and `390×844` checks, and print the `Before -> After` scorecard delta.
+### Automatic P0 Blockers (Block Ship Regardless of Total Score)
+1. **Mobile `390×844` Overflow or Touch Collision:** Horizontal scroll (`scrollWidth > innerWidth`), clipped sub-cards/tables, overlapping controls, or interactive touch targets `< 30px` (primary CTAs/nav targets must meet `>= 40px`).
+2. **Contrast Failure:** Body copy or CTA labels below `4.5:1` WCAG 2.1 contrast (especially gray-on-gray muted text).
+3. **Broken Function or Above-the-Fold Collapse:** Dead CTA/nav link, JS console error during real interaction, or primary headline/CTA pushed below `y = 900px` desktop / `y = 844px` mobile.
+4. **3D Scene 180° Rear-Elevation Failure:** On any 3D web scene, capturing an unseen 180° rear angle exposes missing back walls, single-sided cardboard facades, floating plinths, or broken contact shadows.
 
 ---
 
-## 3. Mandatory Report & Line-Level Fix Output Format
+## 2. Execution Protocol
 
-Always format audit reports identically so engineers and downstream agents can patch mechanically:
+1. **Test Both Viewports (+ Rear 3D Angle):** Inspect live DOM or source at **`1440×900`**, **`390×844`**, and (for 3D scenes) a **180° rear camera elevation**. Run the automated DOM overflow & clipping detector from [`references/100-point-audit-rubric.md`](references/100-point-audit-rubric.md) whenever a live page is reachable.
+2. **Score All 10 Dimensions (`D1`–`D10`):**
+   - `D1` Anti-AI-Slop Restraint · `D2` Color & WCAG Contrast · `D3` Typography & Measure · `D4` Above-the-Fold Anchor · `D5` Layout Rhythm & Alignment
+   - `D6` Mobile `390px` Overflow, Touch Targets (`>= 30px`, zero overlap) & Tables · `D7` Real Interactive Feedback · `D8` 60fps Motion Discipline · `D9` Media, Surface Craft & 3D 180° Rear Integrity · `D10` Copy Signal-to-Noise
+3. **Cite Concrete Proof Only:** Every deducted point MUST cite exact file + line (or DOM selector), measured value (`contrast 2.8:1`, `scrollWidth 438px > 390px`, `touch height 22px < 30px`), and criterion ID (`D1.2`, `D6.5`, `D9.5`).
+4. **Patch & Re-Score:** Emit prioritized `P0 / P1 / P2` line-level fixes; when applying edits, re-verify `1440×900` and `390×844` and print the `Before → After` score delta.
 
-```markdown
-## Web Taste 100 Audit — <Page / Component Name>
+---
 
-**Total Score:** `74 / 100` (Verdict: Template Smell Detected)
-**Viewports Tested:** `1440×900` Desktop | `390×844` Mobile
+## 3. Fast Live-DOM Verification Command & Output Contract
 
-| Dimension | Score | Failing IDs |
-|---|---|---|
-| D1. Anti-AI-Slop Restraint | 6/10 | D1.1, D1.3, D1.5, D1.8 |
-| D2. Color & Contrast | 7/10 | D2.2, D2.4, D2.7 |
-| ... | ... | ... |
-| D10. Copy & Signal Ratio | 8/10 | D10.3, D10.9 |
+Run the zero-dependency overflow/clipping/touch-target audit snippet inside Playwright or Chrome DevTools at `1440×900` and `390×844`:
 
-### P0 — Release Blockers (Fix Immediately)
-1. **[D6.2] Mobile pricing table overflows viewport (`462px > 390px`)**
-   - **Location:** `src/styles.css:218` (`.pricing-table`)
-   - **Observed:** Fixed `min-width: 440px` without scroll wrapper forces horizontal page scroll at `390px`.
-   - **Exact Fix:** Wrap `<table>` in `.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }` or stack rows into `<dl>` cards below `640px`.
-
-2. **[D2.2] Muted helper copy fails WCAG AA (`2.9:1 < 4.5:1`)**
-   - **Location:** `src/styles.css:44` (`--ink-muted: #525866` on `#14161D`)
-   - **Exact Fix:** Raise `--ink-muted` to `#8C96AA` (`5.9:1` on `#14161D`).
-
-### P1 — High-Impact Craft & Anti-Slop Fixes
-3. **[D1.1] Generic cyan-to-purple gradient card border & heading fill**
-   - **Location:** `src/components/FeatureGrid.tsx:52`
-   - **Exact Fix:** Replace `bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400` with flat `--bg-surface` (`#0F1117`) and `1px solid rgba(255,255,255,0.10)`.
-
-### P2 — Micro-Polish
-4. **[D3.7] KPI metrics jitter during count-up**
-   - **Location:** `src/styles.css:309` (`.metric-value`)
-   - **Exact Fix:** Add `font-variant-numeric: tabular-nums;`.
+```bash
+# Quick check via Playwright/Chromium against any local dev server
+# Load references/100-point-audit-rubric.md snippet to capture scrollWidth, clipped text, and touch-target bounds
 ```
 
+### Mandatory Audit Deliverable Structure
+Every emitted audit MUST include:
+1. **Scorecard Table:** All 10 dimensions (`D1`–`D10`) with integer scores (`0–10`), failing criterion IDs, and viewports tested (`1440×900`, `390×844`, plus `180° Rear Audit` for 3D scenes).
+2. **Prioritized Line-Level Patch List (`P0 → P1 → P2`):** Each item specifies criterion ID, exact file:line or CSS selector, measured value, and exact drop-in fix.
+3. **Post-Patch Re-Score:** When applying fixes directly, re-verify both viewports and report the exact `Before → After` score delta.
+
 ---
 
-## 4. Reference File
+## 4. Deep Reference (Load On Demand)
 
-- [`references/100-point-audit-rubric.md`](references/100-point-audit-rubric.md) — Complete 100 verifiable criteria (`D1.1` through `D10.10`) plus ready-to-run Playwright DOM/mobile audit script.
+| Reference File | Contents |
+|---|---|
+| [`references/100-point-audit-rubric.md`](references/100-point-audit-rubric.md) | Complete 100 binary criteria (`D1.1`–`D10.10`), automated Playwright overflow/clipping JS snippet, and canonical P0/P1/P2 report template |

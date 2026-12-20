@@ -1,0 +1,223 @@
+{
+  "id": "koen-pavilion",
+  "title": "KŌEN PAVILION",
+  "duration": 18.0,
+  "fps": 60,
+  "canvasSelector": "#scene-canvas",
+  "planCanvasSelector": "#plan-canvas",
+  "rearAuditView": "rear-audit",
+  "rearAuditTime": 15.2,
+  "takeControlStartSec": 13.7,
+  "burstAFrame": 618,
+  "burstBFrame": 830,
+  "plannedHardCutsSec": [2.5, 16.0, 16.85],
+  "hudFade": {
+    "startSec": 13.4,
+    "endSec": 13.72,
+    "topShiftPx": 70,
+    "baseTopPx": 28,
+    "selectors": [
+      { "selector": ".top-bar", "slideY": -10 },
+      { "selector": ".bottom-bar", "respectHiddenClass": "is-hidden" },
+      { "selector": ".walk-strip", "respectVisibleClass": "is-visible" }
+    ]
+  },
+  "timeWarp": [
+    { "videoStart": 12.6, "videoEnd": 13.4, "sceneStart": 12.6, "sceneEnd": 16.4 },
+    { "videoStart": 13.4, "videoEnd": 13.7, "sceneStart": 16.4, "sceneEnd": 16.85 }
+  ],
+  "planMicroPush": [
+    { "start": 2.5, "end": 3.35, "scaleFrom": 1.0, "scaleTo": 1.036 },
+    { "start": 16.0, "end": 16.84, "scaleFrom": 1.0, "scaleTo": 1.028 }
+  ],
+  "audioCues": {
+    "draftingSnapSec": 2.5,
+    "sweeps": [
+      { "start": 4.48, "duration": 1.05, "pitch": 987.77 },
+      { "start": 7.18, "duration": 1.05, "pitch": 1108.73 },
+      { "start": 8.48, "duration": 1.05, "pitch": 1174.66 },
+      { "start": 9.88, "duration": 1.2, "pitch": 1318.51 }
+    ],
+    "duskChimeSec": 11.45,
+    "clicks": [
+      { "time": 13.7, "pitch": 1950.0, "amp": 0.1 },
+      { "time": 14.85, "pitch": 2280.0, "amp": 0.13 },
+      { "time": 16.0, "pitch": 2480.0, "amp": 0.13 },
+      { "time": 16.85, "pitch": 2180.0, "amp": 0.13 }
+    ]
+  },
+  "chapters": [
+    {
+      "start": 0.0,
+      "end": 2.48,
+      "index": "01 · ARCHITECTURAL HOOK",
+      "sub": "KŌEN PAVILION · KYOTO · 130 M²"
+    },
+    {
+      "start": 2.5,
+      "end": 3.28,
+      "index": "02 · 2D ARCHITECTURAL PLAN",
+      "sub": "14.40 M × 9.60 M · NORTH-UP SCALE"
+    },
+    {
+      "start": 3.28,
+      "end": 4.72,
+      "index": "02 · 3D HIDDEN-LINE WIREFRAME",
+      "sub": "TIMBER FRAME · MEZZANINE STRUCTURE"
+    },
+    {
+      "start": 4.72,
+      "end": 7.0,
+      "index": "02 · ANTI-BLEED CLEAN CLAY",
+      "sub": "STUDIO MATTE · ROOF CUTAWAY"
+    },
+    {
+      "start": 7.0,
+      "end": 8.48,
+      "index": "03 · LINEAR DEPTH PASS",
+      "sub": "CAMERA-SPACE SPATIAL GRADIENT"
+    },
+    {
+      "start": 8.48,
+      "end": 9.88,
+      "index": "03 · VIEW-SPACE NORMAL PASS",
+      "sub": "SURFACE ORIENTATION · FOLIAGE NORMALS"
+    },
+    {
+      "start": 9.88,
+      "end": 11.4,
+      "index": "03 · MICRO-OPTICS & CONTACT AO",
+      "sub": "HONED TRAVERTINE · HINOKI CYPRESS"
+    },
+    {
+      "start": 11.4,
+      "end": 13.4,
+      "index": "03 · DAYLIGHT → 19:00 WARM DUSK",
+      "sub": "2700K WASHI LANTERNS · ATRIUM ENTRY"
+    },
+    {
+      "start": 13.4,
+      "end": 14.85,
+      "index": "04 · REAL-TIME 60FPS · TAKE CONTROL",
+      "sub": "LIVE INTERIOR PAN · TRAVERTINE GALLERY"
+    },
+    {
+      "start": 14.85,
+      "end": 16.0,
+      "index": "04 · TAKE CONTROL · 3D CUTAWAY",
+      "sub": "LIVE SECTION ORBIT · DOUBLE-HEIGHT ATRIUM"
+    },
+    {
+      "start": 16.0,
+      "end": 16.85,
+      "index": "04 · TAKE CONTROL · 2D FLOOR PLAN",
+      "sub": "CLICK COURTYARD TO FLY TO EXTERIOR"
+    },
+    {
+      "start": 16.85,
+      "end": 18.05,
+      "index": "KŌEN PAVILION · 191 KB · 60 FPS REAL-TIME WEBGL",
+      "sub": "MOTION3D.DEV",
+      "isEndplate": true
+    }
+  ],
+  "act4Actions": [
+    {
+      "type": "cursorEnter",
+      "start": 13.4,
+      "end": 13.7,
+      "fromNorm": [0.32, 0.62],
+      "toNorm": [0.40, 0.52]
+    },
+    {
+      "type": "drag",
+      "start": 13.7,
+      "end": 14.62,
+      "targetSelector": "#scene-canvas",
+      "fromNorm": [0.40, 0.52],
+      "toNorm": [0.502, 0.505],
+      "ripple": true,
+      "rippleTone": "light"
+    },
+    {
+      "type": "click",
+      "moveStart": 14.62,
+      "clickAt": 14.85,
+      "selector": ".view-btn[data-view=\"3d\"]",
+      "fallbackNorm": [0.46, 0.025],
+      "rippleTone": "dark"
+    },
+    {
+      "type": "drag",
+      "moveStart": 14.85,
+      "start": 15.12,
+      "end": 15.78,
+      "targetSelector": "#scene-canvas",
+      "fromNorm": [0.46, 0.54],
+      "toNorm": [0.535, 0.515],
+      "ripple": false
+    },
+    {
+      "type": "click",
+      "moveStart": 15.78,
+      "clickAt": 16.0,
+      "selector": ".view-btn[data-view=\"plan\"]",
+      "fallbackNorm": [0.42, 0.025],
+      "rippleTone": "dark"
+    },
+    {
+      "type": "hover",
+      "start": 16.0,
+      "end": 16.85,
+      "targetSelector": "#plan-canvas",
+      "waypointsNorm": [
+        [0.42, 0.025],
+        [0.48, 0.44],
+        [0.54, 0.76]
+      ]
+    },
+    {
+      "type": "clickPoint",
+      "clickAt": 16.85,
+      "targetSelector": "#plan-canvas",
+      "pointNorm": [0.54, 0.76],
+      "fallbackSelector": ".view-btn[data-view=\"exterior\"]",
+      "setTimeOfDay": 18.12,
+      "rippleTone": "dark"
+    },
+    {
+      "type": "cursorExit",
+      "start": 16.95,
+      "end": 17.32,
+      "toNorm": [0.64, 0.84]
+    },
+    {
+      "type": "drag",
+      "start": 17.34,
+      "end": 17.98,
+      "targetSelector": "#scene-canvas",
+      "fromNorm": [0.50, 0.55],
+      "toNorm": [0.486, 0.546],
+      "hideCursor": true,
+      "ripple": false
+    }
+  ],
+  "contactSheetStamps": [
+    [0.0, "ACT 1 · HOOK"],
+    [1.25, "ACT 1 · PUSH-IN"],
+    [2.75, "ACT 2 · 2D PLAN"],
+    [3.85, "ACT 2 · WIREFRAME"],
+    [5.05, "ACT 2 · WIRE->CLAY"],
+    [6.2, "ACT 2 · CLEAN CLAY"],
+    [7.75, "ACT 3 · CLAY->DEPTH"],
+    [9.05, "ACT 3 · DEPTH->NORMAL"],
+    [10.55, "ACT 3 · NORMAL->BEAUTY"],
+    [12.58, "ACT 3 · 19:00 DUSK"],
+    [13.2, "ACT 3 · ATRIUM ENTRY"],
+    [14.25, "ACT 4 · LIVE PAN"],
+    [15.45, "ACT 4 · CLICK 3D"],
+    [16.45, "ACT 4 · CLICK PLAN"],
+    [17.15, "ACT 4 · COURTYARD->EXT"],
+    [17.9, "ACT 4 · END FRAME"]
+  ]
+}

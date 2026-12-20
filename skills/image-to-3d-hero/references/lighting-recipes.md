@@ -48,3 +48,26 @@ Drop any of the 4 uniform sets below into `HERO_CONFIG.lighting` inside [`depth-
 | Blocky square glints in specular highlight | JPEG/lossy compression blocks inside depth map corrupt Sobel derivatives | Export depth map as lossless PNG or `cwebp -lossless` |
 | Subject shifts *opposite* to expected perspective | Inverted depth map (dark = near, white = far) | Invert depth map (`1.0 - d`) or negate `depthStrength` |
 | Black border edges exposed during large tilt | Displaced UVs sample outside `[0, 1]` | Shader zooms UV cleanly by `1.0 - abs(uDepthStrength) * 1.4` and clamps `CLAMP_TO_EDGE` |
+
+---
+
+## 4. Shader & CSS 3D Tilt Math Reference
+
+Core equations implemented across [`depth-parallax-hero-template.html`](depth-parallax-hero-template.html):
+
+1. **Sobel Tangent-Space Normal Reconstruction (`uNormalScale` = `s`):**
+   ```glsl
+   vec3 N = normalize(vec3(dx * s, dy * s, 1.0));
+   ```
+2. **Cursor-Tracked Virtual Key Lamp Position:**
+   ```glsl
+   vec3 lightPos = vec3(uMouse.x * 0.9, uMouse.y * 0.9, 0.72);
+   ```
+3. **Blinn-Phong Half-Vector Specular Term:**
+   ```glsl
+   float spec = pow(max(dot(N, H), 0.0), uShininess);
+   ```
+4. **GPU-Composited CSS 3D Stage Tilt (clamped `<= 6°`, damped via `1 - Math.exp(-8 * dt)`):**
+   ```css
+   transform: perspective(1200px) rotateX(...) rotateY(...);
+   ```

@@ -71,3 +71,39 @@ This shot-grammar library defines **7 verb-driven architectural shots** built on
 | **14s Fast Cut** | `PROMPT-PILL(1.8s)` → `WORKBENCH-MORPH(3.2s)` → `GALLERY-THESIS(2.2s)` → `PROOF-BARS(1.6s)` → `PROOF-METRIC(1.8s)` → `CLI-LOCKUP(3.4s)` | Release-note X / social clips |
 | **20s Standard *(Default)*** | `PROMPT-PILL(2.25s)` → `WORKBENCH-MORPH(4.15s)` → `GALLERY-THESIS(2.75s)` → `CONSOLE-TRACE(2.6s)` → `PROOF-BARS(1.75s)` → `PROOF-PROGRESS(1.7s)` → `PROOF-METRIC(2.0s)` → `CLI-LOCKUP(2.8s)` | Complete narrative arc (default starter) |
 | **28s Deep Cut** | Extend `WORKBENCH-MORPH` with a 2-file tab switch and append a 4th proof card | Homepage hero & conference keynote |
+
+---
+
+## Visual Design System & Color Presets
+
+| Preset | Studio Canvas | Terminal Surface | Proof Card | Primary Accent |
+|---|---|---|---|---|
+| `terracotta-chalk` *(default)* | `#F2F1EB` | `#181B17` | `#FCFCF9` | `#D45D3A` (Terracotta) |
+| `cobalt-vellum` | `#EFF2F7` | `#111621` | `#FFFFFF` | `#2C68F6` (Cobalt) |
+| `amber-graphite` | `#F4F0E8` | `#1C1A17` | `#FFFDF9` | `#D9841A` (Warm Amber) |
+
+- **Typography:** System display sans (`'SF Pro Display', 'Inter', 'Helvetica Neue', system-ui, sans-serif`) + monospace (`'SF Mono', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace`) with `tabular-nums` on all counters and line numbers.
+- **Architectural Depth:** `48px` drafting dots (`3.5%` opacity) + soft radial vignetting + dual ambient shadows with a `1px` inner highlight rim.
+
+---
+
+## Optional Audio & SFX Cue Sheet (`112–120 BPM`)
+
+| Cue Time | Event | Sonic Texture |
+|---|---|---|
+| `0.00s – 1.70s` | Opening prompt typing | Crisp muted tactile mechanical keystrokes |
+| `2.25s – 2.85s` | Workbench morph unfold | Tight low-end mechanical air-whoosh |
+| `3.00s – 5.80s` | Diff line scan | Subtle precision pulse ticks aligned to active rows |
+| `6.40s` | Gallery thesis hard cut | Half-beat music drop + dry wood rim click |
+| `9.15s` | Mid console enter | Soft matte card thud |
+| `11.75s / 13.50s / 15.20s` | 3 proof cards | Ascending three-note plucked triad |
+| `17.20s / 18.35s` | CLI lockup + check seal | Matching keystrokes resolving into a clean harmonic chime |
+
+---
+
+## `diffLines[]` JSON Schema & Extended CLI Flags
+
+- **`diffLines[]` entry schema (inside `--config brand.json`):** Each array item uses `{ "oldLn": number|null, "newLn": number|null, "type": "ctx"|"del"|"add", "code": string }` (keep `<= 64` characters per line and 10–12 lines per focused hunk).
+- **Extended Renderer CLI Flags (`render_video.mjs` & `render_video.py`):**
+  - `--stills-dir <dir> [--still-times 0,4.5,18.0]`: Export exact deterministic still PNG keyframes without requiring FFmpeg.
+  - `--pass <beauty|clay|depth|normal>`: Override optical render pass (default `beauty`) when driving scenes implementing `window.__KINO_RENDER__.setPass()`.

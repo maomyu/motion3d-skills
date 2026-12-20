@@ -103,7 +103,7 @@ node scripts/render_video.mjs --check-env
 node scripts/render_video.mjs composition.html --qa-sheet out/qa_sheet.png
 # or: python3 scripts/render_video.py composition.html --qa-sheet out/qa_sheet.png
 
-# 2. Full 1080p MP4 render with optional brand config override
+# 2. Full Ultra HD MP4 render with optional brand config override
 node scripts/render_video.mjs composition.html --config brand.json --out out/launch.mp4
 # or: python3 scripts/render_video.py composition.html --config brand.json --out out/launch.mp4
 
@@ -135,7 +135,7 @@ Run `--flicker-audit <heatmap.png>` with **`scripts/render_video.mjs`** (or `ski
 
 Motion3D Video Skills and `threejs-dual-cinema` (v3.2+) extend `window.__KINO_RENDER__` so **one deterministic Three.js / WebGL2 codebase** delivers three production outputs without drift:
 1. **Interactive 60fps 3D Web Hero** (with optional Take Control orbit unlock)
-2. **4K / 1080p Deterministic Final Trailer** (`--pass beauty`, default)
+2. **Ultra HD / 4K Deterministic Final Trailer** (`--pass beauty`, default)
 3. **Zero-Drop AI-Video 3D Camera Control Master** (`--pass clay | depth | normal`) ready for **Seedance 2.5/2.0**, **ComfyUI ControlNet / Three.js Nodes**, **Kling**, and **Runway**.
 
 ### Pass Contract Globals & Methods

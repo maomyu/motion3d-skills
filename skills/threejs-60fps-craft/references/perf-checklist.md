@@ -1,4 +1,4 @@
-# 40-Point Three.js, WebGL2 & WebGPU/TSL Production Performance Checklist (v3.1)
+# 46-Point Three.js, WebGL2 & WebGPU/TSL Production Performance Checklist (v3.2)
 
 Use this checklist before shipping any interactive 3D webpage, hero section, or browser tool.
 
@@ -17,7 +17,7 @@ Use this checklist before shipping any interactive 3D webpage, hero section, or 
 
 ---
 
-## 2. Full 40-Item Audit Matrix
+## 2. Full 46-Item Audit Matrix
 
 ### A. Loading & Asset Pipeline (7 Items)
 - **A1. High-Precision Texture & Cover Encoding:** Encode photographic/alpha master PNGs with lossless alpha and sharp chroma, never downscaling resolution:
@@ -76,6 +76,14 @@ Use this checklist before shipping any interactive 3D webpage, hero section, or 
 - **G4. `builtinAOContext` for Ambient Occlusion:** Feed `XeGTAO` into `scenePass.contextNode = builtinAOContext(occlusion.getMaterialAONode())` so AO ONLY darkens ambient/indirect illumination and NEVER turns direct specular highlights muddy grey.
 - **G5. Mobile `0.5×` TAAU Scaling:** On `mobile` tier, render the main scene pass at `resolutionScale = 0.5` and reconstruct via `TAAUNode` + lightweight 8-Pass `BloomNode` instead of dropping to blurry native 0.5× bilinear stretch.
 - **G6. MIT Attribution Hygiene:** Keep original MIT copyright headers and `THIRD_PARTY_NOTICE.txt` intact for any vendored `three-advanced-techniques`, `three-mesh-bvh`, or `webm-muxer` modules.
+
+### H. Lightweight Anti-CG Optical & Visual Verification Gates (6 Items — v3.2)
+- **H1. Grounded Contact AO (`toneMapped: false`):** Every subject rests solidly on a physical plinth/floor with soft contact AO. Any `THREE.MultiplyBlending` contact-shadow mesh MUST explicitly set `toneMapped: false` so `ACESFilmic` never lifts contact seams into gray smudges.
+- **H2. `< 4 KB` Procedural Micro-Imperfection Maps:** Synthesize lightweight procedural normal + roughness maps (wood grain, paper fiber, brushed metal, stone pores, fabric weave) to eliminate flat CG plastic reflections without shipping multi-megabyte textures.
+- **H3. 3-Layer Spatial Depth & Custom Shader Color Parity:** Compose foreground, midground subject, and atmospheric background depth under `ACESFilmicToneMapping` + `SRGBColorSpace`; append `#include <tonemapping_fragment>` and `#include <colorspace_fragment>` to every custom `ShaderMaterial`.
+- **H4. Zero Runtime `.castShadow` Flipping:** Keep ONE directional key light as the sole shadow caster and never toggle `.castShadow` dynamically during view switches (avoids WebGL shader recompile stalls). Use `shadowMap.autoUpdate = false` + a dirty flag for static/keyframe stages.
+- **H5. Mandatory 180° Rear Elevation Audit:** Capture an unseen 180° rear angle to confirm complete 360° solid geometry with zero missing back walls or single-sided cardboard facades.
+- **H6. Mandatory `390×844` Mobile Visual Gate:** Verify `0px` horizontal scroll overflow, `>= 30px` non-overlapping touch controls, and crisp framing on a real `390×844` mobile capture.
 
 ---
 

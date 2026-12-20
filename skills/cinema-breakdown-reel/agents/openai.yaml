@@ -1,0 +1,4 @@
+interface:
+  display_name: "cinema-breakdown-reel（电影级 3D 拆解实录短片）"
+  short_description: "Direct and render 18s 16:9 Ultra HD 60fps architectural & 3D cinema breakdown reels with real-time Take Control handoff."
+  default_prompt: "Use $cinema-breakdown-reel to render a deterministic 18-second 16:9 Ultra HD 60fps cinema breakdown reel from a Dual Cinema 3D scene, progressing from final hero hook through 2D plan, wireframe, clean clay, depth/normal sweeps, warm dusk illumination, and live 60fps Take Control interaction, then verify all 5 QA gates."

@@ -1,4 +1,4 @@
 interface:
-  display_name: "threejs-dual-cinema（一码三端电影引擎 v3.2：3D首屏 + 4K成片 + AI视频 --pass 运镜母带）"
-  short_description: "One deterministic Three.js WebGPU/TSL codebase (max_diff === 0) delivering 3 outputs: live Take Control 3D hero, 4K trailers (CLI / WebCodecs), and anti-bleed Clean Clay / Linear Depth / View Normal AI-video control masters (--pass beauty|clay|depth|normal) for Seedance, ComfyUI & Kling."
-  default_prompt: "Use $threejs-dual-cinema to build a deterministic Three.js WebGPU/TSL scene implementing window.__KINO_RENDER__.seek(t) (max_diff === 0) and --pass beauty|clay|depth|normal with our 18 TSL cinematic optics laws, Take Control interactive orbit, --flicker-audit temporal heatmap, and 4K MP4 + AI-video control master exports."
+  display_name: "threejs-dual-cinema（一码三端电影引擎 v3.3：3D首屏 + 4K成片 + AI视频 --pass 运镜母带）"
+  short_description: "One deterministic Three.js WebGPU/TSL codebase (v3.3, max_diff === 0) delivering 3 outputs: live Take Control 3D hero, Ultra HD / 4K trailers (CLI / WebCodecs), and anti-bleed Clean Clay / Linear Depth / View Normal AI-video control masters (--pass beauty|clay|depth|normal) for Seedance, ComfyUI & Kling."
+  default_prompt: "Use $threejs-dual-cinema to build a deterministic Three.js WebGPU/TSL scene implementing window.__KINO_RENDER__.seek(t) (max_diff === 0) and --pass beauty|clay|depth|normal with 18 TSL optics laws + 6 v3.3 real-scene optical disciplines, Take Control interactive orbit, --flicker-audit temporal heatmap, and Ultra HD / 4K MP4 + AI-video control master exports."

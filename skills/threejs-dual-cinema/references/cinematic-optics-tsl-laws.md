@@ -86,3 +86,16 @@ Classify `desktop / mobile / weak / fallback` via adapter signals + `device.queu
 
 ### Law 18 — Browser-Native WebCodecs 4K Offline Master (`4×/8×` Sub-Frames + Universal CFR H.264 MP4 + Foreground Guard)
 For zero-CLI 4K export in the browser (`/tools/4k-cinema-recorder/`), combine deterministic `seek(t)` + `4×/8×` sub-frame motion blur accumulation + WebCodecs `VideoEncoder` defaulting to **Universal CFR H.264 MP4** (pure-JS `+faststart` MP4 muxer, with **WebM VP9** via vendored MIT `webm-muxer` as an optional fallback) + File System Access API streaming, and **always display a prominent foreground-tab warning** so users never minimize the tab and trigger Chrome's `20×` background timer throttle (`0.3s/frame → 6s/frame`).
+
+---
+
+## 5. Six Behind-the-Scenes Optical & Stability Disciplines (v3.3 · 2026-12 Production Upgrade)
+
+Distilled from QuasiRay / Blender-Anything optical audits and real multi-view 60fps cinema breakdowns:
+
+1. **Solid Refractive Lenses vs Zero-Thickness Flat Glass:** Treat optical crystals, watch sapphires, and glass vessels as closed refractive volumes (`thickness > 0`, physical IOR), whereas thin architectural windowpanes stay zero-thickness reflection/transmission sheets—never mix double-sided refraction artifacts onto flat architectural glazing.
+2. **Pure-White `baseColor` + Beer-Lambert Volume Absorption:** On transmissive glass, water, and acrylic solids, keep `baseColor` near pure white (`#FFFFFF`) and drive chromatic tint strictly through physical attenuation color & distance (Beer-Lambert absorption) rather than muddying diffuse albedo.
+3. **Albedo-to-Roughness Micro-Coupling:** Derive subtle roughness variation inversely from surface albedo/cavity maps so recessed seams, porous stone, and weathered grain read slightly matter while raised bevels catch crisper grazing highlights.
+4. **Three-Band Light-Color Decoupling:** Keep sky/environment cool fill, directional sun/key warmth, and localized `2700K` practical interior lamps strictly decoupled across separate controls so dusk transitions never tint highlights or shadows into uniform mud.
+5. **Regress-and-Revert Discipline:** Evaluate every optical tweak against the previous proof still; if contrast, material separation, or temporal stability worsens, revert immediately instead of stacking compensating hacks.
+6. **Cliff-Free IBL Crossfade & `HalfFloatType` ACES Pass Sweeps:** Crossfade lazy-baked HDR PMREM environments smoothly across twilight/dusk transitions (zero 1-frame luma cliffs), composite multi-pass optical sweeps (`Clay → Depth → Normal → Beauty`) in `HalfFloatType` buffers preserving exact `ACESFilmic` + sRGB tone curves (`|Δluma| < 1.0`), keep ONE shadow-casting directional light with zero runtime `.castShadow` toggling, and verify anti-bleed pass isolation.

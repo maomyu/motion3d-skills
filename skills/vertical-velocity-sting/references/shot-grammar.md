@@ -53,3 +53,26 @@ This shot-grammar library defines **6 high-key vertical UI motion shots** engine
 |---|---|---|
 | **Standard 12s Social Sting *(Default)*** | `12.0s` | `EMBLEM_PULSE (1.4s)` → `CARD_PUSH_TYPE (2.3s)` → `METRIC_SNAP (1.75s)` → `NAV_ALIGN_LOCK (2.35s)` → `CURSOR_POPOVER (2.4s)` → `OUTRO_LOCKUP (1.8s)` |
 | **8s Ultra-Fast Hook Cut** | `8.0s` | `EMBLEM_PULSE (1.1s)` → `METRIC_SNAP (1.5s)` → `NAV_ALIGN_LOCK (1.9s)` → `CURSOR_POPOVER (2.0s)` → `OUTRO_LOCKUP (1.5s)` |
+
+---
+
+## Built-In Studio Palettes & Safe-Zone Material Rules
+
+1. **`cobalt-studio` *(default)***: Porcelain canvas `#F6F7FA`, pure-white cards `#FFFFFF`, obsidian ink `#12131A`, electric cobalt `#4B3DF5`, lavender active pill `#EAE8FF`.
+2. **`tangerine-paper`**: Warm art-paper `#FBF8F3`, crisp white cards `#FFFFFF`, espresso ink `#181412`, signal tangerine `#EC5524`, pale apricot `#FCEAE3`.
+3. **`obsidian-volt`**: Deep carbon `#0D1017`, elevated slate `#171B26`, snow ink `#F5F7FB`, electric volt `#C7F33C`.
+
+- **9:16 Safe Zone:** Keep all primary visuals inside `18%–76%` vertical height and `>= 8%` horizontal margin so Reels/TikTok/Shorts UI overlays never cover copy.
+- **Elevation:** Outer card radius `28px`, input `14px`, button `16px`, paired with wide soft studio shadows (`blur 56px, offsetY 22px`).
+
+---
+
+## Optional Audio & SFX Cue Sheet (`128 BPM`)
+
+- `0.00s`: Soft ascending triad startup chime.
+- `1.45s`: Airy card spring pop.
+- `2.15s – 3.15s`: Soft mechanical keystrokes synced to character reveals.
+- `3.70s – 4.75s`: Rapid odometer tick resolving in a single crisp bell at `4.75s`.
+- `5.55s – 6.45s`: Five sliding ticks as nav rows align + tactile snap on pill lock.
+- `8.65s`: Crisp mouse click + soft pneumatic popover unfurl.
+- `10.25s`: Bright resolving chord tailing cleanly into `0.00s` loop replay.

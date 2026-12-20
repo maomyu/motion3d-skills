@@ -69,7 +69,7 @@ Every item scores **`1` (Pass)** or **`0` (Fail)**. No half points. Sum all 10 d
 - **D6.2** Every `<table>` either wraps in a clean `overflow-x: auto` container with visible scroll cue OR transforms into stacked mobile cards — zero truncated columns.
 - **D6.3** Every nested sub-card, chip row, and button bar wraps cleanly (`flex-wrap: wrap` or single-column grid) with zero clipped right-edge text.
 - **D6.4** Long monospace URLs, CLI commands, and slugs apply `overflow-wrap: anywhere` or scrollable `<pre>` blocks without pushing parent width past `390px`.
-- **D6.5** All mobile touch targets (buttons, nav triggers, filter chips, close icons) meet `>= 40px × 40px` hit area (minimum `36px` dense secondary controls).
+- **D6.5** All mobile touch targets (primary buttons, nav triggers, filter chips, close icons) meet `>= 40px × 40px` ideal hit area (and strictly `>= 30px` even on dense secondary HUD controls) with **zero overlapping bounding boxes**.
 - **D6.6** Multi-column desktop studio/control workspaces stack vertically below `900px` with stage visible first and controls unobstructed below.
 - **D6.7** Mobile typography scales cleanly (`H1 >= 28px`, body `>= 14px`, inputs `>= 16px` to prevent iOS auto-zoom on focus).
 - **D6.8** Sticky/fixed mobile bars use `100dvh` / `env(safe-area-inset-bottom)` and never cover active interactive buttons.
@@ -105,7 +105,7 @@ Every item scores **`1` (Pass)** or **`0` (Fail)**. No half points. Sum all 10 d
 - **D9.2** Icons share a single stroke weight (`1.5px` or `2px`), consistent bounding box, and optical alignment with adjacent labels.
 - **D9.3** Transparent assets have clean alpha edges with zero jagged white/dark matte fringes.
 - **D9.4** Code snippets and terminal previews feature real syntax structure, monospace alignment, and clean padding.
-- **D9.5** 3D renders / WebGL scenes use balanced lighting (not blown-out highlights or crushed muddy shadows) and fit the page palette.
+- **D9.5** 3D renders / WebGL scenes use balanced lighting (not blown-out highlights or crushed muddy shadows), fit the page palette, and pass a **180° Rear Elevation Verification** (unseen rear angle confirms solid 360° geometry with zero hollow back walls or single-sided cardboard facades).
 - **D9.6** Thumbnails and preview cards display meaningful peak visual frames (never blank black/white frame 0).
 - **D9.7** Borders, hairlines, and dividers remain razor-sharp (`1px`, never blurry fractional pixels).
 - **D9.8** Below-the-fold images use `loading="lazy"` and `decoding="async"`.
@@ -189,4 +189,44 @@ Run inside Playwright at **`390×844`** and **`1440×900`** to populate `D2` and
     clippedText,
   };
 })();
+```
+
+---
+
+## Mandatory Report & P0 / P1 / P2 Line-Level Fix Output Format
+
+Format every audit report identically so engineers and agents can patch mechanically:
+
+```markdown
+## Web Taste 100 Audit — <Page / Component Name>
+
+**Total Score:** `74 / 100` (Verdict: Template Smell Detected)
+**Viewports Tested:** `1440×900` Desktop | `390×844` Mobile (+ `180° Rear Audit` for 3D scenes)
+
+| Dimension | Score | Failing IDs |
+|---|---|---|
+| D1. Anti-AI-Slop Restraint | 6/10 | D1.1, D1.3, D1.5, D1.8 |
+| D2. Color & Contrast | 7/10 | D2.2, D2.4, D2.7 |
+| ... | ... | ... |
+| D10. Copy & Signal Ratio | 8/10 | D10.3, D10.9 |
+
+### P0 — Release Blockers (Fix Immediately)
+1. **[D6.2] Mobile data table overflows viewport (`462px > 390px`)**
+   - **Location:** `src/styles.css:218` (`.data-table`)
+   - **Observed:** Fixed `min-width: 440px` without scroll wrapper forces horizontal page scroll at `390px`.
+   - **Exact Fix:** Wrap `<table>` in `.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }` or stack rows into `<dl>` cards below `640px`.
+
+2. **[D2.2] Muted helper copy fails WCAG AA (`2.9:1 < 4.5:1`)**
+   - **Location:** `src/styles.css:44` (`--ink-muted: #525866` on `#14161D`)
+   - **Exact Fix:** Raise `--ink-muted` to `#8C96AA` (`5.9:1` on `#14161D`).
+
+### P1 — High-Impact Craft & Anti-Slop Fixes
+3. **[D1.1] Generic cyan-to-purple gradient card border & heading fill**
+   - **Location:** `src/components/FeatureGrid.tsx:52`
+   - **Exact Fix:** Replace gradient border/text with flat `--bg-surface` (`#0F1117`) and `1px solid rgba(255,255,255,0.10)`.
+
+### P2 — Micro-Polish
+4. **[D3.7] KPI metrics jitter during count-up**
+   - **Location:** `src/styles.css:309` (`.metric-value`)
+   - **Exact Fix:** Add `font-variant-numeric: tabular-nums;`.
 ```
