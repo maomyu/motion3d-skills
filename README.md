@@ -4,26 +4,34 @@
 
 # Motion3D Skills v3.3 (`motion3d-skills`)
 
-**Next-Gen WebGPU + TSL + Neural Cloth Physics + 3DGS Portal + Dual-Output 4K 60fps Cinema for AI Coding Agents — build 60fps 3D landing pages, optimize 40MB AI GLBs to ~1MB, and render $0 4K/1080p launch MP4s from plain English or Chinese with zero external CDNs and zero API key required.**
+**Motion3D (`https://motion3d.dev`) provides 13 self-contained MIT Agent Skills, a native Claude Code Plugin, and a browser AI 3D Website Builder (`/create/`) — build 60fps Three.js / WebGPU / TSL landing pages, shrink 40MB AI GLBs to ~1MB, and render $0 4K/1080p launch MP4s locally or straight in the browser via WebCodecs.**
 
 [![Version](https://img.shields.io/badge/Version-3.3.0-0ea5e9.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+[![Create Online](https://img.shields.io/badge/Browser_AI_3D_Builder-%2Fcreate%2F-16a34a.svg)](https://motion3d.dev/create/)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0284c7.svg)](https://mcp.motion3d.dev/)
-[![Offline Skills](https://img.shields.io/badge/Offline_MIT_Skills-12_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo-12-self-contained-mit-skills)
+[![Offline Skills](https://img.shields.io/badge/Offline_MIT_Skills-13_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo-12-self-contained-mit-skills)
 [![Shadcn Registry](https://img.shields.io/badge/Free_%40motion3d_Blocks-26_Shadcn_Blocks-16a34a.svg)](#26-free-motion3d-shadcn-blocks-12-works--14-tsl-blocks)
-[![Live MCP Catalog](https://img.shields.io/badge/Live_MCP_Catalog-417%2B_Assets-7c3aed.svg)](https://motion3d.dev/)
+[![Live MCP Catalog](https://img.shields.io/badge/Live_Catalog-428%2B_Assets-7c3aed.svg)](https://motion3d.dev/)
 
 Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · DeepSeek (Cherry Studio / Harness) · Trae · Windsurf · Cline**
 
-[Watch 20s 1080p 60fps Film](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [简体中文指南](README.zh-CN.md) · [Unified Studio & AI Connect](https://motion3d.dev/studio/?mode=ai) · [Free MIT Gallery](https://motion3d.dev/free/) · [309 Video Skills](https://motion3d.dev/skills/) · [8 MIT Craft Skills](https://motion3d.dev/assets/agent-skills/) · [11 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.3 Setup](https://motion3d.dev/mcp/)
+[Create 3D Website Online (`/create/`)](https://motion3d.dev/create/) · [简体中文指南](README.zh-CN.md) · [How to Build a 3D Website](https://motion3d.dev/learn/how-to-build-a-3d-website/) · [Free MIT Gallery](https://motion3d.dev/free/) · [309 Video Skills](https://motion3d.dev/skills/) · [11 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.4 Setup](https://motion3d.dev/mcp/)
 
 </div>
 
 ---
 
+## Choose Your Workflow (Browser Studio or Local Agent Skills)
+
+- **Want a live 60fps 3D website or 1080p code video without installing anything?** Try **[Motion3D Create](https://motion3d.dev/create/)** — anchor from 119+ open-preview 3D blueprints or 309+ video styles, generate a live `*.motion3d.site` sandbox in ~40s (500 free signup credits), bind a custom CNAME domain, export clean source ZIP, or render 1080p MP4 in-browser via WebCodecs.
+- **Want your coding agent (Claude Code / Cursor / Codex) to write 60fps WebGPU/TSL & HTML-to-MP4 code locally?** Install these **13 self-contained MIT skills** (`npx skills add maomyu/motion3d-skills`) and optionally connect **`motion3d-mcp@2.4.0`** (16 local stdio tools / 12 hosted remote HTTP tools).
+
+---
+
 ## Motion3D Skills v3.3
 
-Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview cards and versioned catalog releases. Connect to **`motion3d-mcp@2.3.2`** for **12 tools** per transport, including `get_account_entitlements`. The 12 bundled MIT skills cover these production workflows.
+Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview cards and versioned catalog releases. Connect to **`motion3d-mcp@2.4.0`** for **16 local stdio tools / 12 remote HTTP tools**, including `get_account_entitlements`. The 13 bundled MIT skills cover these production workflows.
 
 | Frontier | New / Upgraded MIT Skill | What It Unlocks (100% Offline Starters Included) |
 |---|---|---|
@@ -143,11 +151,11 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ---
 
-## What's Free (MIT) vs Full Live Catalog (`417+` Assets via `motion3d-mcp@2.3.2` · 12 Tools)
+## What's Free (MIT) vs Full Live Catalog (`428+` Assets via `motion3d-mcp@2.4.0` · 16 Local / 12 Remote Tools)
 
 | Pillar | Free (MIT · Zero Key) | Full Live Catalog | What It Covers | Live Hub |
 |---|---:|---:|---|---|
-| **3D Websites & Sections & UI & Shaders** (`work`) | **12 Works + 14 TSL Blocks** | **108** | `websites` (`38`) · `sections` (`33`) · `components` (`16`) · `scenes-shaders` (`21`) · **32 open watermark-free previews** (`/preview/<slug>/?clean=1`) · Taxonomy v2.1 (9 capabilities + `renderer`) | [motion3d.dev/templates](https://motion3d.dev/templates/) |
+| **3D Websites & Sections & UI & Shaders** (`work`) | **12 Works + 14 TSL Blocks** | **119+** | `websites` (`40`) · `sections` (`35`) · `components` (`16`) · `scenes-shaders` (`28`) · **119+ open live previews** (`/preview/<slug>/?clean=1`) · Taxonomy v2.1 (9 capabilities + `renderer`) | [motion3d.dev/templates](https://motion3d.dev/templates/) |
 | **Visual Video Skills** (`video-skills`) | **41** | **309** | `commercial` (`208`: `launch-film`, `ui-demo`, `brand-ident`, `social-short`) & `editorial-craft` (`101`: `explainer`, `motion-craft`, `shot-pack`) | [motion3d.dev/skills](https://motion3d.dev/skills/) |
 | **MIT Craft & Pipeline Skills** (`agent-skills-other`) | **8 Skills** *(100% Free)* | **8** | `threejs-60fps-craft` v3.1 · `threejs-dual-cinema` v3.2 · `webgpu-tsl-blocks` v3.1 · `ai-glb-to-webgpu` v3.1 · `neural-cloth-physics` v3.0 · `extract-design-md` v2.0 · `web-taste-100-audit` v2.0 · `image-to-3d-hero` v2.0 | [motion3d.dev/assets/agent-skills](https://motion3d.dev/assets/agent-skills/) |
 | **Unified Studio & Free Browser 3D Tools** (`browser-tools`) | **11 Tools + `/studio/`** *(100% Free)* | **11** | [Unified Studio & AI Connect](https://motion3d.dev/studio/?mode=ai) · [3D Camera Pre-vis Generator](https://motion3d.dev/tools/3d-camera-previs/) · [4K Cinema Recorder](https://motion3d.dev/tools/4k-cinema-recorder/) · [GLB Viewer & Compressor](https://motion3d.dev/tools/glb-viewer-and-compressor/) · [WebGL Hero Generator](https://motion3d.dev/tools/webgl-hero-generator/) · [3D Showcase Mockup](https://motion3d.dev/tools/3d-showcase-mockup/) · [VFX Flipbook](https://motion3d.dev/tools/vfx-flipbook-generator/) · [3D Configurator Builder](https://motion3d.dev/tools/3d-product-configurator-builder/) · [Shopify 3D Embed](https://motion3d.dev/tools/shopify-3d-embed-generator/) · [3D TCO Calculator](https://motion3d.dev/tools/3d-ecommerce-tco-calculator/) · [Neural Cloth Lab](https://motion3d.dev/tools/neural-cloth-hero-lab/) · [3DGS Splat Portal](https://motion3d.dev/tools/3dgs-portal-hero-builder/) | [motion3d.dev/studio](https://motion3d.dev/studio/) · [motion3d.dev/tools](https://motion3d.dev/tools/) |
@@ -212,4 +220,4 @@ That asset belongs to the Pro catalog. To unlock Pro works (`$7.20 / ¥49.90` si
 | Tier | License | Edit & Self-Host | Paid Client Repo Handoff | Resell Raw Templates |
 |---|---|---|---|---|
 | **This Repo (All 12 Skills, 8 Craft/Pipeline Skills, 26 Free Shadcn Blocks & Free Starter Assets)** | **[MIT License](LICENSE)** *(+ Apache-2.0 NOTICE for NeDO pattern in `neural-cloth-physics`)* | Yes (unlimited) | Yes | Permitted under MIT / Apache-2.0 notices |
-| **Full Pro Catalog (`417+` Assets: `108` Works & `309` Video Skills)** | **[Motion3D Commercial License](https://motion3d.dev/licensing/)** | Yes (unlimited) | Yes (finished client sites & MP4s, zero attribution) | No (cannot redistribute raw ZIPs / prompt packs) |
+| **Full Pro Catalog (`428+` Assets: `119+` Works & `309` Video Skills)** | **[Motion3D Commercial License](https://motion3d.dev/licensing/)** | Yes (unlimited) | Yes (finished client sites & MP4s, zero attribution) | No (cannot redistribute raw ZIPs / prompt packs) |
