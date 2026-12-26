@@ -10,13 +10,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Create Online](https://img.shields.io/badge/Browser_AI_3D_Builder-%2Fcreate%2F-16a34a.svg)](https://motion3d.dev/create/)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0284c7.svg)](https://mcp.motion3d.dev/)
-[![Offline Skills](https://img.shields.io/badge/Offline_MIT_Skills-13_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo-12-self-contained-mit-skills)
+[![Offline Skills](https://img.shields.io/badge/Offline_MIT_Skills-13_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo-13-self-contained-mit-skills)
 [![Shadcn Registry](https://img.shields.io/badge/Free_%40motion3d_Blocks-26_Shadcn_Blocks-16a34a.svg)](#26-free-motion3d-shadcn-blocks-12-works--14-tsl-blocks)
 [![Live MCP Catalog](https://img.shields.io/badge/Live_Catalog-428%2B_Assets-7c3aed.svg)](https://motion3d.dev/)
 
 Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · DeepSeek (Cherry Studio / Harness) · Trae · Windsurf · Cline**
 
-[Create 3D Website Online (`/create/`)](https://motion3d.dev/create/) · [简体中文指南](README.zh-CN.md) · [How to Build a 3D Website](https://motion3d.dev/learn/how-to-build-a-3d-website/) · [Free MIT Gallery](https://motion3d.dev/free/) · [309 Video Skills](https://motion3d.dev/skills/) · [11 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.4 Setup](https://motion3d.dev/mcp/)
+[Create 3D Website Online (`/create/`)](https://motion3d.dev/create/) · [简体中文指南](README.zh-CN.md) · [How to Build a 3D Website](https://motion3d.dev/learn/how-to-build-a-3d-website/) · [Free MIT Gallery](https://motion3d.dev/free/) · [309 Video Skills](https://motion3d.dev/skills/) · [11 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.5 Setup](https://motion3d.dev/mcp/)
 
 </div>
 
@@ -25,13 +25,13 @@ Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · 
 ## Choose Your Workflow (Browser Studio or Local Agent Skills)
 
 - **Want a live 60fps 3D website or 1080p code video without installing anything?** Try **[Motion3D Create](https://motion3d.dev/create/)** — anchor from 119+ open-preview 3D blueprints or 309+ video styles, generate a live `*.motion3d.site` sandbox in ~40s (500 free signup credits), bind a custom CNAME domain, export clean source ZIP, or render 1080p MP4 in-browser via WebCodecs.
-- **Want your coding agent (Claude Code / Cursor / Codex) to write 60fps WebGPU/TSL & HTML-to-MP4 code locally?** Install these **13 self-contained MIT skills** (`npx skills add maomyu/motion3d-skills`) and optionally connect **`motion3d-mcp@2.4.0`** (16 local stdio tools / 12 hosted remote HTTP tools).
+- **Want your coding agent (Claude Code / Cursor / Codex) to write 60fps WebGPU/TSL & HTML-to-MP4 code locally?** Install these **13 self-contained MIT skills** (`npx skills add maomyu/motion3d-skills`) and optionally connect **`motion3d-mcp@2.5.0`** (16 local stdio tools / 12 hosted remote HTTP tools, plus `.mcpb` one-click Claude Desktop package).
 
 ---
 
 ## Motion3D Skills v3.3
 
-Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview cards and versioned catalog releases. Connect to **`motion3d-mcp@2.4.0`** for **16 local stdio tools / 12 remote HTTP tools**, including `get_account_entitlements`. The 13 bundled MIT skills cover these production workflows.
+Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview cards and versioned catalog releases. Connect to **`motion3d-mcp@2.5.0`** for **16 local stdio tools / 12 remote HTTP tools**, including `get_account_entitlements`, local BT.709 Video MCP with blind acoustic QA, and 9:16 composition lint. The 13 bundled MIT skills cover these production workflows.
 
 | Frontier | New / Upgraded MIT Skill | What It Unlocks (100% Offline Starters Included) |
 |---|---|---|
@@ -58,21 +58,21 @@ Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview 
 
 | Your AI Tool | Recommended Setup (Free · Zero Key) | Auto-Extracts Files Into Your Folder? |
 |---|---|---|
-| **Claude Code / Cursor / Codex / Antigravity / Cherry Studio / Trae** | **Skills Pack** (`npx skills add maomyu/motion3d-skills`) **or Local MCP** (`npx -y motion3d-mcp`) | **Yes** — installs all 12 MIT skills & extracts catalog assets straight to disk |
+| **Claude Code / Cursor / Codex / Antigravity / Cherry Studio / Trae** | **Skills Pack** (`npx skills add maomyu/motion3d-skills`) **or Local MCP** (`npx -y motion3d-mcp`) | **Yes** — installs all 13 MIT skills & extracts catalog assets straight to disk |
 | **DeepSeek Harness (`dsh`) or any agent without MCP** | **Skills Pack**: `npx skills add maomyu/motion3d-skills` (uses built-in zero-MCP `motion3d_cli.mjs`) | **Yes** — built-in Node CLI searches & installs directly |
 | **ChatGPT Web (Remote MCP only)** | Connect Remote URL: `https://mcp.motion3d.dev/mcp` | **Browse & download links only** (cannot write to your disk) |
 
 ### Copy-Paste Setup Commands (Zero API Key)
 
 ```bash
-# Option 1 — Install all 12 self-contained MIT skills (router + 3 starters + 8 WebGPU/3D craft skills)
+# Option 1 — Install all 13 self-contained MIT skills (router + 4 starters + 8 WebGPU/3D craft skills)
 npx skills add maomyu/motion3d-skills
 
-# Option 1B — Native Claude Code Plugin Marketplace (zero-config 12 MIT skills inside Claude Code)
+# Option 1B — Native Claude Code Plugin Marketplace (zero-config 13 MIT skills inside Claude Code)
 /plugin marketplace add maomyu/motion3d-skills
 /plugin install motion3d-skills@motion3d-skills
 
-# Option 2 — 1-line MCP setup (motion3d-mcp@2.3.2 · 12 tools · auto-merges with .bak backup)
+# Option 2 — 1-line MCP setup (motion3d-mcp@2.5.0 · 16 local / 12 remote tools · auto-merges with .bak backup)
 npx motion3d-mcp setup claude-code   # or: cursor | codex | windsurf | antigravity | cline
 
 # Option 3 — Direct Claude Code Stdio or Zero-Install Remote HTTP MCP
@@ -99,7 +99,7 @@ Connect a compatible remote client with OAuth 2.1. Sign in on the Motion3D websi
 
 Open AI Connect and follow its first-call prompt. The green indicator appears when a paired `list_motion3d_tools` or `search_motion3d_works` call returns a nonempty result. Call `get_account_entitlements` to see the account's plan and remaining trial, or pass both `type` and `slug` to check one asset. This read leaves the allowance intact.
 
-A locked asset returns its public outline, editable slots, palette and available actions. MCP Apps hosts can display the preview card. All clients receive the same information as text. Each of the 96 Pro works has a direct single purchase at **$7.20 / ¥49.90**. Follow the work's `offer.buy_url` and retry delivery after the order grants access. The 268 Pro video skills require membership. A signed-in free account can confirm **one curated Pro work study per Shanghai calendar month** via the card's trial link. Rereading the same unit that month costs no additional trial.
+A locked asset returns its public outline, editable slots, palette and available actions. MCP Apps hosts can display the preview card. All clients receive the same information as text. Each of the 107 Pro works has an open watermark-free live preview (`/preview/<slug>/?clean=1`) plus a direct single purchase at **$7.20 / ¥49.90** for commercial source access. Follow the work's `offer.buy_url` and retry delivery after the order grants access. The 268 Pro video skills require membership. A signed-in free account can confirm **one curated Pro work study per Shanghai calendar month** via the card's trial link. Rereading the same unit that month costs no additional trial.
 
 Follow the versioned releases feed by industry. For a paid client project, a single-work buyer or current member can issue a commercial certificate for the asset version and project alias. Members can share rendered images or an MP4 with an expiring, revocable private brand review link. [AI Connect](https://motion3d.dev/studio/?mode=ai) · [Example single-work checkout](https://motion3d.dev/buy/work/chronos-atelier-film/) · [Commercial releases feed](https://motion3d.dev/api/v2/releases/whats-new)
 
@@ -132,7 +132,7 @@ Open `http://127.0.0.1:3000` (zero `npm install`!) to live-preview all 7 bundled
 - `/dither-tide/` — 60fps 4-Color Bayer Ordered-Dither WebGL2 Fluid Shader
 - `/code-diff-launch/` & `/vertical-velocity/` — 16:9 & 9:16 Deterministic HTML-to-MP4 Starters
 
-Run `npm run verify` anytime to verify all 12 skills, 8 craft/pipeline skills, offline starters, and zero-CDN compliance. Run `npm run doctor` to check local Chrome / Playwright + FFmpeg readiness.
+Run `npm run verify` anytime to verify all 13 skills, 8 craft/pipeline skills, offline starters, and zero-CDN compliance. Run `npm run doctor` to check local Chrome / Playwright + FFmpeg readiness.
 
 ---
 
@@ -151,7 +151,7 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ---
 
-## What's Free (MIT) vs Full Live Catalog (`428+` Assets via `motion3d-mcp@2.4.0` · 16 Local / 12 Remote Tools)
+## What's Free (MIT) vs Full Live Catalog (`428+` Assets via `motion3d-mcp@2.5.0` · 16 Local / 12 Remote Tools)
 
 | Pillar | Free (MIT · Zero Key) | Full Live Catalog | What It Covers | Live Hub |
 |---|---:|---:|---|---|
@@ -162,13 +162,14 @@ npx shadcn@latest add https://motion3d.dev/r/tsl-liquid-glass-card.json
 
 ---
 
-## What Ships Inside This Repo (12 Self-Contained MIT Skills)
+## What Ships Inside This Repo (13 Self-Contained MIT Skills)
 
 Every skill directory is **100% self-contained** with its own MIT `LICENSE`, `SKILL.md`, `agents/openai.yaml`, and genuinely runnable offline `references/` starters (zero external CDN links):
 
 | Skill Directory | Role | Format / Stack | Offline Ready? |
 |---|---|---|---|
-| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.3** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 8 MIT craft skills, 26 Shadcn blocks, `/studio/?mode=ai`, 11 tools, 32 open previews (`?clean=1`), 18 ComfyUI scripts & `417+` live assets via `motion3d-mcp@2.3.2` (12 tools) | Yes |
+| [`skills/motion3d`](skills/motion3d/SKILL.md) | **Master Router v3.3** + index ([`catalog-index.json`](skills/motion3d/references/catalog-index.json)) + CLI ([`motion3d_cli.mjs`](skills/motion3d/scripts/motion3d_cli.mjs)) | Routes 12 sibling MIT skills (incl. 8 craft skills + 4 starters), 26 Shadcn blocks, `/studio/?mode=ai`, 11 tools, all 119+ open previews (`?clean=1`), 18 ComfyUI scripts & `428+` live assets via `motion3d-mcp@2.5.0` (16 local / 12 remote tools) | Yes |
+| [`skills/cinema-breakdown-reel`](skills/cinema-breakdown-reel/SKILL.md) | **Cinema Starter #4 (v1.1)** — 18s 16:9 Ultra HD 60fps process-breakdown reel | 2D Plan → Wireframe → Clay/Depth/Normal optical sweeps → Take Control + 5-gate QA | Yes |
 | [`skills/threejs-60fps-craft`](skills/threejs-60fps-craft/SKILL.md) | **Craft #1 (v3.1 · 40-Point)** — WebGL2 & WebGPU/TSL dual-stack + `GPUTierDetector` | `GPUTierDetector` 4-tier scaling, DPR `<=2`, hard pause, `<=220KB gz` budget (vs `464.8KB gz` un-treeshaken `three.webgpu.js + three.tsl.js`), `await renderer.init()` + `compileAsync()`, Compute fallback | Yes |
 | [`skills/threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) | **Pipeline #2 (v3.2 Tri-Delivery)** — Interactive Hero + 4K MP4 + AI-Video Passes | `dual-cinema-starter.html` (`max_diff === 0` + Take Control + `--pass beauty\|clay\|depth\|normal`) + `render-4k-mp4.mjs` (`--flicker-audit`) + optional pure-MIT `animejs@^5.0.1` | Yes |
 | [`skills/webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) | **Craft #3 (v3.1)** — Three.js r187+ `WebGPURenderer` & `three/tsl` shader library | 14 free MIT `@motion3d/tsl-*` blocks (Zone A/B, XeGTAO, 8-Pass Bloom, Softbox Shadow, Newton SSR, TAAU, Motion Blur, Strand Physics, Reaction-Diffusion) + `animejs@^5.0.1` + `tsl-starter-scene.mjs` | Yes |
@@ -210,7 +211,7 @@ Run `npm run doctor` (or `node skills/threejs-dual-cinema/references/render-4k-m
 <details>
 <summary><b>4. Why did an asset ask me to sign in (OAuth 2.1 / <code>npx motion3d-mcp login</code>) or set <code>MOTION3D_API_KEY</code>?</b></summary>
 
-That asset belongs to the Pro catalog. To unlock Pro works (`$7.20 / ¥49.90` single-work purchase or Pro membership) or confirm your free monthly curated trial slice, sign in with **OAuth 2.1** via a compatible remote MCP client (`https://mcp.motion3d.dev/mcp`) or run `npx motion3d-mcp login` (use `npx motion3d-mcp login --device` on a terminal without a local browser). Existing personal tokens and the standalone Skills CLI also continue to accept an optional `MOTION3D_API_KEY`. To stay 100% free with zero sign-in or key, ask your agent for **"free MIT assets only"** — all 12 bundled skills, 26 free `@motion3d` Shadcn blocks, 41+ free video skills, and 11 free browser 3D tools work anonymously.
+That asset belongs to the Pro catalog. To unlock Pro works (`$7.20 / ¥49.90` single-work purchase or Pro membership) or confirm your free monthly curated trial slice, sign in with **OAuth 2.1** via a compatible remote MCP client (`https://mcp.motion3d.dev/mcp`) or run `npx motion3d-mcp login` (use `npx motion3d-mcp login --device` on a terminal without a local browser). Existing personal tokens and the standalone Skills CLI also continue to accept an optional `MOTION3D_API_KEY`. To stay 100% free with zero sign-in or key, ask your agent for **"free MIT assets only"** — all 13 bundled skills, all 119+ open 3D live previews, 26 free `@motion3d` Shadcn blocks, 41+ free video skills, and 11 free browser 3D tools work anonymously.
 </details>
 
 ---
@@ -219,5 +220,5 @@ That asset belongs to the Pro catalog. To unlock Pro works (`$7.20 / ¥49.90` si
 
 | Tier | License | Edit & Self-Host | Paid Client Repo Handoff | Resell Raw Templates |
 |---|---|---|---|---|
-| **This Repo (All 12 Skills, 8 Craft/Pipeline Skills, 26 Free Shadcn Blocks & Free Starter Assets)** | **[MIT License](LICENSE)** *(+ Apache-2.0 NOTICE for NeDO pattern in `neural-cloth-physics`)* | Yes (unlimited) | Yes | Permitted under MIT / Apache-2.0 notices |
+| **This Repo (All 13 Skills, 8 Craft/Pipeline Skills, 26 Free Shadcn Blocks & Free Starter Assets)** | **[MIT License](LICENSE)** *(+ Apache-2.0 NOTICE for NeDO pattern in `neural-cloth-physics`)* | Yes (unlimited) | Yes | Permitted under MIT / Apache-2.0 notices |
 | **Full Pro Catalog (`428+` Assets: `119+` Works & `309` Video Skills)** | **[Motion3D Commercial License](https://motion3d.dev/licensing/)** | Yes (unlimited) | Yes (finished client sites & MP4s, zero attribution) | No (cannot redistribute raw ZIPs / prompt packs) |

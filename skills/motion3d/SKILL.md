@@ -1,18 +1,18 @@
 ---
 name: motion3d
-description: "Master router for Motion3D v3.3 (Taxonomy v2.1 + WebGPU/TSL + AI-Video Tri-Delivery): dispatches 12 bundled offline MIT sibling skills (including cinema-breakdown-reel, threejs-60fps-craft v3.2, threejs-dual-cinema v3.3, webgpu-tsl-blocks v3.1, ai-glb-to-webgpu v3.1, neural-cloth-physics, extract-design-md, web-taste-100-audit, image-to-3d-hero), 26 free @motion3d Shadcn blocks, unified /studio/ + 11 browser 3D tools, 32 open watermark-free previews (?clean=1), and 417+ live catalog assets via motion3d-mcp@2.3.2. Use for 3D websites, WebGPU/TSL shaders, AI GLB heroes, cloth physics, 3D camera pre-vis, or deterministic Ultra HD 60fps / 4K launch videos; not for raw camera footage editing."
+description: "Master router for Motion3D v3.3 (Taxonomy v2.1 + WebGPU/TSL + AI-Video Tri-Delivery): dispatches 12 bundled offline MIT sibling skills (13 total with router, including cinema-breakdown-reel, threejs-60fps-craft v3.2, threejs-dual-cinema v3.3, webgpu-tsl-blocks v3.1, ai-glb-to-webgpu v3.1, neural-cloth-physics, extract-design-md, web-taste-100-audit, image-to-3d-hero), 26 free @motion3d Shadcn blocks, unified /studio/ + 11 browser 3D tools, all 119+ open watermark-free previews (?clean=1), and 428+ live catalog assets via motion3d-mcp@2.5.0 (16 local / 12 remote tools). Use for 3D websites, WebGPU/TSL shaders, AI GLB heroes, cloth physics, 3D camera pre-vis, or deterministic Ultra HD 60fps / 4K launch videos; not for raw camera footage editing."
 license: MIT
 metadata:
   author: Motion3D
   version: "3.3.0"
   taxonomy_version: "2.1.0"
   homepage: "https://motion3d.dev"
-  mcp_server: "motion3d-mcp@2.3.2"
+  mcp_server: "motion3d-mcp@2.5.0"
 ---
 
 # Motion3D v3.3 — Master 3D Web, WebGPU/TSL & Cinema Router
 
-> **Outcome:** Route any interactive 3D/WebGPU/WebGL2 web build, AI GLB optimization + `.bake` radiosity, neural cloth hero, AI-video 3D camera pre-vis, or deterministic **Ultra HD 60fps / 4K** HTML-to-MP4 film to the cleanest verified asset—starting offline with **12 bundled MIT sibling skills**, **26 free `@motion3d` Shadcn blocks**, and **11 browser 3D tools**, then querying **417+ live catalog assets** (`108` 3D works + `309` Video Skills) via `motion3d-mcp@2.3.2`.
+> **Outcome:** Route any interactive 3D/WebGPU/WebGL2 web build, AI GLB optimization + `.bake` radiosity, neural cloth hero, AI-video 3D camera pre-vis, or deterministic **Ultra HD 60fps / 4K** HTML-to-MP4 film to the cleanest verified asset—starting offline with **12 bundled MIT sibling skills** (13 skills total including this router), **26 free `@motion3d` Shadcn blocks**, and **11 browser 3D tools**, then querying **428+ live catalog assets** (`119` 3D works + `309` Video Skills) via `motion3d-mcp@2.5.0` (16 local / 12 remote tools).
 > **Out of Scope:** Raw camera footage editing, NLE color grading, audio stem mixing, or backend CRUD scaffolding.
 
 ---
@@ -21,7 +21,7 @@ metadata:
 
 | Track | Pillars / Shelves | Live Count | Canonical Route |
 |---|---|---:|---|
-| **A · 3D Interactive Web** | `websites` (`38`) · `sections` (`33`) · `components` (`16`) · `scenes-shaders` (`21`, incl. `14` TSL blocks) | **108** (`12` free MIT + `32` open `?clean=1`) | `https://motion3d.dev/templates/` |
+| **A · 3D Interactive Web** | `websites` (`40`) · `sections` (`35`) · `components` (`16`) · `scenes-shaders` (`28`, incl. `14` TSL blocks) | **119+** (`12` free MIT · all `119+` open `?clean=1`) | `https://motion3d.dev/templates/` |
 | **B · Visual Video Skills** | `video-skills`: `commercial` (`208`) · `editorial-craft` (`101`) | **309** (`41` free MIT) | `https://motion3d.dev/skills/` |
 | **C · Craft Skills & Tools** | `agent-skills-other` (`8` craft/pipeline) · `browser-tools` (`11` + `/studio/?mode=ai`) | **19** (100% free) | `https://motion3d.dev/studio/?mode=ai` |
 
@@ -61,7 +61,7 @@ node scripts/motion3d_cli.mjs search --type work --pillar sections --free
 node scripts/motion3d_cli.mjs install stratum-echo --dir ./my-hero
 node scripts/motion3d_cli.mjs preview ./my-hero
 
-# Connect live motion3d-mcp@2.3.2 (12 composable tools, 417+ catalog assets)
+# Connect live motion3d-mcp@2.5.0 (16 local / 12 remote composable tools, 428+ catalog assets)
 npx motion3d-mcp setup <claude-code|cursor|codex|windsurf|antigravity|cline>
 ```
 
@@ -71,7 +71,7 @@ Prefer selective inspection (`list_asset_files` + `read_asset_file` + `compose_m
 
 ## 4. Non-Negotiable Safety & Licensing Boundaries
 
-- **Never fabricate URLs or metrics:** Output ONLY slugs, counts, and URLs present in [`references/catalog-index.json`](references/catalog-index.json), sibling skills, or live `motion3d-mcp@2.3.2` responses. Never synthesize `/preview/<slug>/index.html` for non-whitelisted Pro works (`HTTP 403`).
+- **Never fabricate URLs or metrics:** Output ONLY slugs, counts, and URLs present in [`references/catalog-index.json`](references/catalog-index.json), sibling skills, or live `motion3d-mcp@2.5.0` responses. All 119+ public 3D works expose open `?clean=1` previews, while commercial `/_pkg/pro/*` source archives remain strictly entitlement-protected.
 - **Confirm before writing heavy files:** Ask `target_dir` before unpacking large 3D bundles or Ultra HD / 4K MP4 masters into git repos.
 - **Zero credential leakage:** Never print, log, or commit a user's `MOTION3D_API_KEY`.
 - **License integrity:** All 13 skills in this repo (router + 12 siblings), 26 `@motion3d` Shadcn blocks, 41 free Video Skills, and 11 browser tools are free MIT (with Apache-2.0 NOTICE in `neural-cloth-physics`). Never bypass Pro auth and never install commercial `@animatorkit/editor`.
@@ -82,7 +82,7 @@ Prefer selective inspection (`list_asset_files` + `read_asset_file` + `compose_m
 
 | Reference File | Contents |
 |---|---|
-| [`references/mcp-and-onboarding.md`](references/mcp-and-onboarding.md) | 60-Second Wow onboarding, Taxonomy v2.1 facets, all 26 Shadcn slugs, full 12-tool `motion3d-mcp@2.3.2` signatures, and account/entitlement rules |
+| [`references/mcp-and-onboarding.md`](references/mcp-and-onboarding.md) | 60-Second Wow onboarding, Taxonomy v2.1 facets, all 26 Shadcn slugs, full 16 local / 12 remote tool `motion3d-mcp@2.5.0` signatures, and account/entitlement rules |
 | [`references/catalog-index.json`](references/catalog-index.json) | Local offline catalog snapshot |
 | [`references/render-protocol.md`](references/render-protocol.md) | Shared `window.__KINO_RENDER__`, `--pass beauty\|clay\|depth\|normal`, and `--flicker-audit` specification |
 | [`scripts/render_video.mjs`](scripts/render_video.mjs) / [`scripts/render_video.py`](scripts/render_video.py) | Shared offline deterministic MP4 & QA sheet renderers (`render_video.mjs` supports `--flicker-audit`) |

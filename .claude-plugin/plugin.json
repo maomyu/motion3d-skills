@@ -1,7 +1,7 @@
 {
   "name": "motion3d-skills",
   "version": "3.3.0",
-  "description": "12 self-contained MIT skills for Three.js r187+ WebGPU/TSL 3D websites, AI GLB 40MB-to-1MB compression with .bake radiosity, NeDO/XPBD cloth physics, and deterministic 4K/1080p 60fps HTML-to-MP4 launch videos, paired with motion3d-mcp@2.3.2.",
+  "description": "13 self-contained MIT skills for Three.js r187+ WebGPU/TSL 3D websites, AI GLB 40MB-to-1MB compression with .bake radiosity, NeDO/XPBD cloth physics, cinema breakdown reels, and deterministic 4K/1080p 60fps HTML-to-MP4 launch videos, paired with motion3d-mcp@2.5.0 (16 local / 12 remote tools).",
   "author": {
     "name": "Motion3D",
     "url": "https://motion3d.dev"

@@ -77,23 +77,29 @@ if (process.argv.includes("--check")) {
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "skills/motion3d/references/catalog-index.json"), "utf8"));
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.equal(index.schema_version, pkg.version);
-  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.3.2");
-  assert.equal(index.mcp_tools_count, 12);
+  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.5.0");
+  assert.equal(index.mcp_tools_count, 16);
+  assert.equal(index.mcp_remote_tools_count, 12);
   assert.ok(index.mcp_cli_commands.includes("login"));
+  assert.ok(index.mcp_cli_commands.includes("setup-video"));
   const toolSet = (transport) => new Set(index.mcp_tools[transport]);
+  assert.equal(index.mcp_tools.stdio.length, 16);
+  assert.equal(toolSet("stdio").size, 16);
+  assert.equal(index.mcp_tools.remote.length, 12);
+  assert.equal(toolSet("remote").size, 12);
   for (const transport of ["stdio", "remote"]) {
-    assert.equal(index.mcp_tools[transport].length, 12);
-    assert.equal(toolSet(transport).size, 12);
     assert.ok(toolSet(transport).has("get_account_entitlements"));
   }
-  const shared = index.mcp_tools.stdio.filter(name => name !== "install_motion3d_asset");
+  const videoTools = new Set(["video_list_styles", "video_setup_runtime", "video_render_short", "video_check_job"]);
+  for (const vt of videoTools) assert.ok(toolSet("stdio").has(vt));
+  const shared = index.mcp_tools.stdio.filter(name => name !== "install_motion3d_asset" && !videoTools.has(name));
   assert.equal(shared.length, 11);
   assert.deepEqual(toolSet("remote"), new Set([...shared, "get_motion3d_install_package"]));
 
   const bySlug = rows => new Set(rows.map(row => row.slug));
   const workSlugs = bySlug([...index.free_works, ...index.pro_works]);
-  assert.equal(workSlugs.size, 108);
-  assert.equal(index.pro_works.length, 96);
+  assert.equal(workSlugs.size, 119);
+  assert.equal(index.pro_works.length, 107);
   assert.equal(index.free_works.length, 12);
   for (const item of [...index.free_works, ...index.pro_works]) {
     const paid = index.pro_works.includes(item);
@@ -106,11 +112,11 @@ if (process.argv.includes("--check")) {
     if (paid) assert.equal(item.buy_url, `https://motion3d.dev/buy/work/${item.slug}/`);
   }
   assert.deepEqual(new Set(index.open_live_previews.free_mit_slugs), bySlug(index.free_works));
-  const flagships = new Set(index.open_live_previews.pro_flagship_slugs);
-  assert.equal(flagships.size, 20);
-  for (const slug of flagships) assert.ok(workSlugs.has(slug));
-  assert.deepEqual(bySlug(index.open_live_previews.items), new Set([...flagships, ...bySlug(index.free_works)]));
-  assert.equal(bySlug(index.open_live_previews.items).size, 32);
+  const proPreviewSlugs = new Set(index.open_live_previews.pro_flagship_slugs);
+  assert.equal(proPreviewSlugs.size, 107);
+  for (const slug of proPreviewSlugs) assert.ok(workSlugs.has(slug));
+  assert.deepEqual(bySlug(index.open_live_previews.items), workSlugs);
+  assert.equal(bySlug(index.open_live_previews.items).size, 119);
   assert.deepEqual(index.video_skill_purchase, {single_buy: false, free: 41, membership_only: 268});
   assert.equal(index.free_skills.length, 41);
   assert.ok(index.free_skills.every(s => s.single_buy === false));
@@ -129,7 +135,7 @@ if (process.argv.includes("--check")) {
       }
     }
   }
-  console.log("[verify] Catalog v3.3.0: 108 works, 309 skills, 96 single-work offers, 32 open previews, 12 MCP tools per transport.");
+  console.log("[verify] Catalog v3.3.0: 119 works, 309 skills, 107 single-work offers, 119 open previews, 16 local / 12 remote MCP tools.");
   for (const [route, target] of Object.entries(ROUTES)) {
     if (!fs.existsSync(target)) {
       console.error(`[verify] Missing route target for ${route}: ${target}`);
@@ -143,7 +149,7 @@ if (process.argv.includes("--check")) {
       process.exit(1);
     }
   }
-  for (const slug of ["motion3d", "dither-tide-shader", "code-diff-devtool-launch", "vertical-velocity-sting", ...DESIGN_SKILLS_REQUIRED]) {
+  for (const slug of ["motion3d", "cinema-breakdown-reel", "dither-tide-shader", "code-diff-devtool-launch", "vertical-velocity-sting", ...DESIGN_SKILLS_REQUIRED]) {
     for (const rel of ["SKILL.md", "LICENSE", "agents/openai.yaml"]) {
       const fp = path.join(ROOT, "skills", slug, rel);
       if (!fs.existsSync(fp)) {
@@ -165,7 +171,7 @@ if (process.argv.includes("--check")) {
       process.exit(1);
     }
   }
-  console.log("[verify] All 7 local starter preview routes, 8 MIT craft/pipeline skills & 11 offline starters verified OK.");
+  console.log("[verify] All 13 MIT skills, 7 local starter preview routes, 8 MIT craft/pipeline skills & 11 offline starters verified OK.");
   process.exit(0);
 }
 

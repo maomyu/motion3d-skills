@@ -3,7 +3,7 @@
   "version": "3.3.0",
   "private": true,
   "type": "module",
-  "description": "MIT Motion3D Skills 3.3.0 for 3D websites and video, with motion3d-mcp@2.3.2, OAuth account access, 12 tools and 417 catalog assets.",
+  "description": "13 MIT Motion3D Skills 3.3.0 for 3D websites and video, with motion3d-mcp@2.5.0, OAuth account access, 16 local / 12 remote tools, all 119+ open previews, and 428+ catalog assets.",
   "scripts": {
     "dev": "node scripts/dev-preview.mjs",
     "doctor": "node skills/code-diff-devtool-launch/scripts/render_video.mjs --check-env",

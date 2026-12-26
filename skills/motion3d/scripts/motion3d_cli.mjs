@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Motion3D Zero-Dependency CLI (for DeepSeek Harness & Skills-first Agents)
- * Search all 417+ live assets (108 3D works + 309 video skills, bilingual EN/ZH ranked search with synonyms) and
+ * Search all 428+ live assets (119+ 3D works + 309 video skills, bilingual EN/ZH ranked search with synonyms) and
  * install all free MIT assets (zero API key) or Pro assets (with MOTION3D_API_KEY) without requiring MCP.
  *
  * Usage:
@@ -90,16 +90,15 @@ async function requestJson(routePath) {
   return data;
 }
 
-/* ---------- Open Watermark-Free Live Preview Whitelist (32 works: 12 Free MIT + 20 Flagship Pro) ---------- */
+/* ---------- Open Watermark-Free Live Previews (All 119+ public 3D works; commercial source remains auth-gated) ---------- */
 const INDEX = JSON.parse(fs.readFileSync(new URL("../references/catalog-index.json", import.meta.url), "utf8"));
-const OPEN_LIVE_PREVIEW_SET = new Set(INDEX.open_live_previews.items.map((asset) => asset.slug));
 const FREE_MIT = {
   work: new Set(INDEX.free_works.map((asset) => asset.slug)),
   skill: new Set(INDEX.free_skills.map((asset) => asset.slug)),
 };
 const WORK_OFFERS = new Map(INDEX.pro_works.map((asset) => [asset.slug, asset]));
 
-/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.3.2) ---------- */
+/* ---------- Bilingual EN/ZH Search Engine (parity with motion3d-mcp@2.5.0) ---------- */
 
 const STOP_WORDS = new Set([
   "a", "an", "the", "for", "with", "and", "or", "in", "on", "to", "of", "by", "at",
@@ -508,7 +507,7 @@ async function cmdSearch(flags) {
   );
   const out = ranked.slice(0, limit).map((w) => {
     const slugLower = String(w.slug || "").toLowerCase();
-    const hasOpenPreview = OPEN_LIVE_PREVIEW_SET.has(slugLower);
+    const hasOpenPreview = Boolean(slugLower) && w.preview_available !== false;
     const knownOffer = WORK_OFFERS.get(w.slug);
     const liveOffer = ["standard", "featured"].includes(w.tier) && w.pricing?.usd === 7.2 &&
       w.pricing.cny === 49.9 && w.pricing.price_tier === "single_49";
@@ -796,7 +795,7 @@ async function main() {
   const { pos, flags } = parseFlags(rest);
   if (!cmd || cmd === "-h" || cmd === "--help") {
     console.log(
-      "Motion3D Skills 3.3.0 | Remote and Stdio MCP 2.3.2 each expose 12 tools.\n" +
+      "Motion3D Skills 3.3.0 (13 MIT skills) | motion3d-mcp@2.5.0 exposes 16 local stdio tools / 12 remote HTTP tools.\n" +
         "  Account access: npx motion3d-mcp login (or login --device); use get_account_entitlements in MCP.\n" +
         "  This standalone CLI uses anonymous access or a legacy MOTION3D_API_KEY. Pro works: $7.20 / ¥49.90.\n" +
         "  releases [--type work|skill] [--industry ...] [--since UTC] [--limit 20] [--cursor ...]\n" +
