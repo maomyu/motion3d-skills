@@ -1,6 +1,6 @@
-# CLAUDE.md — Motion3D Agent Skills v3.3 (WebGPU / TSL / Tri-Delivery Cinema / Neural Cloth)
+# CLAUDE.md — Motion3D Agent Skills v3.4 (WebGPU / TSL / Tri-Delivery Cinema / Neural Cloth)
 
-This repository contains **13 self-contained MIT Agent Skills** (master router + 4 offline starters incl. `cinema-breakdown-reel` + **8 MIT 3D/WebGPU craft & pipeline skills**) for Three.js WebGPU/TSL & WebGL2 3D websites, AI GLB optimization + `.bake` studio radiosity, neural cloth physics, and deterministic 4K/1080p 60fps HTML-to-MP4 Tri-Delivery cinema, plus a zero-dependency local preview server and live catalog routing across **`428+` assets** via **`motion3d-mcp@2.5.0` (16 local / 12 remote tools)** and `/studio/?mode=ai`.
+This repository contains **13 self-contained MIT Agent Skills** (master router + 4 offline starters incl. `cinema-breakdown-reel` + **8 MIT 3D/WebGPU craft & pipeline skills**) for Three.js WebGPU/TSL & WebGL2 3D websites, AI GLB optimization + `.bake` studio radiosity, neural cloth physics, and deterministic 4K/1080p 60fps HTML-to-MP4 Tri-Delivery cinema, plus a zero-dependency local preview server and live catalog routing across **`428+` assets** via **`motion3d-mcp@2.6.0` (17 local / 13 remote tools incl. 0-credit `extract_brand_dna`)** and `/studio/?mode=ai`.
 
 ## First-Run Onboarding (60-Second Wow Rule)
 
@@ -26,13 +26,13 @@ npx motion3d-mcp setup claude-code
 # Connect Remote Streamable HTTP MCP (zero install, zero API key for free MIT catalog)
 claude mcp add --transport http motion3d https://mcp.motion3d.dev/mcp
 
-# Or connect local auto-extract stdio MCP (motion3d-mcp@2.5.0 · 16 local / 12 remote tools)
+# Or connect local auto-extract stdio MCP (motion3d-mcp@2.6.0 · 17 local / 13 remote tools)
 claude mcp add motion3d -- npx -y motion3d-mcp
 
 # Authorize your account in a browser and inspect project readiness
 npx motion3d-mcp login
 npx motion3d-mcp status
-npx motion3d-mcp verify ./src --framework nextjs-app-router
+npx motion3d-mcp verify ./src --framework nextjs-app-router --mobile-qa --sheet out/sheet.png --offline
 ```
 
 ## Account and delivery
@@ -45,7 +45,7 @@ Use the commercial releases feed for version and industry discovery. The owner's
 
 ## Repository Map (13 Self-Contained MIT Skills)
 
-- `skills/motion3d/` — Master v3.3 router (Taxonomy `v2.1.0`, 9 Capabilities + `renderer`) dispatching **12 sibling MIT skills** (incl. **8 MIT Craft/Pipeline Skills** + 4 offline starters), **26 free `@motion3d` Shadcn blocks** (12 free works + 14 free TSL blocks), unified **`/studio/`** + `/studio/?mode=ai` + **11 free browser 3D tools** (incl. `/tools/3d-camera-previs/` & `/tools/4k-cinema-recorder/`), **all 119+ open watermark-free previews** (`/preview/<slug>/?clean=1`), **18 ComfyUI camera shot scripts**, and **`428+` live catalog assets** (`119` works: `40/35/16/28` + `309` video skills) via `motion3d-mcp@2.5.0` (16 local / 12 remote tools) or zero-MCP CLI.
+- `skills/motion3d/` — Master v3.4 router (Taxonomy `v2.1.0`, 9 Capabilities + `renderer`) dispatching **12 sibling MIT skills** (incl. **8 MIT Craft/Pipeline Skills** + 4 offline starters), **26 free `@motion3d` Shadcn blocks** (12 free works + 14 free TSL blocks), unified **`/studio/`** + `/studio/?mode=ai` + **11 free browser 3D tools** (incl. `/tools/3d-camera-previs/` & `/tools/4k-cinema-recorder/`), **all 119+ open watermark-free previews** (`/preview/<slug>/?clean=1`), **18 ComfyUI camera shot scripts**, and **`428+` live catalog assets** (`119` works: `40/35/16/28` + `309` video skills) via `motion3d-mcp@2.6.0` (17 local / 13 remote tools incl. 0-credit `extract_brand_dna` & universal `verify --mobile-qa --sheet --offline`) or zero-MCP CLI.
 - `skills/cinema-breakdown-reel/` *(v1.1)* — 18s 16:9 Ultra HD 60fps architectural process-breakdown film skill (2D Plan → Wireframe → Clay/Depth/Normal sweeps → live Take Control + 5-gate QA).
 - `skills/threejs-60fps-craft/` *(v3.1 · 40-Point)* — Dual-stack WebGL2 & WebGPU/TSL 60fps craft rules (`GPUTierDetector` 4-tier scaling, `<= 220KB gz` WebGPU payload budget vs un-treeshaken `three.webgpu.js + three.tsl.js = 464.8 KB gz`, `await renderer.init()` + `await renderer.compileAsync()`, Compute→WebGL2 fallback, DPR `<= 2`, hard `cancelAnimationFrame` / `setAnimationLoop(null)`, ACES 85/15).
 - `skills/threejs-dual-cinema/` *(v3.2 Tri-Delivery)* — One Codebase, Three Deliverables: `window.__KINO_RENDER__.seek(t)` (`max_diff === 0`) + `--pass beauty|clay|depth|normal` + `--flicker-audit` + optional pure-MIT `animejs@^5.0.1` clock delivering 60fps "Take Control" interactive 3D hero + 4K/1080p 60fps trailer MP4 + anti-bleed AI-video control masters (`references/dual-cinema-starter.html`, `references/threejs-pass-override.mjs`, `references/render-4k-mp4.mjs`).

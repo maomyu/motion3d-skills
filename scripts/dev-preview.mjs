@@ -77,23 +77,24 @@ if (process.argv.includes("--check")) {
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "skills/motion3d/references/catalog-index.json"), "utf8"));
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.equal(index.schema_version, pkg.version);
-  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.5.0");
-  assert.equal(index.mcp_tools_count, 16);
-  assert.equal(index.mcp_remote_tools_count, 12);
+  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.6.0");
+  assert.equal(index.mcp_tools_count, 17);
+  assert.equal(index.mcp_remote_tools_count, 13);
   assert.ok(index.mcp_cli_commands.includes("login"));
   assert.ok(index.mcp_cli_commands.includes("setup-video"));
   const toolSet = (transport) => new Set(index.mcp_tools[transport]);
-  assert.equal(index.mcp_tools.stdio.length, 16);
-  assert.equal(toolSet("stdio").size, 16);
-  assert.equal(index.mcp_tools.remote.length, 12);
-  assert.equal(toolSet("remote").size, 12);
+  assert.equal(index.mcp_tools.stdio.length, 17);
+  assert.equal(toolSet("stdio").size, 17);
+  assert.equal(index.mcp_tools.remote.length, 13);
+  assert.equal(toolSet("remote").size, 13);
   for (const transport of ["stdio", "remote"]) {
     assert.ok(toolSet(transport).has("get_account_entitlements"));
+    assert.ok(toolSet(transport).has("extract_brand_dna"));
   }
   const videoTools = new Set(["video_list_styles", "video_setup_runtime", "video_render_short", "video_check_job"]);
   for (const vt of videoTools) assert.ok(toolSet("stdio").has(vt));
   const shared = index.mcp_tools.stdio.filter(name => name !== "install_motion3d_asset" && !videoTools.has(name));
-  assert.equal(shared.length, 11);
+  assert.equal(shared.length, 12);
   assert.deepEqual(toolSet("remote"), new Set([...shared, "get_motion3d_install_package"]));
 
   const bySlug = rows => new Set(rows.map(row => row.slug));
@@ -135,7 +136,7 @@ if (process.argv.includes("--check")) {
       }
     }
   }
-  console.log("[verify] Catalog v3.3.0: 119 works, 309 skills, 107 single-work offers, 119 open previews, 16 local / 12 remote MCP tools.");
+  console.log("[verify] Catalog v3.4.0: 119 works, 309 skills, 107 single-work offers, 119 open previews, 17 local / 13 remote MCP tools.");
   for (const [route, target] of Object.entries(ROUTES)) {
     if (!fs.existsSync(target)) {
       console.error(`[verify] Missing route target for ${route}: ${target}`);
