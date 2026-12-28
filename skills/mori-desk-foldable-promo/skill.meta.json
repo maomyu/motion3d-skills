@@ -1,0 +1,116 @@
+{
+  "slug": "mori-desk-foldable-promo",
+  "name_en": "Mori — 3D Foldable Desk App Launch Film",
+  "name_zh": "Mori 实木桌面 3D 折叠屏 App 宣传片",
+  "tagline_en": "30s 60fps tactile warm-oak 3D foldable hardware App launch film with 16-sample GPU linear-light motion blur, 8 studio desk skins & 108 BPM CC0 brass soundtrack.",
+  "tagline_zh": "30 秒真 60fps 实木桌面 3D 折叠屏 App 宣传片：真实 3D 铰链展开、16 采样 GPU 线性光动态模糊、8 套影棚桌面皮肤与 108 BPM CC0 原声铜管踩点。",
+  "category": "launch-film",
+  "category_zh": "产品发布片",
+  "category_en": "Launch Film",
+  "tags": [
+    "launch-demo",
+    "foldable-3d",
+    "desk-cut",
+    "app-promo",
+    "threejs-webgl2",
+    "gpu-motion-blur",
+    "beat-synced-audio"
+  ],
+  "aspect_ratio": "16:9",
+  "resolution": "1920x1080",
+  "default_duration_s": 30,
+  "fps": 60,
+  "has_audio": true,
+  "skins": 8,
+  "featured": true,
+  "free": true,
+  "tier": "free",
+  "access_level": "free",
+  "version": "v5.0",
+  "license": "MIT (code & procedural SFX) + CC0-1.0 (Downtown Boogie soundtrack)",
+  "compatible_agents": [
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "Antigravity",
+    "OpenClaw"
+  ],
+  "render_engines": [
+    "Motion3D Local Renderer (Playwright+FFmpeg)",
+    "Three.js WebGL2 (r187)"
+  ],
+  "palettes": [
+    {
+      "id": "warm-oak",
+      "name": "Warm Oak Morning",
+      "bg": "#A9835C",
+      "surface": "#F8F2E7",
+      "ink": "#161310",
+      "accent": "#235B47",
+      "accent2": "#D08335"
+    },
+    {
+      "id": "hinoki-morning",
+      "name": "Hinoki Cypress",
+      "bg": "#D6C3A4",
+      "surface": "#F7F8F0",
+      "ink": "#161D17",
+      "accent": "#2D6B4B",
+      "accent2": "#C49034"
+    },
+    {
+      "id": "walnut-atelier",
+      "name": "Walnut Atelier",
+      "bg": "#1C120C",
+      "surface": "#201814",
+      "ink": "#FFFFFF",
+      "accent": "#DFA254",
+      "accent2": "#E3824D"
+    },
+    {
+      "id": "kyoto-stone",
+      "name": "Kyoto Travertine",
+      "bg": "#C5C0B7",
+      "surface": "#F4F3F0",
+      "ink": "#14171A",
+      "accent": "#2A5570",
+      "accent2": "#BF7645"
+    },
+    {
+      "id": "linen-studio",
+      "name": "Warm Linen Studio",
+      "bg": "#DBCBB6",
+      "surface": "#FBF6EE",
+      "ink": "#1C1612",
+      "accent": "#A94930",
+      "accent2": "#CE923C"
+    },
+    {
+      "id": "cedar-sun",
+      "name": "Golden Cedar",
+      "bg": "#B38054",
+      "surface": "#FAF1E2",
+      "ink": "#18110C",
+      "accent": "#1B5240",
+      "accent2": "#D67524"
+    },
+    {
+      "id": "slate-gallery",
+      "name": "Slate Gallery",
+      "bg": "#11151B",
+      "surface": "#181C22",
+      "ink": "#FFFFFF",
+      "accent": "#5FB094",
+      "accent2": "#E5A852"
+    },
+    {
+      "id": "terracotta-warm",
+      "name": "Terracotta Clay",
+      "bg": "#BC8C74",
+      "surface": "#FAF2EB",
+      "ink": "#1C110D",
+      "accent": "#215243",
+      "accent2": "#BD5532"
+    }
+  ]
+}

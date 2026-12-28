@@ -1,9 +1,9 @@
 {
   "name": "motion3d-skills",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "private": true,
   "type": "module",
-  "description": "13 MIT Motion3D Skills 3.4.0 for 3D websites and video, with motion3d-mcp@2.6.0, OAuth account access, 17 local / 13 remote tools (incl. 0-credit extract_brand_dna & universal verify), all 119+ open previews, and 428+ catalog assets.",
+  "description": "14 MIT Motion3D Skills 3.5.0 for 3D websites and 60fps launch videos (incl. Mori 3D foldable desk flagship), with motion3d-mcp@2.7.0, 17 local / 13 remote tools, all 120+ open previews, and 430+ catalog assets.",
   "scripts": {
     "dev": "node scripts/dev-preview.mjs",
     "doctor": "node skills/code-diff-devtool-launch/scripts/render_video.mjs --check-env",

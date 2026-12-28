@@ -1,11 +1,11 @@
 {
-  "schema_version": "3.4.0",
+  "schema_version": "3.5.0",
   "taxonomy_version": "2.1.0",
   "updated_at": "2026-12-27",
   "source": "https://motion3d.dev/",
   "studio_url": "https://motion3d.dev/studio/",
   "studio_ai_connect_url": "https://motion3d.dev/studio/?mode=ai",
-  "mcp_server": "npx -y motion3d-mcp@2.6.0",
+  "mcp_server": "npx -y motion3d-mcp@2.7.0",
   "remote_mcp_url": "https://mcp.motion3d.dev/mcp",
   "mcp_tools_count": 17,
   "mcp_cli_commands": [
@@ -19,19 +19,20 @@
   ],
   "roadmap_milestone": "v3.4.0 / MCP v2.6.0 (Route A Phase 1 Core): 13 MIT skills, 17 local / 13 remote MCP tools incl. 0-credit extract_brand_dna, universal verify --mobile-qa --sheet --offline, mix_only audio QA & user-isolated Brand DNA",
   "live_catalog_counts": {
-    "works_total": 119,
+    "works_total": 120,
     "works_free": 12,
     "works_pro": 107,
     "open_live_previews_total": 119,
     "tsl_blocks_free": 14,
     "shadcn_blocks_total": 26,
-    "skills_total": 309,
-    "skills_free": 41,
+    "skills_total": 310,
+    "skills_free": 42,
     "skills_pro": 268,
-    "tools_total": 11,
+    "tools_total": 13,
     "agent_skills_total": 8,
-    "all_total": 428,
-    "all_free": 53
+    "all_total": 430,
+    "all_free": 53,
+    "free_total": 54
   },
   "pillars": [
     {
@@ -715,7 +716,7 @@
   ],
   "open_live_previews": {
     "policy": "all-public-3d-works",
-    "total": 119,
+    "total": 120,
     "free_mit": 12,
     "pro_open_preview": 107,
     "pro_flagship": 107,
@@ -736,6 +737,7 @@
       "dither-tide"
     ],
     "pro_flagship_slugs": [
+      "chrono-m-rangefinder",
       "aero-titanium-card",
       "aethelis-spiral",
       "albaia",
@@ -845,6 +847,12 @@
       "wuxia-cloud-realm"
     ],
     "items": [
+      {
+        "slug": "chrono-m-rangefinder",
+        "access": "pro-open-preview",
+        "clean_preview_url": "https://motion3d.dev/preview/chrono-m-rangefinder/?clean=1",
+        "page_url": "https://motion3d.dev/works/chrono-m-rangefinder/"
+      },
       {
         "slug": "neural-silk-hero",
         "access": "free-mit",
@@ -2298,6 +2306,118 @@
     }
   ],
   "free_skills": [
+    {
+      "slug": "mori-desk-foldable-promo",
+      "name_en": "Mori — 3D Foldable Desk App Launch Film",
+      "name_zh": "Mori 实木桌面 3D 折叠屏 App 宣传片",
+      "pillar": "video-skills",
+      "skill_group": "commercial",
+      "skill_group_en": "Commercial & Launch",
+      "category": "launch-film",
+      "category_en": "Launch Film",
+      "difficulty": "advanced",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "duration_s": 30,
+      "fps": 60,
+      "has_audio": true,
+      "skins_count": 8,
+      "license": "MIT (code & procedural SFX) + CC0-1.0 (Downtown Boogie soundtrack)",
+      "palettes": [
+        {
+          "id": "warm-oak",
+          "name": "Warm Oak Morning",
+          "bg": "#A9835C",
+          "surface": "#F8F2E7",
+          "ink": "#161310",
+          "accent": "#235B47",
+          "accent2": "#D08335"
+        },
+        {
+          "id": "hinoki-morning",
+          "name": "Hinoki Cypress",
+          "bg": "#D6C3A4",
+          "surface": "#F7F8F0",
+          "ink": "#161D17",
+          "accent": "#2D6B4B",
+          "accent2": "#C49034"
+        },
+        {
+          "id": "walnut-atelier",
+          "name": "Walnut Atelier",
+          "bg": "#1C120C",
+          "surface": "#201814",
+          "ink": "#FFFFFF",
+          "accent": "#DFA254",
+          "accent2": "#E3824D"
+        },
+        {
+          "id": "kyoto-stone",
+          "name": "Kyoto Travertine",
+          "bg": "#C5C0B7",
+          "surface": "#F4F3F0",
+          "ink": "#14171A",
+          "accent": "#2A5570",
+          "accent2": "#BF7645"
+        },
+        {
+          "id": "linen-studio",
+          "name": "Warm Linen Studio",
+          "bg": "#DBCBB6",
+          "surface": "#FBF6EE",
+          "ink": "#1C1612",
+          "accent": "#A94930",
+          "accent2": "#CE923C"
+        },
+        {
+          "id": "cedar-sun",
+          "name": "Golden Cedar",
+          "bg": "#B38054",
+          "surface": "#FAF1E2",
+          "ink": "#18110C",
+          "accent": "#1B5240",
+          "accent2": "#D67524"
+        },
+        {
+          "id": "slate-gallery",
+          "name": "Slate Gallery",
+          "bg": "#11151B",
+          "surface": "#181C22",
+          "ink": "#FFFFFF",
+          "accent": "#5FB094",
+          "accent2": "#E5A852"
+        },
+        {
+          "id": "terracotta-warm",
+          "name": "Terracotta Clay",
+          "bg": "#BC8C74",
+          "surface": "#FAF2EB",
+          "ink": "#1C110D",
+          "accent": "#215243",
+          "accent2": "#BD5532"
+        }
+      ],
+      "tags": [
+        "launch-demo",
+        "foldable-3d",
+        "desk-cut",
+        "app-promo",
+        "threejs-webgl2",
+        "gpu-motion-blur",
+        "beat-synced-audio"
+      ],
+      "use_cases": [
+        "30-second 60fps tactile App launch films for iOS, Android, foldable devices, Product Hunt, and App Store previews",
+        "Physical warm-oak studio desk storytelling with real 3D hinge articulation, 16-sample GPU optical motion blur, and 108 BPM brass beat-locks",
+        "Zero-CDN offline Three.js r187 bundle customizable in Claude Code & Cursor across 8 calibrated desk skins with CC0-1.0 audio master"
+      ],
+      "cover_url": "https://motion3d.dev/media/skills/mori-desk-foldable-promo/cover.webp",
+      "page_url": "https://motion3d.dev/skills/mori-desk-foldable-promo/",
+      "open_preview_url": "https://motion3d.dev/preview/mori-desk-foldable-promo/",
+      "install_cmd": "npx skills add https://github.com/maomyu/motion3d-skills --skill mori-desk-foldable-promo",
+      "bundled_skill": "mori-desk-foldable-promo",
+      "single_buy": false
+    },
     {
       "slug": "kinetic-orb-showreel-ident",
       "name_en": "Kinetic Orb 7-Chapter Showreel Ident",
@@ -5064,6 +5184,43 @@
   ],
   "pro_works": [
     {
+      "slug": "chrono-m-rangefinder",
+      "title_en": "CHRONO-M — Retro Rangefinder Photoreal 3D Optical & Mechanical Cutaway",
+      "title_zh": "CHRONO-M 复古旁轴旗舰相机 — 棚拍级 3D 光学机械剖切",
+      "pillar": "scenes-shaders",
+      "category": "3d-scene",
+      "category_en": "3D Scenes",
+      "industry": "automotive-hardware",
+      "theme": "light",
+      "difficulty": "advanced",
+      "tech_stack": [
+        "Three.js",
+        "WebGL2",
+        "Blender CAD",
+        "HTML5"
+      ],
+      "capabilities": [
+        "3d-object",
+        "cursor-physics",
+        "live-controller"
+      ],
+      "cover_url": "https://motion3d.dev/media/chrono-m-rangefinder/cover.webp",
+      "page_url": "https://motion3d.dev/works/chrono-m-rangefinder/",
+      "clean_preview_url": "https://motion3d.dev/preview/chrono-m-rangefinder/?clean=1",
+      "buy_url": "https://motion3d.dev/buy/work/chrono-m-rangefinder/",
+      "single_buy": true,
+      "allow_single_buy": true,
+      "sku_key": "single_49",
+      "price_tier": "single_49",
+      "pricing": {
+        "cny": 49.9,
+        "usd": 7.2,
+        "price_tier": "single_49",
+        "sku_key": "single_49",
+        "single_buy": true
+      }
+    },
+    {
       "slug": "aero-titanium-card",
       "title_en": "AERO TITANIUM — Grade-5 Titanium 3D Fintech Card Site",
       "title_zh": "AERO TITANIUM 5 级钛金属金融卡体积光 3D 官网全站",
@@ -6992,7 +7149,7 @@
   ],
   "video_skill_purchase": {
     "single_buy": false,
-    "free": 41,
+    "free": 42,
     "membership_only": 268
   },
   "public_palettes": {
@@ -10297,6 +10454,28 @@
         {
           "hex": "#1B2230",
           "name": "Nocturne Slate Veil"
+        }
+      ],
+      "chrono-m-rangefinder": [
+        {
+          "hex": "#F3F1EC",
+          "name": "Warm Ivory Studio Sweep"
+        },
+        {
+          "hex": "#B8B2A7",
+          "name": "Champagne Brushed Titanium"
+        },
+        {
+          "hex": "#1B1C1F",
+          "name": "Charcoal Vulcanite Pebble"
+        },
+        {
+          "hex": "#BA985E",
+          "name": "Horological Champagne Brass"
+        },
+        {
+          "hex": "#C4622D",
+          "name": "Warm Copper Index"
         }
       ]
     },
@@ -17065,6 +17244,36 @@
         {
           "hex": "#7C83F8",
           "name": null
+        }
+      ],
+      "mori-desk-foldable-promo": [
+        {
+          "hex": "#A9835C",
+          "name": "Warm Oak Morning"
+        },
+        {
+          "hex": "#F8F2E7",
+          "name": "Cream Paper"
+        },
+        {
+          "hex": "#161310",
+          "name": "Editorial Ink"
+        },
+        {
+          "hex": "#235B47",
+          "name": "Uji Matcha Green"
+        },
+        {
+          "hex": "#D08335",
+          "name": "Roasted Amber"
+        },
+        {
+          "hex": "#1C120C",
+          "name": "Walnut Atelier"
+        },
+        {
+          "hex": "#11151B",
+          "name": "Slate Gallery"
         }
       ]
     }

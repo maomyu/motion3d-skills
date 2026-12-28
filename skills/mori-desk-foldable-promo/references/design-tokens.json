@@ -1,0 +1,106 @@
+{
+  "slug": "mori-desk-foldable-promo",
+  "version": "5.0.0",
+  "aspect_ratio": "16:9",
+  "resolution": "1920x1080",
+  "fps": 60,
+  "duration_s": 30,
+  "bpm": 108,
+  "shutter_angle_deg": 144,
+  "gpu_motion_blur": {
+    "format": "RGBA16F",
+    "linear_light": true,
+    "ultra_fast_samples": 16,
+    "medium_samples": 10
+  },
+  "skins": [
+    {
+      "id": "warm-oak",
+      "name": "Warm Oak Morning",
+      "bg": "#A9835C",
+      "surface": "#F8F2E7",
+      "ink": "#161310",
+      "accent": "#235B47",
+      "accent2": "#D08335",
+      "dark": false
+    },
+    {
+      "id": "hinoki-morning",
+      "name": "Hinoki Cypress",
+      "bg": "#D6C3A4",
+      "surface": "#F7F8F0",
+      "ink": "#161D17",
+      "accent": "#2D6B4B",
+      "accent2": "#C49034",
+      "dark": false
+    },
+    {
+      "id": "walnut-atelier",
+      "name": "Walnut Atelier",
+      "bg": "#1C120C",
+      "surface": "#201814",
+      "ink": "#FFFFFF",
+      "accent": "#DFA254",
+      "accent2": "#E3824D",
+      "dark": true
+    },
+    {
+      "id": "kyoto-stone",
+      "name": "Kyoto Travertine",
+      "bg": "#C5C0B7",
+      "surface": "#F4F3F0",
+      "ink": "#14171A",
+      "accent": "#2A5570",
+      "accent2": "#BF7645",
+      "dark": false
+    },
+    {
+      "id": "linen-studio",
+      "name": "Warm Linen Studio",
+      "bg": "#DBCBB6",
+      "surface": "#FBF6EE",
+      "ink": "#1C1612",
+      "accent": "#A94930",
+      "accent2": "#CE923C",
+      "dark": false
+    },
+    {
+      "id": "cedar-sun",
+      "name": "Golden Cedar",
+      "bg": "#B38054",
+      "surface": "#FAF1E2",
+      "ink": "#18110C",
+      "accent": "#1B5240",
+      "accent2": "#D67524",
+      "dark": false
+    },
+    {
+      "id": "slate-gallery",
+      "name": "Slate Gallery",
+      "bg": "#11151B",
+      "surface": "#181C22",
+      "ink": "#FFFFFF",
+      "accent": "#5FB094",
+      "accent2": "#E5A852",
+      "dark": true
+    },
+    {
+      "id": "terracotta-warm",
+      "name": "Terracotta Clay",
+      "bg": "#BC8C74",
+      "surface": "#FAF2EB",
+      "ink": "#1C110D",
+      "accent": "#215243",
+      "accent2": "#BD5532",
+      "dark": false
+    }
+  ],
+  "audio": {
+    "track": "Downtown Boogie",
+    "composer": "Bryan Teoh",
+    "license": "CC0 1.0 Universal (Public Domain Dedication)",
+    "bpm": 108,
+    "loudness_lufs": -14.03,
+    "true_peak_dbtp": -3.07
+  }
+}

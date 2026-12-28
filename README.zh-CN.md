@@ -2,29 +2,30 @@
 
 [English](README.md) · **简体中文**
 
-# Motion3D Skills v3.3（`motion3d-skills`）
+# Motion3D Skills v3.5（`motion3d-skills`）
 
-**面向 AI 编程助手的新一代 WebGPU + TSL + 神经布料物理 + 3DGS 空间门户 + 双端 4K 60fps 预告片开源技能库——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文即可落地 60fps 3D 首屏、把 40MB AI 模型压成 1MB、零费用直出 4K/1080p MP4（零外链 CDN、无需 API Key）。**
+**面向 AI 编程助手的新一代 3D 官网与 60fps 商业宣传片开源技能库（14 套全离线 MIT 技能，含全新 Mori 30 秒 60fps 实木桌面 3D 折叠屏 App 旗舰大片 `mori-desk-foldable-promo`）——接上 Claude Code、Cursor、ChatGPT、DeepSeek 或 Antigravity 后，直接说中文即可落地 60fps 3D 首屏、把 40MB AI 模型压成 1MB、零费用直出 4K/1080p 有声 MP4（零外链 CDN、无需 API Key）。**
 
-[![Version](https://img.shields.io/badge/Version-3.3.0-0ea5e9.svg)](package.json)
+[![Version](https://img.shields.io/badge/Version-3.5.0-0ea5e9.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0284c7.svg)](https://mcp.motion3d.dev/)
-[![Offline Skills](https://img.shields.io/badge/离线_MIT_技能-13_套开箱即用-2563eb.svg)](#仓库内置-13-套离线-mit-技能清单)
+[![Offline Skills](https://img.shields.io/badge/离线_MIT_技能-14_套开箱即用-2563eb.svg)](#仓库内置-14-套离线-mit-技能清单)
 [![Shadcn Blocks](https://img.shields.io/badge/免费_Shadcn_区块-26_个_%40motion3d-16a34a.svg)](#26-个永久免费-motion3d-shadcn-区块12-套作品--14-套-tsl-区块)
-[![Live Catalog](https://img.shields.io/badge/实时全库-428%2B_套资产-7c3aed.svg)](https://motion3d.dev/zh/)
+[![Live Catalog](https://img.shields.io/badge/实时全库-430_套资产-7c3aed.svg)](https://motion3d.dev/zh/)
 
-[观看 20 秒 1080p 60fps 示范片](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [统一工作台 / AI 两步接入](https://motion3d.dev/zh/studio/?mode=ai) · [中文官网](https://motion3d.dev/zh/) · [免费画廊](https://motion3d.dev/zh/free/) · [309 套视频技能](https://motion3d.dev/zh/skills/) · [8 套免费 3D 工艺 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [11 款免费在线 3D 工具](https://motion3d.dev/zh/tools/) · [MCP v2.5 配置](https://motion3d.dev/zh/mcp/)
+[观看 20 秒 1080p 60fps 示范片](https://github.com/maomyu/motion3d-skills/releases/download/v2.1.0/motion3d-skills-launch-1080p.mp4) · [统一工作台 / AI 两步接入](https://motion3d.dev/zh/studio/?mode=ai) · [中文官网](https://motion3d.dev/zh/) · [免费画廊](https://motion3d.dev/zh/free/) · [310 套视频技能](https://motion3d.dev/zh/skills/) · [8 套免费 3D 工艺 Skills](https://motion3d.dev/zh/assets/agent-skills/) · [13 款免费在线 3D 工具](https://motion3d.dev/zh/tools/) · [MCP v2.7 配置](https://motion3d.dev/zh/mcp/)
 
 </div>
 
 ---
 
-## Motion3D Skills v3.3
+## Motion3D Skills v3.5
 
-3.3.0 版新增 OAuth 2.1 账号接入、公开预览卡与按版本记录的商业上新。连接 **`motion3d-mcp@2.5.0`** 后，本地 Stdio 提供 **16 个工具**（含 4 个本地 BT.709 视频工具与声学盲检）、远程 HTTP 提供 **12 个工具**，其中 `get_account_entitlements` 可查询本人权益。仓内的 **13 套 MIT 技能**覆盖以下制作流程。
+3.5.0 版正式开源 **`mori-desk-foldable-promo`**（30.0s 60fps 纯离线 Three.js r187 实木桌面 3D 折叠屏 App 宣传片，含 16 采样 GPU 线性光动态模糊、8 套桌面皮肤与 108 BPM CC0-1.0 铜管原声）并同步对齐 **`motion3d-mcp@2.7.0`**（本地 **17 工具** / 远程 **13 工具**，站内 **430 套资产**：120 套 3D 官网 + 310 套视频 Skills）。仓内的 **14 套 MIT 技能**覆盖以下制作流程：
 
 | 技术前沿 | 新增 / 升级技能 | 解决的核心工程痛点（均附 100% 离线可运行源码） |
 |---|---|---|
+| **0. 3D 折叠屏商业宣传片** | [`mori-desk-foldable-promo`](skills/mori-desk-foldable-promo/SKILL.md) *(v5.0 · 新增)* | **30.0s @ 60fps 实木桌面 3D 折叠屏 App 大片**：纯离线 Three.js r187 WebGL2，含真实 3D 折叠铰链展开、钛合金手机、3D 浮空交互卡片、**16 采样 `RGBA16F` GPU 线性光动态模糊**、**8 套通过 WCAG 实测的桌面皮肤**与 **108 BPM CC0-1.0 铜管原声母带**（附完整 `MUSIC_LICENSE_PROVENANCE.json` 与 `beat_grid.json`）。 |
 | **1. 一码三端 4K 影院** | [`threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) *(v3.2)* | 一套确定性 Three.js r187+ WebGPU/TSL / WebGL2 代码（`window.__KINO_RENDER__.seek(t)`，`max_diff === 0` + `--pass beauty\|clay\|depth\|normal` + `--flicker-audit` + 可选纯 MIT `animejs@^5.0.1`）：同时交付 **60fps「Take Control」交互 3D 首屏**、**零成本 4K/1080p 60fps H.264 MP4 预告片**，以及 **AI 视频防透底素模/深度/法线运镜母带**。 |
 | **2. WebGPU + TSL 节点着色器** | [`webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) *(v3.1)* | Three.js r187+ `WebGPURenderer` + `three/tsl` 实战库，彻底淘汰脆弱的 GLSL 字符串与 `onBeforeCompile`：覆盖 **14 个免费 MIT `@motion3d/tsl-*` Shadcn 区块**（Zone A 零 Compute：液态玻璃、XeGTAO、`8-Pass Bloom`、Newton SSR、TAAU、全息薄膜、噪声溶解、体积丁达尔、涟漪折射；Zone B Compute：柔光箱阴影、运动模糊、Curl 粒子、软绳物理、反应扩散）+ 可选纯 MIT `animejs@^5.0.1` + GLSL→TSL 迁移表。 |
 | **3. AI 3D 模型 40MB→1MB + `.bake`** | [`ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) *(v3.1)* | 把 **Tripo / Meshy / Hunyuan3D / Rodin** 导出的 15–40MB 臃肿模型压至 **`~1.0 MB`** 60fps 移动端首屏（`gltf-transform` Meshopt + 1024px WebP/KTX2 脚本、A–D 预算分级、居中落地归一化、v3.1 刚体 **`.bake` 预烘焙多弹跳间接光与接触阴影**、5 套影棚灯箱预设 + [零登录在线 GLB 压缩器](https://motion3d.dev/tools/glb-viewer-and-compressor/)）。 |

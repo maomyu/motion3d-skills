@@ -1,0 +1,16 @@
+{
+  "track_title": "Downtown Boogie",
+  "composer": "Bryan Teoh",
+  "original_publisher": "FreePD.com",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "commercial_use": true,
+  "attribution_required": false,
+  "source_mirror_url": "https://raw.githubusercontent.com/SoundSafari/CC0-1.0-Music/main/freepd.com/Downtown%20Boogie.mp3",
+  "archive_org_preservation": "https://archive.org/details/freepd",
+  "sfx_license": "MIT (procedural synthesis via motion3d-mcp/pipeline/audio_master.py)",
+  "native_bpm": 104.9977,
+  "master_bpm": 108.0,
+  "tempo_shift_pct": 2.86,
+  "arrangement": "Beats 0..28 (4-beat live hi-hat count-in + 6 bars live funk bass/wah-guitar pocket) crossfade-spliced seamlessly on exact downbeat zero-crossing to Finale Beats 200..226.4 (6 bars full studio brass/horn section climax + live band button finale hit at Beat 52 = 28.8889s + natural cymbal ringout to 30.000s), layered with restrained organic Foley cues from motion3d-mcp/assets/sfx/ and mastered via 2-pass EBU R128 loudnorm to -14.03 LUFS."
+}

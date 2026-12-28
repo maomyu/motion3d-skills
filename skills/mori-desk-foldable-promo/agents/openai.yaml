@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mori — 3D Foldable Desk App Launch Film"
+  short_description: "30s 60fps offline Three.js r187 tactile warm-oak 3D foldable App launch film with 8 skins, 16x GPU motion blur & 108 BPM CC0 brass audio."
+  default_prompt: "Customize Mori (mori-desk-foldable-promo) for my app with our screens, headlines, and chosen studio desk skin, then render a deterministic 1920x1080 60fps MP4."

@@ -20,6 +20,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
 const ROUTES = {
+  "/mori-desk-foldable": path.join(ROOT, "skills/mori-desk-foldable-promo"),
   "/dither-tide": path.join(ROOT, "skills/dither-tide-shader/references/demo"),
   "/code-diff-launch": path.join(ROOT, "skills/code-diff-devtool-launch/references/starter-template.html"),
   "/vertical-velocity": path.join(ROOT, "skills/vertical-velocity-sting/references/starter-template.html"),
@@ -41,6 +42,7 @@ const DESIGN_SKILLS_REQUIRED = [
 ];
 
 const RUNNABLE_STARTERS_REQUIRED = [
+  "skills/mori-desk-foldable-promo/index.html",
   "skills/threejs-dual-cinema/references/dual-cinema-starter.html",
   "skills/threejs-dual-cinema/references/render-4k-mp4.mjs",
   "skills/webgpu-tsl-blocks/references/tsl-starter-scene.mjs",
@@ -77,7 +79,7 @@ if (process.argv.includes("--check")) {
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "skills/motion3d/references/catalog-index.json"), "utf8"));
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.equal(index.schema_version, pkg.version);
-  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.6.0");
+  assert.equal(index.mcp_server, "npx -y motion3d-mcp@2.7.0");
   assert.equal(index.mcp_tools_count, 17);
   assert.equal(index.mcp_remote_tools_count, 13);
   assert.ok(index.mcp_cli_commands.includes("login"));
@@ -99,8 +101,8 @@ if (process.argv.includes("--check")) {
 
   const bySlug = rows => new Set(rows.map(row => row.slug));
   const workSlugs = bySlug([...index.free_works, ...index.pro_works]);
-  assert.equal(workSlugs.size, 119);
-  assert.equal(index.pro_works.length, 107);
+  assert.equal(workSlugs.size, 120);
+  assert.equal(index.pro_works.length, 108);
   assert.equal(index.free_works.length, 12);
   for (const item of [...index.free_works, ...index.pro_works]) {
     const paid = index.pro_works.includes(item);
@@ -114,17 +116,18 @@ if (process.argv.includes("--check")) {
   }
   assert.deepEqual(new Set(index.open_live_previews.free_mit_slugs), bySlug(index.free_works));
   const proPreviewSlugs = new Set(index.open_live_previews.pro_flagship_slugs);
-  assert.equal(proPreviewSlugs.size, 107);
+  assert.equal(proPreviewSlugs.size, 108);
   for (const slug of proPreviewSlugs) assert.ok(workSlugs.has(slug));
   assert.deepEqual(bySlug(index.open_live_previews.items), workSlugs);
-  assert.equal(bySlug(index.open_live_previews.items).size, 119);
-  assert.deepEqual(index.video_skill_purchase, {single_buy: false, free: 41, membership_only: 268});
-  assert.equal(index.free_skills.length, 41);
+  assert.equal(bySlug(index.open_live_previews.items).size, 120);
+  assert.deepEqual(index.video_skill_purchase, {single_buy: false, free: 42, membership_only: 268});
+  assert.equal(index.free_skills.length, 42);
+  assert.equal(index.free_skills[0].slug, "mori-desk-foldable-promo");
   assert.ok(index.free_skills.every(s => s.single_buy === false));
   assert.equal(index.tsl_blocks.length, 14);
   assert.equal(index.free_design_skills.length, 8);
   assert.deepEqual(new Set(Object.keys(index.public_palettes.work)), workSlugs);
-  assert.equal(Object.keys(index.public_palettes.skill).length, 309);
+  assert.equal(Object.keys(index.public_palettes.skill).length, 310);
   for (const group of Object.values(index.public_palettes)) {
     for (const swatches of Object.values(group)) {
       assert.ok(swatches.length <= 8);
@@ -136,7 +139,7 @@ if (process.argv.includes("--check")) {
       }
     }
   }
-  console.log("[verify] Catalog v3.4.0: 119 works, 309 skills, 107 single-work offers, 119 open previews, 17 local / 13 remote MCP tools.");
+  console.log("[verify] Catalog v3.5.0: 120 works, 310 skills (42 free, #1 mori-desk-foldable-promo), 108 single-work offers, 120 open previews, 17 local / 13 remote MCP tools.");
   for (const [route, target] of Object.entries(ROUTES)) {
     if (!fs.existsSync(target)) {
       console.error(`[verify] Missing route target for ${route}: ${target}`);
@@ -150,7 +153,7 @@ if (process.argv.includes("--check")) {
       process.exit(1);
     }
   }
-  for (const slug of ["motion3d", "cinema-breakdown-reel", "dither-tide-shader", "code-diff-devtool-launch", "vertical-velocity-sting", ...DESIGN_SKILLS_REQUIRED]) {
+  for (const slug of ["motion3d", "mori-desk-foldable-promo", "cinema-breakdown-reel", "dither-tide-shader", "code-diff-devtool-launch", "vertical-velocity-sting", ...DESIGN_SKILLS_REQUIRED]) {
     for (const rel of ["SKILL.md", "LICENSE", "agents/openai.yaml"]) {
       const fp = path.join(ROOT, "skills", slug, rel);
       if (!fs.existsSync(fp)) {
@@ -172,7 +175,7 @@ if (process.argv.includes("--check")) {
       process.exit(1);
     }
   }
-  console.log("[verify] All 13 MIT skills, 7 local starter preview routes, 8 MIT craft/pipeline skills & 11 offline starters verified OK.");
+  console.log("[verify] All 14 MIT skills, 8 local starter preview routes, 8 MIT craft/pipeline skills & 12 offline starters verified OK.");
   process.exit(0);
 }
 

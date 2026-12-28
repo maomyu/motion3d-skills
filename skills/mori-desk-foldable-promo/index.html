@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Mori — 30s Desk Cut 3D Foldable Launch Film</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #141210;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  }
+  #viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: calc(100vh * 16 / 9);
+    max-height: calc(100vw * 9 / 16);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #A9835C;
+  }
+  canvas.layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #mb { display: none; }
+  /* Compact single-line top-right floating interactive preview HUD (0 wrap, 0 subtitle overlap at 720p/900p/1080p!) */
+  #hud {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    height: 34px;
+    gap: 8px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(18, 16, 14, 0.72);
+    backdrop-filter: blur(12px);
+    color: #F6F2EA;
+    font-size: 0.8125rem;
+    line-height: 1;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  }
+  #hud button, #hud select {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FAF6EE;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 3px 9px;
+    height: 24px;
+    font-size: 0.75rem;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  #hud input[type="range"] { width: 120px; height: 14px; accent-color: #5FA88E; }
+  #hud #timeLbl { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #hud #btnAudio { min-width: 64px; }
+  #hud #btnAudio.is-on { background: rgba(95, 168, 142, 0.34); border-color: rgba(145, 226, 196, 0.56); }
+  @media (max-width: 540px) {
+    #hud {
+      top: 8px;
+      right: 8px;
+      left: 8px;
+      max-width: calc(100vw - 16px);
+      height: 34px;
+      gap: 5px;
+      padding: 0 7px;
+      font-size: 0.75rem;
+      justify-content: space-between;
+    }
+    #hud input[type="range"] { width: 62px; min-width: 48px; flex: 1 1 56px; }
+    #hud #timeLbl { display: none; }
+    #hud select { max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
+    #hud button { padding: 3px 7px; }
+  }
+  body.headless #hud, body.clean #hud { display: none !important; }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <canvas id="gl" class="layer" width="1920" height="1080"></canvas>
+  <canvas id="ov" class="layer" width="1920" height="1080"></canvas>
+  <canvas id="mb" class="layer" width="1920" height="1080"></canvas>
+</div>
+
+<div id="hud">
+  <button id="btnPlay" type="button">Play</button>
+  <button id="btnAudio" type="button" title="Toggle CC0 108 BPM Brass Audio">Sound</button>
+  <input id="scrub" type="range" min="0" max="30" step="0.0166667" value="0" aria-label="Timeline scrubber" />
+  <span id="timeLbl">0.00s / 30.00s</span>
+  <select id="skinSel" aria-label="Studio skin"></select>
+</div>
+
+<script type="module">
+import { ASSETS } from './lib/assets_data.js';
+import { SKINS } from './lib/ui_screens.js';
+import { MoriDeskStage, SCENES, BPM, B, DURATION } from './lib/stage_3d.js';
+
+const urlParams = new URLSearchParams(window.location.search);
+if (window.__HEADLESS_CAPTURE__ || urlParams.get('capture') === '1') {
+  document.body.classList.add('headless');
+}
+if (urlParams.get('clean') === '1') {
+  document.body.classList.add('clean');
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+const loadedAssets = {};
+await Promise.all(
+  Object.entries(ASSETS).map(async ([k, uri]) => {
+    loadedAssets[k] = await loadImage(uri);
+  })
+);
+
+const glCanvas = document.getElementById('gl');
+const ovCanvas = document.getElementById('ov');
+const mbCanvas = document.getElementById('mb');
+
+// ============================================================================
+// GPU-ACCELERATED LINEAR-LIGHT OPTICAL MOTION BLUR ACCUMULATOR (WebGL2 RGBA16F!)
+// Zero CPU getImageData() stalls -> 16-sample cinema motion blur in ~25ms/frame!
+// ============================================================================
+function createGpuMotionBlur(canvas) {
+  const gl = canvas.getContext('webgl2', {
+    antialias: false, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: true
+  });
+  const hasFloat = gl && gl.getExtension('EXT_color_buffer_float');
+  if (!gl || !hasFloat) return null;
+
+  const compile = (type, src) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    return sh;
+  };
+  const makeProg = (vs, fs) => {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  };
+
+  const VS = `#version 300 es
+  out vec2 vUv;
+  void main() {
+    vec2 p = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0);
+    vUv = p * 0.5 + 0.5;
+    gl_Position = vec4(p, 0.0, 1.0);
+  }`;
+
+  // Composite WebGL2 3D layer + 2D overlay -> exact sRGB-to-Linear -> multiply by 1/N weight!
+  const FS_ACCUM = `#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  uniform sampler2D uGl;
+  uniform sampler2D uOv;
+  uniform float uWeight;
+  out vec4 fragColor;
+  vec3 srgbToLin(vec3 c) {
+    return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c));
+  }
+  void main() {
+    vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+    vec4 g = texture(uGl, uv);
+    vec4 o = texture(uOv, uv);
+    // Standard premultiplied-alpha / straight-alpha composite in sRGB matching browser canvas stack
+    vec3 compSrgb = g.rgb * (1.0 - o.a) + o.rgb;
+    vec3 lin = srgbToLin(clamp(compSrgb, 0.0, 1.0));
+    fragColor = vec4(lin * uWeight, 1.0);
+  }`;
+
+  // Exact Linear-to-sRGB output resolve pass!
+  const FS_BLIT = `#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  uniform sampler2D uAccum;
+  out vec4 fragColor;
+  vec3 linToSrgb(vec3 l) {
+    l = clamp(l, 0.0, 1.0);
+    return mix(l * 12.92, 1.055 * pow(l, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), l));
+  }
+  void main() {
+    vec3 acc = texture(uAccum, vUv).rgb;
+    fragColor = vec4(linToSrgb(acc), 1.0);
+  }`;
+
+  const progAccum = makeProg(VS, FS_ACCUM);
+  const progBlit = makeProg(VS, FS_BLIT);
+
+  const makeTex = () => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  };
+  const texGl = makeTex();
+  const texOv = makeTex();
+
+  const accumTex = makeTex();
+  gl.bindTexture(gl.TEXTURE_2D, accumTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, 1920, 1080, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, accumTex, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+  const vao = gl.createVertexArray();
+
+  return {
+    begin() {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.viewport(0, 0, 1920, 1080);
+      gl.disable(gl.BLEND);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(progAccum);
+      gl.bindVertexArray(vao);
+      gl.uniform1i(gl.getUniformLocation(progAccum, 'uGl'), 0);
+      gl.uniform1i(gl.getUniformLocation(progAccum, 'uOv'), 1);
+    },
+    accumulate(srcGl, srcOv, weight) {
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texGl);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcGl);
+
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, texOv);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcOv);
+
+      gl.uniform1f(gl.getUniformLocation(progAccum, 'uWeight'), weight);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+    resolve() {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, 1920, 1080);
+      gl.disable(gl.BLEND);
+      gl.useProgram(progBlit);
+      gl.bindVertexArray(vao);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, accumTex);
+      gl.uniform1i(gl.getUniformLocation(progBlit, 'uAccum'), 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.finish();
+    },
+  };
+}
+
+const gpuMB = createGpuMotionBlur(mbCanvas);
+
+// Exact hard-cut boundaries so shutter accumulation NEVER bleeds across hard cuts!
+const HARD_CUTS = [
+  0.0, 1*B, 2*B, 3*B, 4*B,
+  10.5*B, 11.5*B,
+  17.5*B, 21*B, 24*B,
+  26*B, 28*B, 30*B,
+  32*B, 34.5*B, 37*B, 39.5*B, 46*B, 30.0
+];
+
+function getShotBounds(t) {
+  for (let i = 0; i < HARD_CUTS.length - 1; i++) {
+    if (t >= HARD_CUTS[i] - 1e-6 && t < HARD_CUTS[i + 1] - 1e-6) {
+      return [HARD_CUTS[i], HARD_CUTS[i + 1]];
+    }
+  }
+  return [HARD_CUTS[HARD_CUTS.length - 2], DURATION];
+}
+
+const stage = new MoriDeskStage(glCanvas, ovCanvas, loadedAssets);
+let currentTime = 0;
+let playing = false;
+let rafId = null;
+
+function seekExact(t) {
+  currentTime = Math.max(0, Math.min(DURATION, Number(t) || 0));
+  mbCanvas.style.display = 'none';
+  glCanvas.style.display = 'block';
+  ovCanvas.style.display = 'block';
+  stage.seek(currentTime);
+  if (!window.__HEADLESS_CAPTURE__) {
+    scrub.value = String(currentTime);
+    timeLbl.textContent = `${currentTime.toFixed(2)}s / ${DURATION.toFixed(2)}s`;
+  }
+}
+
+function seekBlurred(t, shutterSec = 0.40 / 60, samples = 16) {
+  currentTime = Math.max(0, Math.min(DURATION, Number(t) || 0));
+  const [s0, s1] = getShotBounds(currentTime);
+  const tStart = Math.max(s0 + 0.0001, currentTime - shutterSec);
+  const tEnd   = Math.min(s1 - 0.0001, currentTime);
+
+  if (samples <= 1 || (tEnd - tStart) < 0.0008 || !gpuMB) {
+    seekExact(currentTime);
+    return;
+  }
+
+  gpuMB.begin();
+  const invN = 1.0 / samples;
+  for (let k = 0; k < samples; k++) {
+    const tk = samples === 1 ? tEnd : tStart + (tEnd - tStart) * (k / (samples - 1));
+    stage.seek(tk);
+    gpuMB.accumulate(glCanvas, ovCanvas, invN);
+  }
+  gpuMB.resolve();
+
+  mbCanvas.style.display = 'block';
+  glCanvas.style.display = 'none';
+  ovCanvas.style.display = 'none';
+}
+
+const BEAT_GRID = {
+  bpm: BPM,
+  beat_sec: B,
+  duration_s: DURATION,
+  beats: Array.from({ length: 55 }, (_, i) => +(i * B).toFixed(4)),
+  scenes: SCENES,
+};
+
+window.__SCENES__ = SCENES;
+window.__KINO_RENDER__ = {
+  duration: DURATION,
+  fps: 60,
+  width: 1920,
+  height: 1080,
+  gpuMotionBlur: Boolean(gpuMB),
+  skins: SKINS.map(s => ({ id: s.id, name: s.name })),
+  get skin() { return stage.skin.id; },
+  seek: seekExact,
+  seekBlurred,
+  setSkin(id) {
+    stage.setSkin(id);
+    if (skinSel) skinSel.value = stage.skin.id;
+    seekExact(currentTime);
+    return stage.skin.id;
+  },
+  applyConfig(cfg) {
+    const pal = cfg && cfg.palette;
+    const skinId = typeof pal === 'string' ? pal : (pal && (pal.id || pal.skin)) || (cfg && cfg.skin);
+    if (skinId && SKINS.some(s => s.id === skinId)) {
+      return this.setSkin(skinId);
+    }
+    return stage.skin.id;
+  },
+  getBeatGrid() { return BEAT_GRID; },
+  getHardwarePixelBounds() { return stage.getHardwarePixelBounds(); },
+  scenes: SCENES,
+};
+
+const btnPlay = document.getElementById('btnPlay');
+const btnAudio = document.getElementById('btnAudio');
+const scrub = document.getElementById('scrub');
+let audioEl = null;
+let audioEnabled = false;
+function ensureAudio() {
+  if (audioEl) return audioEl;
+  audioEl = new Audio('./audio/mori_master_30s.m4a');
+  audioEl.loop = true;
+  audioEl.preload = 'none';
+  return audioEl;
+}
+function syncAudioPlayState() {
+  if (!audioEl) return;
+  if (playing && audioEnabled) {
+    try {
+      if (Math.abs((audioEl.currentTime || 0) - currentTime) > 0.12) audioEl.currentTime = currentTime % DURATION;
+      const p = audioEl.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+  } else {
+    try { audioEl.pause(); } catch {}
+  }
+}
+const timeLbl = document.getElementById('timeLbl');
+const skinSel = document.getElementById('skinSel');
+SKINS.forEach(s => {
+  const o = document.createElement('option');
+  o.value = s.id;
+  o.textContent = s.name;
+  skinSel.appendChild(o);
+});
+skinSel.addEventListener('change', () => window.__KINO_RENDER__.setSkin(skinSel.value));
+if (btnAudio) {
+  btnAudio.addEventListener('click', () => {
+    audioEnabled = !audioEnabled;
+    btnAudio.classList.toggle('is-on', audioEnabled);
+    btnAudio.textContent = audioEnabled ? 'Audio On' : 'Sound';
+    if (audioEnabled) {
+      ensureAudio();
+      if (!playing) btnPlay.click();
+      else syncAudioPlayState();
+    } else {
+      syncAudioPlayState();
+    }
+  });
+}
+scrub.addEventListener('input', () => { playing = false; btnPlay.textContent = 'Play'; syncAudioPlayState(); seekExact(parseFloat(scrub.value)); });
+btnPlay.addEventListener('click', () => {
+  playing = !playing;
+  btnPlay.textContent = playing ? 'Pause' : 'Play';
+  if (playing) {
+    let lastTs = null;
+    const tick = (ts) => {
+      if (!playing) return;
+      if (audioEnabled && audioEl && !audioEl.paused && Number.isFinite(audioEl.currentTime)) {
+        seekExact(audioEl.currentTime % DURATION);
+      } else if (lastTs !== null) {
+        const dt = Math.min(0.1, (ts - lastTs) / 1000);
+        seekExact((currentTime + dt) % DURATION);
+      }
+      lastTs = ts;
+      rafId = requestAnimationFrame(tick);
+    };
+    syncAudioPlayState();
+    rafId = requestAnimationFrame(tick);
+  } else {
+    syncAudioPlayState();
+    if (rafId) cancelAnimationFrame(rafId);
+  }
+});
+
+const initSkin = urlParams.get('skin');
+if (initSkin && SKINS.some(s => s.id === initSkin)) {
+  stage.setSkin(initSkin);
+  if (skinSel) skinSel.value = stage.skin.id;
+}
+const origSeek = window.__KINO_RENDER__.seek;
+window.__KINO_RENDER__.seek = (t) => {
+  if (playing) {
+    playing = false;
+    if (btnPlay) btnPlay.textContent = 'Play';
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    syncAudioPlayState();
+  }
+  return origSeek(t);
+};
+const isCaptureMode = urlParams.get('capture') === '1' || Boolean(window.__HEADLESS_CAPTURE__);
+const explicitT = urlParams.has('t') ? parseFloat(urlParams.get('t')) : NaN;
+const startPaused = isCaptureMode || urlParams.get('paused') === '1' || Number.isFinite(explicitT);
+seekExact(Number.isFinite(explicitT) ? explicitT : (startPaused ? 0 : 4.2));
+if (!startPaused) {
+  btnPlay.click();
+}
+window.__MORI_READY__ = true;
+</script>
+</body>
+</html>

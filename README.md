@@ -2,21 +2,21 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-# Motion3D Skills v3.3 (`motion3d-skills`)
+# Motion3D Skills v3.5 (`motion3d-skills`)
 
-**Motion3D (`https://motion3d.dev`) provides 13 self-contained MIT Agent Skills, a native Claude Code Plugin, and a browser AI 3D Website Builder (`/create/`) — build 60fps Three.js / WebGPU / TSL landing pages, shrink 40MB AI GLBs to ~1MB, and render $0 4K/1080p launch MP4s locally or straight in the browser via WebCodecs.**
+**Motion3D (`https://motion3d.dev`) provides 14 self-contained MIT Agent Skills (including the flagship 30s 60fps 3D foldable desk App launch film `mori-desk-foldable-promo`), a native Claude Code Plugin, and a browser AI 3D Website Builder (`/create/`) — build 60fps Three.js / WebGPU / TSL landing pages, shrink 40MB AI GLBs to ~1MB, and render $0 4K/1080p launch MP4s locally or straight in the browser via WebCodecs.**
 
-[![Version](https://img.shields.io/badge/Version-3.3.0-0ea5e9.svg)](package.json)
+[![Version](https://img.shields.io/badge/Version-3.5.0-0ea5e9.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 [![Create Online](https://img.shields.io/badge/Browser_AI_3D_Builder-%2Fcreate%2F-16a34a.svg)](https://motion3d.dev/create/)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-mcp.motion3d.dev-0284c7.svg)](https://mcp.motion3d.dev/)
-[![Offline Skills](https://img.shields.io/badge/Offline_MIT_Skills-13_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo-13-self-contained-mit-skills)
+[![Offline Skills](https://img.shields.io/badge/Offline_MIT_Skills-14_Self--Contained-2563eb.svg)](#what-ships-inside-this-repo-14-self-contained-mit-skills)
 [![Shadcn Registry](https://img.shields.io/badge/Free_%40motion3d_Blocks-26_Shadcn_Blocks-16a34a.svg)](#26-free-motion3d-shadcn-blocks-12-works--14-tsl-blocks)
-[![Live MCP Catalog](https://img.shields.io/badge/Live_Catalog-428%2B_Assets-7c3aed.svg)](https://motion3d.dev/)
+[![Live MCP Catalog](https://img.shields.io/badge/Live_Catalog-430_Assets-7c3aed.svg)](https://motion3d.dev/)
 
 Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · DeepSeek (Cherry Studio / Harness) · Trae · Windsurf · Cline**
 
-[Create 3D Website Online (`/create/`)](https://motion3d.dev/create/) · [简体中文指南](README.zh-CN.md) · [How to Build a 3D Website](https://motion3d.dev/learn/how-to-build-a-3d-website/) · [Free MIT Gallery](https://motion3d.dev/free/) · [309 Video Skills](https://motion3d.dev/skills/) · [11 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.5 Setup](https://motion3d.dev/mcp/)
+[Create 3D Website Online (`/create/`)](https://motion3d.dev/create/) · [简体中文指南](README.zh-CN.md) · [How to Build a 3D Website](https://motion3d.dev/learn/how-to-build-a-3d-website/) · [Free MIT Gallery](https://motion3d.dev/free/) · [310 Video Skills](https://motion3d.dev/skills/) · [13 Browser 3D Tools](https://motion3d.dev/tools/) · [MCP v2.7 Setup](https://motion3d.dev/mcp/)
 
 </div>
 
@@ -24,17 +24,18 @@ Works with **Claude Code · Cursor · ChatGPT · OpenAI Codex · Antigravity · 
 
 ## Choose Your Workflow (Browser Studio or Local Agent Skills)
 
-- **Want a live 60fps 3D website or 1080p code video without installing anything?** Try **[Motion3D Create](https://motion3d.dev/create/)** — anchor from 119+ open-preview 3D blueprints or 309+ video styles, generate a live `*.motion3d.site` sandbox in ~40s (500 free signup credits), bind a custom CNAME domain, export clean source ZIP, or render 1080p MP4 in-browser via WebCodecs.
-- **Want your coding agent (Claude Code / Cursor / Codex) to write 60fps WebGPU/TSL & HTML-to-MP4 code locally?** Install these **13 self-contained MIT skills** (`npx skills add maomyu/motion3d-skills`) and optionally connect **`motion3d-mcp@2.5.0`** (16 local stdio tools / 12 hosted remote HTTP tools, plus `.mcpb` one-click Claude Desktop package).
+- **Want a live 60fps 3D website or 1080p code video without installing anything?** Try **[Motion3D Create](https://motion3d.dev/create/)** — anchor from 120+ open-preview 3D blueprints or 310 video styles (led by Mori 30s 60fps 3D foldable desk flagship), generate a live `*.motion3d.site` sandbox in ~40s (500 free signup credits), bind a custom CNAME domain, export clean source ZIP, or render 1080p MP4 in-browser via WebCodecs.
+- **Want your coding agent (Claude Code / Cursor / Codex) to write 60fps WebGPU/TSL & HTML-to-MP4 code locally?** Install these **14 self-contained MIT skills** (`npx skills add maomyu/motion3d-skills`) and optionally connect **`motion3d-mcp@2.7.0`** (17 local stdio tools / 13 hosted remote HTTP tools, plus `.mcpb` one-click Claude Desktop package).
 
 ---
 
-## Motion3D Skills v3.3
+## Motion3D Skills v3.5
 
-Motion3D Skills 3.3.0 adds account access through **OAuth 2.1**, public preview cards and versioned catalog releases. Connect to **`motion3d-mcp@2.5.0`** for **16 local stdio tools / 12 remote HTTP tools**, including `get_account_entitlements`, local BT.709 Video MCP with blind acoustic QA, and 9:16 composition lint. The 13 bundled MIT skills cover these production workflows.
+Motion3D Skills 3.5.0 ships **`mori-desk-foldable-promo`** (30.0s 60fps offline Three.js r187 warm-oak 3D foldable desk App launch film with 16-sample RGBA16F GPU linear-light motion blur, 8 desk skins, and 108 BPM CC0-1.0 brass soundtrack) alongside OAuth 2.1 account access, 0-credit `extract_brand_dna`, and **`motion3d-mcp@2.7.0`** (**17 local stdio / 13 remote HTTP tools**, **430 catalog assets**: 120 3D works + 310 Video Skills). The **14 bundled MIT skills** cover these production workflows:
 
 | Frontier | New / Upgraded MIT Skill | What It Unlocks (100% Offline Starters Included) |
 |---|---|---|
+| **0. 3D Foldable Launch Film** | [`mori-desk-foldable-promo`](skills/mori-desk-foldable-promo/SKILL.md) *(v5.0 · NEW)* | **30.0s @ 60fps Tactile Warm-Oak 3D Foldable Desk App Promo:** Pure offline Three.js r187 WebGL2 with articulating 3D foldable hinge, anodized titanium phone, floating 3D UI cards, **16-sample `RGBA16F` GPU linear-light optical motion blur**, **8 calibrated WCAG-verified studio desk skins**, and **108 BPM CC0-1.0 brass soundtrack** (`MUSIC_LICENSE_PROVENANCE.json` + `beat_grid.json` included). |
 | **1. Tri-Delivery 4K Cinema** | [`threejs-dual-cinema`](skills/threejs-dual-cinema/SKILL.md) *(v3.2)* | **One Codebase, Three Deliverables:** Author ONE deterministic Three.js r187+ WebGPU/TSL or WebGL2 scene (`window.__KINO_RENDER__.seek(t)`, `max_diff === 0`) + `--pass beauty\|clay\|depth\|normal` + `--flicker-audit` + optional pure-MIT `animejs@^5.0.1` clock for **$0 4K/1080p 60fps H.264 MP4 trailers**, anti-bleed AI-video 3D camera control masters, AND seamless **"Take Control"** unlock into an interactive 60fps 3D hero. |
 | **2. WebGPU + TSL Shaders** | [`webgpu-tsl-blocks`](skills/webgpu-tsl-blocks/SKILL.md) *(v3.1)* | Production **Three.js r187+ `WebGPURenderer` + `three/tsl`** craft replacing fragile GLSL strings & `onBeforeCompile` hacks: **14 free MIT `@motion3d/tsl-*` Shadcn blocks** across Zone A (Fragment-Safe: Liquid Glass Card, XeGTAO + `builtinAOContext`, 8-Pass Bloom, Newton SSR, TAAU, Holo Foil, Dissolve, Volumetric Godrays, Ripple Refraction) & Zone B (Compute: RectAreaLightShadow Softbox, Motion Blur, Curl Fluid, Strand Physics, Reaction-Diffusion) + optional pure-MIT `animejs@^5.0.1` + GLSL→TSL cheatsheet. |
 | **3. AI 3D → ~1MB + `.bake`** | [`ai-glb-to-webgpu`](skills/ai-glb-to-webgpu/SKILL.md) *(v3.1)* | Compress raw 15–40MB **Tripo, Meshy, Hunyuan3D, and Rodin** GLBs down to **`~1.0 MB`** 60fps mobile heroes (`gltf-transform` Meshopt + 1024px WebP/KTX2 CLI, A–D mobile budget auditor, center/ground normalization, rigid-body `.bake` precomputed multi-bounce radiosity & contact shadow cache, 5 studio light-tent presets, + [online GLB tool](https://motion3d.dev/tools/glb-viewer-and-compressor/)). |
